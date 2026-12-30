@@ -43,7 +43,7 @@ const LOGO_LOOKS: Partial<Record<ThemeId, LogoLook>> = {
   dune: 'night',
 };
 
-/** The well-known version of a theme, or null when its pictures are not on this computer. */
+/** The well-known version of a theme, or null when the folder has no pictures for it. */
 export function getFamous(id: ThemeId, available: Record<string, FamousFiles> = files): Famous | null {
   const found = available[id];
   if (!found) return null;

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { getFamous } from './famous';
 
 describe('getFamous', () => {
-  it('is null when the pictures are not on this computer', () => {
+  it('is null when the folder has no pictures for the theme', () => {
     expect(getFamous('wizard', {})).toBeNull();
   });
 

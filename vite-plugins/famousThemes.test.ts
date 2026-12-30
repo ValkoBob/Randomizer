@@ -37,8 +37,8 @@ describe('collectFamous', () => {
   it('credits photos by author and licence, but not a file the user dropped in', () => {
     put('rings/photo.jpg');
     put('dune/photo.jpg');
-    put('credits.json', JSON.stringify({ 'rings/photo.jpg': { author: 'Andres Iga', license: 'CC0', source: 'https://example.org/a' } }));
-    expect(collectFamous(dir).rings.credits).toEqual([{ author: 'Andres Iga', license: 'CC0', source: 'https://example.org/a' }]);
+    put('credits.json', JSON.stringify({ 'rings/photo.jpg': { author: 'Andres Iga', license: 'CC0', licenseUrl: 'https://example.org/cc0', source: 'https://example.org/a' } }));
+    expect(collectFamous(dir).rings.credits).toEqual([{ author: 'Andres Iga', license: 'CC0', licenseUrl: 'https://example.org/cc0', source: 'https://example.org/a' }]);
     expect(collectFamous(dir).dune.credits).toEqual([]);
   });
 
@@ -51,9 +51,21 @@ describe('collectFamous', () => {
 });
 
 describe('famousModule', () => {
-  it('hands the pictures to the local server only, never to the published build', () => {
+  it('imports every picture, so the published build gets its own copy of each', () => {
     put('wizard/logo.svg');
-    expect(famousModule('serve', dir)).toContain('/famous-themes/wizard/logo.svg');
-    expect(famousModule('build', dir)).toBe('export default {};');
+    put('rings/photo.jpg');
+    put('credits.json', JSON.stringify({ 'rings/photo.jpg': { author: 'Andres Iga', license: 'CC0', licenseUrl: 'https://example.org/cc0', source: 'https://example.org/a' } }));
+    expect(famousModule(dir).split('\n')).toEqual([
+      'import rings_photo from "/famous-themes/rings/photo.jpg?url";',
+      'import wizard_logo from "/famous-themes/wizard/logo.svg?url";',
+      'export default {',
+      '"rings": { photo: rings_photo, credits: [{"author":"Andres Iga","license":"CC0","licenseUrl":"https://example.org/cc0","source":"https://example.org/a"}] },',
+      '"wizard": { logo: wizard_logo, credits: [] },',
+      '};',
+    ]);
+  });
+
+  it('is an empty list when the folder is missing', () => {
+    expect(famousModule(join(dir, 'nope'))).toBe('export default {\n};');
   });
 });

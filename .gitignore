@@ -1,6 +1,3 @@
 node_modules
 dist
 *.log
-
-# Well-known film logos and photos: local only, other people hold the rights.
-famous-themes

@@ -1,0 +1,186 @@
+{
+  "wizard/logo.svg": {
+    "title": "Harry Potter logo.svg",
+    "author": "Warner Bros.",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "trademark": true,
+    "source": "https://commons.wikimedia.org/wiki/File:Harry_Potter_logo.svg"
+  },
+  "rings/logo.svg": {
+    "title": "The Lord of the Rings logo.svg",
+    "author": "New Line Cinema",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "trademark": true,
+    "source": "https://commons.wikimedia.org/wiki/File:The_Lord_of_the_Rings_logo.svg"
+  },
+  "rings/photo.jpg": {
+    "title": "Hobbiton Movie Set, Matamata.jpg",
+    "author": "Andres Iga",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "trademark": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Hobbiton_Movie_Set,_Matamata.jpg"
+  },
+  "agent/card.jpg": {
+    "title": "2020 Aston Martin DB5 Goldfinger Continuation LCCS20.jpg",
+    "author": "MrWalkr",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "trademark": false,
+    "source": "https://commons.wikimedia.org/wiki/File:2020_Aston_Martin_DB5_Goldfinger_Continuation_LCCS20.jpg"
+  },
+  "agent/photo.jpg": {
+    "title": "The Casino, Monte Carlo (49481455193).jpg",
+    "author": "Mike McBey",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "trademark": false,
+    "source": "https://commons.wikimedia.org/wiki/File:The_Casino,_Monte_Carlo_(49481455193).jpg"
+  },
+  "mask/logo.svg": {
+    "title": "Themask-logo.svg",
+    "author": "the mask",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "trademark": true,
+    "source": "https://commons.wikimedia.org/wiki/File:Themask-logo.svg"
+  },
+  "space/logo.svg": {
+    "title": "Star Wars Logo.svg",
+    "author": "File by User:KAMiKAZOW, original logo by Suzy Rice",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "trademark": true,
+    "source": "https://commons.wikimedia.org/wiki/File:Star_Wars_Logo.svg"
+  },
+  "pirates/logo.svg": {
+    "title": "Pirates of the Caribbean logo.svg",
+    "author": "The Walt Disney Company",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "trademark": true,
+    "source": "https://commons.wikimedia.org/wiki/File:Pirates_of_the_Caribbean_logo.svg"
+  },
+  "dino/photo.jpg": {
+    "title": "Jurassic Park (41522269290).jpg",
+    "author": "HarshLight",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "trademark": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Jurassic_Park_(41522269290).jpg"
+  },
+  "chem/logo.svg": {
+    "title": "Breaking Bad logo.svg",
+    "author": "AMC",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "trademark": true,
+    "source": "https://commons.wikimedia.org/wiki/File:Breaking_Bad_logo.svg"
+  },
+  "ninja/logo.svg": {
+    "title": "Naruto logo.svg",
+    "author": "Masashi Kishimoto / Pierrot (vectorization by User:Scaler)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "trademark": true,
+    "source": "https://commons.wikimedia.org/wiki/File:Naruto_logo.svg"
+  },
+  "coven/logo.svg": {
+    "title": "Charmed logo.svg",
+    "author": "Spelling Television",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "trademark": true,
+    "source": "https://commons.wikimedia.org/wiki/File:Charmed_(1996)_logo.svg"
+  },
+  "vigil/logo.svg": {
+    "title": "DC Comics logo.svg",
+    "author": "DC Comics",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "trademark": true,
+    "source": "https://commons.wikimedia.org/wiki/File:DC_Comics_logo.svg"
+  },
+  "vigil/card.jpg": {
+    "title": "Tumbler Batmobile ( Ank Kumar, Infosys Limited) 04.jpg",
+    "author": "Ank Kumar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "trademark": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Tumbler_Batmobile_(_Ank_Kumar,_Infosys_Limited)_04.jpg"
+  },
+  "heroes/logo.svg": {
+    "title": "Marvel Logo.svg",
+    "author": "Rian Hughes",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "trademark": true,
+    "source": "https://commons.wikimedia.org/wiki/File:Marvel_Logo.svg"
+  },
+  "doom/logo.webp": {
+    "title": "Avengers- Doomsday Logoart.webp",
+    "author": "Andy Park",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "trademark": true,
+    "source": "https://commons.wikimedia.org/wiki/File:Avengers-_Doomsday_Logoart.webp"
+  },
+  "dune/logo.png": {
+    "title": "Dune 2021 logo.png",
+    "author": "Warner Bros.",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "trademark": true,
+    "source": "https://commons.wikimedia.org/wiki/File:Dune_2021_logo.png"
+  },
+  "hunter/logo.svg": {
+    "title": "EN The-Witcher-3 Logo-Black RGB.svg",
+    "author": "CD Projekt RED",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "trademark": true,
+    "source": "https://commons.wikimedia.org/wiki/File:EN_The-Witcher-3_Logo-Black_RGB.svg"
+  },
+  "raven/logo.svg": {
+    "title": "Wednesday (Netflix TV series) logo.svg",
+    "author": "MGM Television",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "trademark": true,
+    "source": "https://commons.wikimedia.org/wiki/File:Wednesday_(Netflix_TV_series)_logo.svg"
+  },
+  "matrix/logo.svg": {
+    "title": "The-matrix-logo.svg",
+    "author": "Warner Bros. Pictures / Village Roadshow Pictures",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "trademark": true,
+    "source": "https://commons.wikimedia.org/wiki/File:The-matrix-logo.svg"
+  },
+  "agent/logo.svg": {
+    "title": "007 Logo.svg",
+    "author": "Original: Joe Caroff (design), London Operations, LLC Vectorization: Mrmw, Eiragorn",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "trademark": true,
+    "source": "https://commons.wikimedia.org/wiki/File:007_Logo.svg"
+  },
+  "wizard/photo.jpg": {
+    "title": "Glenfinnan Viaduct.jpg",
+    "author": "de:Benutzer:Nicolas17",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "trademark": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Glenfinnan_Viaduct.jpg"
+  },
+  "dino/card.jpg": {
+    "title": "Jurassic Park T-Rex Going for Jeep (28490392188).jpg",
+    "author": "Amaury Laporte",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "trademark": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Jurassic_Park_T-Rex_Going_for_Jeep_(28490392188).jpg"
+  }
+}
