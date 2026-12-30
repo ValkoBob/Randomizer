@@ -1,0 +1,359 @@
+/* Drawn backdrops and card backs (src/components/art). */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.card-back-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 1600×900 picture that always covers the screen and stands on its bottom edge. */
+.scenery {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: max(100vw, 177.8vh);
+  height: max(56.25vw, 100vh);
+  transform: translateX(-50%);
+}
+
+/* A tall screen shows a third of the picture: the side with the most to look at. */
+@media (max-aspect-ratio: 1) {
+  .scenery.is-right {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+
+  .scenery.is-left {
+    left: 0;
+    transform: none;
+  }
+}
+
+/* Moving details */
+
+.hw-window,
+.hw-glow,
+.mf-lamp {
+  animation: art-flicker 4.2s ease-in-out var(--d, 0s) infinite alternate;
+}
+
+@keyframes art-flicker {
+  0%, 55%, 100% { opacity: 1; }
+  62% { opacity: 0.7; }
+  70% { opacity: 0.95; }
+  78% { opacity: 0.62; }
+}
+
+.hw-cloud,
+.hw-fog,
+.ww-cloud {
+  animation: art-drift 38s ease-in-out infinite alternate;
+}
+
+.hw-cloud.is-slow,
+.hw-fog.is-slow {
+  animation-duration: 60s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes art-drift {
+  from { transform: translateX(-90px); }
+  to { transform: translateX(110px); }
+}
+
+.hw-bat {
+  animation: hw-bat 9s ease-in-out var(--d) infinite alternate;
+}
+
+.hw-bat path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hw-flap 0.32s ease-in-out infinite alternate;
+}
+
+@keyframes hw-bat {
+  0% { transform: translate(0, 0); }
+  35% { transform: translate(46px, -30px) rotate(8deg); }
+  70% { transform: translate(100px, 14px) rotate(-6deg); }
+  100% { transform: translate(150px, -24px); }
+}
+
+@keyframes hw-flap {
+  to { transform: scaleY(0.45); }
+}
+
+.mf-rain {
+  animation: mf-rain 1.1s linear infinite;
+}
+
+@keyframes mf-rain {
+  to { transform: translate(-198px, 900px); }
+}
+
+.mf-ember {
+  animation: art-flicker 2.4s infinite alternate;
+}
+
+.mf-smoke path,
+.ny-smoke,
+.ua-smoke {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: art-smoke 5s ease-in-out infinite alternate;
+}
+
+@keyframes art-smoke {
+  to { transform: translateX(8px) scaleY(1.12) skewX(-7deg); }
+}
+
+.ny-star,
+.ua-star {
+  animation: art-twinkle 2.4s ease-in-out var(--d) infinite alternate;
+}
+
+@keyframes art-twinkle {
+  to { opacity: 0.2; }
+}
+
+.ny-aurora {
+  animation: ny-aurora 18s ease-in-out infinite alternate;
+}
+
+@keyframes ny-aurora {
+  to { transform: translate(70px, -26px) skewX(-8deg); opacity: 0.6; }
+}
+
+.ny-bulb {
+  animation: art-twinkle 1.6s ease-in-out var(--d) infinite alternate;
+  animation-name: ny-bulb;
+}
+
+@keyframes ny-bulb {
+  to { opacity: 0.5; }
+}
+
+.md-flag {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: md-flag 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes md-flag {
+  from { transform: skewY(-5deg); }
+  to { transform: skewY(7deg) scaleX(0.93); }
+}
+
+.md-sun {
+  animation: art-spin 120s linear infinite;
+}
+
+.ww-mill {
+  animation: art-spin 9s linear infinite;
+}
+
+.ua-mill {
+  animation: art-spin 26s linear infinite;
+}
+
+@keyframes art-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ua-sway {
+  transform-origin: 0 260px;
+  animation: ua-sway 4.6s ease-in-out var(--d) infinite alternate;
+}
+
+@keyframes ua-sway {
+  from { transform: rotate(-2.4deg); }
+  to { transform: rotate(2.6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop * {
+    animation: none !important;
+  }
+}
+
+.pk-dark {
+  opacity: 0;
+}
+
+/* Monograms: the initials sit on an object from the theme.
+   The outer box is its setting, ::before is the object, ::after a detail on it. */
+
+.monogram {
+  position: relative;
+  isolation: isolate;
+}
+
+.monogram::before,
+.monogram::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+}
+
+.participant-list .monogram::before {
+  inset: 5%;
+}
+
+/* Halloween: a pumpkin */
+[data-theme='halloween'] .monogram {
+  background: radial-gradient(circle at 50% 40%, #3b2160, #140a22 85%);
+}
+
+[data-theme='halloween'] .monogram::before {
+  inset: 20% 11% 12%;
+  border-radius: 46% 46% 44% 44% / 52% 52% 48% 48%;
+  background:
+    radial-gradient(ellipse 13% 48% at 50% 50%, rgba(255, 255, 255, 0.14), transparent 100%),
+    radial-gradient(ellipse 5% 56% at 34% 50%, rgba(0, 0, 0, 0.32), transparent 100%),
+    radial-gradient(ellipse 5% 56% at 66% 50%, rgba(0, 0, 0, 0.32), transparent 100%),
+    radial-gradient(ellipse 5% 46% at 16% 50%, rgba(0, 0, 0, 0.3), transparent 100%),
+    radial-gradient(ellipse 5% 46% at 84% 50%, rgba(0, 0, 0, 0.3), transparent 100%),
+    radial-gradient(circle at 42% 26%, var(--tone), var(--tone-dark) 88%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5), inset 0 -6px 12px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='halloween'] .monogram::after {
+  top: 11%;
+  left: 46%;
+  width: 11%;
+  height: 13%;
+  border-radius: 40% 60% 10% 10%;
+  background: linear-gradient(90deg, #7d8f3a, #3c4a17);
+  transform: skewX(-14deg);
+}
+
+/* Mafia: a cameo in a gilt frame */
+[data-theme='mafia'] .monogram {
+  color: #f3e6c8;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 12%),
+    linear-gradient(160deg, #2a2320, #0e0b0a);
+}
+
+[data-theme='mafia'] .monogram::before {
+  inset: 8% 14%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 42% 30%, var(--tone), var(--tone-dark) 85%);
+  border: max(2px, 0.07em) solid #c9a24a;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(0, 0, 0, 0.5), inset 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme='mafia'] .monogram::after {
+  inset: 14% 20%;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 214, 146, 0.4);
+}
+
+/* The display serif is wide: keep two letters inside the oval */
+[data-theme='mafia'] .monogram > span {
+  font-size: 0.74em;
+}
+
+/* New Year: a glass bauble */
+[data-theme='newyear'] .monogram {
+  background:
+    radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.5) 0 1.2%, transparent 2.4%),
+    radial-gradient(circle at 84% 18%, rgba(255, 255, 255, 0.45) 0 1%, transparent 2.2%),
+    radial-gradient(circle at 88% 74%, rgba(255, 255, 255, 0.4) 0 1.2%, transparent 2.4%),
+    radial-gradient(circle at 10% 80%, rgba(255, 255, 255, 0.4) 0 1%, transparent 2.2%),
+    linear-gradient(170deg, #17476b, #0a2138);
+}
+
+[data-theme='newyear'] .monogram::before {
+  inset: 16% 12% 8%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 22% 13% at 32% 22%, rgba(255, 255, 255, 0.75), transparent 100%),
+    radial-gradient(circle at 76% 80%, rgba(255, 255, 255, 0.22), transparent 26%),
+    radial-gradient(circle at 36% 28%, var(--tone), var(--tone-dark) 82%);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme='newyear'] .monogram::after {
+  top: 9%;
+  left: 43%;
+  width: 14%;
+  height: 9%;
+  border-radius: 18%;
+  background: linear-gradient(90deg, #a57a1c, #ffe9a0 45%, #9a6d14);
+}
+
+/* Medieval: a knight's shield */
+[data-theme='medieval'] .monogram {
+  color: #fff6dc;
+  background: radial-gradient(circle, #f6ebce, #d9c495);
+}
+
+[data-theme='medieval'] .monogram::before,
+[data-theme='medieval'] .monogram::after {
+  inset: 7% 12% 5%;
+  clip-path: polygon(0 0, 50% 5%, 100% 0, 100% 48%, 95% 64%, 84% 79%, 68% 91%, 50% 100%, 32% 91%, 16% 79%, 5% 64%, 0 48%);
+}
+
+[data-theme='medieval'] .monogram::before {
+  background: linear-gradient(135deg, #fbe6a4, #b98524 50%, #7c5210);
+}
+
+[data-theme='medieval'] .monogram::after {
+  inset: 11% 16% 10%;
+  background:
+    linear-gradient(105deg, rgba(255, 255, 255, 0.22), transparent 45%),
+    linear-gradient(90deg, var(--tone) 50%, var(--tone-dark) 50%);
+}
+
+/* Wild West: a stitched leather patch on a plank */
+[data-theme='wildwest'] .monogram {
+  color: #ffeac2;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 24%),
+    linear-gradient(90deg, #6d4424, #8f5f35 40%, #5e381b);
+}
+
+[data-theme='wildwest'] .monogram::before {
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 28%, var(--tone), var(--tone-dark) 84%);
+  box-shadow: 0 4px 9px rgba(20, 8, 2, 0.6), inset 0 0 0 max(1px, 0.05em) rgba(0, 0, 0, 0.28);
+}
+
+[data-theme='wildwest'] .monogram::after {
+  inset: 16%;
+  border-radius: 50%;
+  border: max(1px, 0.045em) dashed #f0cf94;
+}
+
+/* Ukrainian: a sunflower with a coloured heart */
+[data-theme='ukrainian'] .monogram {
+  background: radial-gradient(circle at 50% 40%, #2d66b0, #0d2c5c 90%);
+}
+
+[data-theme='ukrainian'] .monogram::before {
+  inset: 3%;
+  background: radial-gradient(circle, #d98a06 45%, #ffd21c 62%, #ffe36a);
+  clip-path: polygon(50% 0, 57% 13%, 69% 4%, 71% 18%, 85% 15%, 82% 29%, 96% 31%, 87% 43%, 100% 50%, 87% 57%, 96% 69%, 82% 71%, 85% 85%, 71% 82%, 69% 96%, 57% 87%, 50% 100%, 43% 87%, 31% 96%, 29% 82%, 15% 85%, 18% 71%, 4% 69%, 13% 57%, 0 50%, 13% 43%, 4% 31%, 18% 29%, 15% 15%, 29% 18%, 31% 4%, 43% 13%);
+}
+
+[data-theme='ukrainian'] .monogram::after {
+  inset: 17%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 30%, var(--tone), var(--tone-dark) 85%);
+  box-shadow: inset 0 0 0 max(1px, 0.05em) rgba(255, 210, 28, 0.55);
+}
+
+.participant-list .monogram {
+  font-size: 0.86rem;
+}

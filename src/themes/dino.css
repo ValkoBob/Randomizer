@@ -1,0 +1,512 @@
+/* ───────────── Парк динозаврів: туманний світанок ───────────── */
+
+[data-theme='dino'] {
+  --bg: #0d2a28;
+  --bg-raised: #153c35;
+  --bg-input: #1c4c4080;
+  --accent: #e9a53c;
+  --accent-rgb: 233, 165, 60;
+  --accent-light: #ffd58a;
+  --accent-light-rgb: 255, 213, 138;
+  --highlight: #ffe6a0;
+  --highlight-rgb: 255, 230, 160;
+  --secondary-rgb: 95, 158, 72;
+  --text: #fbf6e2;
+  --muted: #c2d4bd;
+
+  --font-display: 'Dela Gothic One', 'Arial Black', sans-serif;
+  --title-weight: 400;
+  --title-spacing: 0;
+  --title-color: #ffc353;
+  --title-shadow:
+    0 0 2px #1f1004,
+    0 2px 0 #a8431b,
+    0 4px 0 #5e1c0e,
+    0 8px 18px rgba(6, 24, 20, 0.7);
+
+  --body-bg: linear-gradient(180deg, #12393c, #c9c084 55%, #27502f 78%, #17301f);
+
+  --btn-primary-text: #2c1504;
+  --btn-primary-bg: linear-gradient(180deg, #ffd27a, #e08a22);
+
+  --card-front-border: #6f4a28;
+  --card-name-color: #fff3d0;
+  --card-name-bg: linear-gradient(180deg, #7d5630, #4f3118);
+  --card-back-border: #b98a3c;
+
+  --overlay-bg: rgba(6, 24, 20, 0.88);
+}
+
+[data-theme='dino'] .header h1 {
+  font-size: clamp(1.4rem, 5vw, 2.5rem);
+}
+
+[data-theme='dino'] .btn-primary {
+  box-shadow:
+    0 0 0 3px #4f3118,
+    0 8px 20px rgba(6, 24, 20, 0.5);
+}
+
+[data-theme='dino'] .header .btn-secondary {
+  border-color: rgba(255, 213, 138, 0.4);
+  background: rgba(10, 38, 32, 0.8);
+}
+
+[data-theme='dino'] .header .btn-secondary:hover:not(:disabled) {
+  background: rgba(28, 80, 62, 0.95);
+}
+
+[data-theme='dino'] .card-name {
+  font-weight: 800;
+}
+
+/* Initials on a speckled egg in a nest. */
+[data-theme='dino'] .monogram {
+  color: #fffaf0;
+  text-shadow: 0 2px 0 rgba(20, 10, 2, 0.5), 0 0 8px rgba(20, 10, 2, 0.4);
+  background:
+    radial-gradient(ellipse 70% 22% at 50% 98%, #7d5630, transparent 100%),
+    radial-gradient(circle at 50% 40%, #3d7a56, #12352b 88%);
+}
+
+[data-theme='dino'] .monogram::before {
+  inset: 7% 17% 9%;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background:
+    radial-gradient(circle at 24% 58%, rgba(0, 0, 0, 0.26) 0 5%, transparent 5.6%),
+    radial-gradient(circle at 78% 34%, rgba(0, 0, 0, 0.24) 0 6%, transparent 6.6%),
+    radial-gradient(circle at 66% 82%, rgba(0, 0, 0, 0.24) 0 5%, transparent 5.6%),
+    radial-gradient(circle at 34% 22%, rgba(0, 0, 0, 0.2) 0 4%, transparent 4.6%),
+    radial-gradient(circle at 84% 64%, rgba(0, 0, 0, 0.2) 0 3%, transparent 3.6%),
+    radial-gradient(circle at 36% 26%, var(--tone), var(--tone-dark) 105%);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 244, 210, 0.35),
+    0 6px 14px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='dino'] .monogram::after {
+  left: 6%;
+  right: 6%;
+  bottom: 3%;
+  height: 15%;
+  border-radius: 20% 20% 50% 50%;
+  background: repeating-linear-gradient(74deg, #a87a3c 0 5%, #5b3b1b 5% 8%, #8a6230 8% 12%);
+}
+
+[data-theme='dino'] .participant-list .monogram::before {
+  inset: 3% 12%;
+}
+
+[data-theme='dino'] .participant-list .monogram::after {
+  display: none;
+}
+
+/* Moving details */
+
+.dn-flyers {
+  animation: dn-flyers 24s ease-in-out infinite alternate;
+}
+
+@keyframes dn-flyers {
+  to { transform: translate(-180px, 60px); }
+}
+
+.dn-water {
+  animation: dn-water 0.9s linear var(--d) infinite;
+}
+
+@keyframes dn-water {
+  from { stroke-dashoffset: 76; }
+  to { stroke-dashoffset: 0; }
+}
+
+.dn-graze {
+  transform-origin: 80px -90px;
+  animation: dn-graze 9s ease-in-out infinite alternate;
+}
+
+@keyframes dn-graze {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(7deg); }
+}
+
+.dn-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: dn-flame 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes dn-flame {
+  from { transform: scaleY(0.88) skewX(-5deg); }
+  to { transform: scaleY(1.12) skewX(6deg); }
+}
+
+.dn-glow,
+.dn-lamp {
+  animation: dn-glow 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes dn-glow {
+  to { opacity: 0.5; }
+}
+
+.dn-spark {
+  animation: dn-spark 2.6s steps(1) var(--d, 0s) infinite;
+}
+
+@keyframes dn-spark {
+  0%, 12%, 20% { opacity: 1; }
+  8%, 16%, 26%, 100% { opacity: 0; }
+}
+
+.dn-fern {
+  animation: dn-fern 5s ease-in-out var(--d) infinite alternate;
+}
+
+@keyframes dn-fern {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(3deg); }
+}
+
+.dn-peek .dn-rex {
+  animation: dn-peek 8s ease-in-out infinite alternate;
+}
+
+@keyframes dn-peek {
+  0%, 25% { transform: translate(-46px, 16px) rotate(4deg); }
+  75%, 100% { transform: translate(10px, -6px) rotate(-4deg); }
+}
+
+.dn-peek .dn-jaw-low {
+  animation: dn-breathe 4s ease-in-out infinite alternate;
+}
+
+@keyframes dn-breathe {
+  from { transform: rotate(0); }
+  to { transform: rotate(9deg); }
+}
+
+/* ───────── Велетенська лапа ───────── */
+
+.dn-stomp {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.dn-stomp > * {
+  grid-area: 1 / 1;
+}
+
+.dn-stomp-foot {
+  z-index: 1;
+  width: min(280px, 62vw);
+  overflow: visible;
+  filter: drop-shadow(0 10px 18px rgba(6, 20, 14, 0.6));
+  animation: dn-stomp-foot 1.05s cubic-bezier(0.6, 0, 0.9, 0.5) infinite;
+}
+
+@keyframes dn-stomp-foot {
+  0% { transform: translateY(-150%); }
+  40% { transform: translateY(-10%); }
+  46% { transform: translateY(-14%) scaleY(0.96); }
+  62% { transform: translateY(-10%); }
+  100% { transform: translateY(-150%); }
+}
+
+.dn-stomp-ring {
+  width: 300px;
+  height: 90px;
+  margin-top: 170px;
+  border: 7px solid rgba(240, 214, 150, 0.85);
+  border-radius: 50%;
+  opacity: 0;
+  animation: dn-stomp-ring 1.05s ease-out infinite;
+}
+
+.dn-stomp-ring.is-late {
+  animation-name: dn-stomp-ring-late;
+}
+
+@keyframes dn-stomp-ring {
+  0%, 39% { transform: scale(0.4); opacity: 0; }
+  42% { opacity: 1; }
+  90%, 100% { transform: scale(2.1); opacity: 0; }
+}
+
+@keyframes dn-stomp-ring-late {
+  0%, 48% { transform: scale(0.4); opacity: 0; }
+  52% { opacity: 0.7; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+.dn-dust {
+  width: 46px;
+  height: 46px;
+  margin-top: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(226, 200, 142, 0.9), rgba(180, 146, 90, 0) 70%);
+  opacity: 0;
+  animation: dn-dust 1.05s ease-out infinite;
+}
+
+@keyframes dn-dust {
+  0%, 39% { transform: scale(0.3); opacity: 0; }
+  44% { opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) scale(var(--s)); opacity: 0; }
+}
+
+/* ───────── Погоня ───────── */
+
+.getaway {
+  position: relative;
+  width: min(100%, 980px);
+  height: var(--scene-h);
+  overflow: hidden;
+  border: 4px solid #6f4a28;
+  border-radius: 14px;
+  background: #1d4a33;
+  box-shadow:
+    0 0 0 3px #2c1a0a,
+    0 18px 46px rgba(6, 20, 14, 0.6);
+}
+
+.getaway-road {
+  position: absolute;
+  inset: -80px 0 0;
+  background:
+    linear-gradient(90deg, #12382a, #235a38 5%, rgba(35, 90, 56, 0) 11% 89%, #235a38 95%, #12382a),
+    radial-gradient(ellipse 26px 9px at 30% 20px, rgba(50, 28, 10, 0.5), transparent) 0 0 / 220px 80px,
+    radial-gradient(ellipse 16px 6px at 70% 60px, rgba(255, 230, 170, 0.22), transparent) 0 0 / 160px 80px,
+    linear-gradient(90deg, transparent 27%, rgba(60, 34, 14, 0.45) 28% 31%, transparent 32% 68%, rgba(60, 34, 14, 0.45) 69% 72%, transparent 73%),
+    #9a7443;
+  animation: getaway-road 0.55s linear infinite;
+}
+
+@keyframes getaway-road {
+  from { transform: translateY(80px); }
+  to { transform: translateY(0); }
+}
+
+.getaway-gate {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 100%;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.5);
+  transform-origin: 50% 100%;
+}
+
+.scene-chase.is-done .getaway-gate {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+  transition:
+    transform 0.9s ease-out,
+    opacity 0.3s;
+}
+
+.jeep {
+  position: absolute;
+  z-index: 2;
+}
+
+.jeep-body {
+  position: relative;
+  animation: jeep-bump 0.34s ease-in-out var(--d) infinite alternate;
+}
+
+@keyframes jeep-bump {
+  from { transform: translateY(-1.5%) rotate(-0.8deg); }
+  to { transform: translateY(1.5%) rotate(0.8deg); }
+}
+
+.jeep-frame {
+  position: absolute;
+  inset: 0 14% 40%;
+  border: clamp(3px, 0.5vw, 6px) solid #4a5046;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(160deg, #8fb8a8, #2c4a42);
+}
+
+.jeep-photo {
+  position: absolute;
+  inset: 4% 18% 40%;
+  overflow: hidden;
+  border-radius: 9px 9px 0 0;
+}
+
+.jeep-photo .monogram {
+  background: radial-gradient(circle at 36% 26%, var(--tone), var(--tone-dark) 105%);
+}
+
+.jeep-photo .monogram::before,
+.jeep-photo .monogram::after {
+  display: none;
+}
+
+.jeep-svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  filter: drop-shadow(0 5px 5px rgba(30, 16, 4, 0.55));
+}
+
+.jeep-name {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  max-width: 100%;
+  padding: 0 9px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 4px;
+  background: #2a2410;
+  color: #ffd23f;
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 20px;
+  transform: translateX(-50%);
+}
+
+.jeep.is-target .jeep-body {
+  animation-duration: 0.09s;
+}
+
+/* What is left of the jeep: a wreck without its driver. */
+.jeep.is-out .jeep-body {
+  opacity: 0.42;
+  filter: grayscale(0.85) brightness(0.55);
+  transform: rotate(-9deg) translateY(5%);
+  animation: jeep-wreck calc(var(--step) * 0.3) ease-out;
+}
+
+@keyframes jeep-wreck {
+  0% { opacity: 1; filter: none; transform: none; }
+  40% { transform: rotate(14deg) translateY(-14%); }
+}
+
+.jeep.is-out .jeep-photo {
+  opacity: 0;
+  animation: jeep-snatch calc(var(--step) * 0.24) ease-in;
+}
+
+@keyframes jeep-snatch {
+  0% { opacity: 1; transform: none; }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-40%) rotate(var(--spin)) scale(0.4); }
+}
+
+.jeep.is-out .jeep-name {
+  background: rgba(42, 36, 16, 0.6);
+  color: #d8cfae;
+  text-decoration: line-through;
+}
+
+.rex {
+  position: absolute;
+  z-index: 5;
+  width: 0;
+  height: 0;
+}
+
+/* (0, 0) of the drawing is the jaw hinge; the bite lands 100 units to the right of it. */
+.rex-svg {
+  position: absolute;
+  left: -1000px;
+  top: -204px;
+  width: 1100px;
+  height: 400px;
+  filter: drop-shadow(0 10px 10px rgba(10, 20, 6, 0.5));
+  animation: rex-lunge calc(var(--step) * 0.45) cubic-bezier(0.3, 0, 0.5, 1) both;
+}
+
+@keyframes rex-lunge {
+  from { transform: translateX(var(--reach)); }
+  to { transform: translateX(0); }
+}
+
+.rex .dn-jaw-up {
+  transform: rotate(-22deg);
+}
+
+.rex .dn-jaw-low {
+  transform: rotate(18deg);
+}
+
+.rex.is-snap .rex-svg {
+  animation: rex-leave calc(var(--step) * 0.5) cubic-bezier(0.6, 0, 0.8, 0.6) forwards;
+}
+
+@keyframes rex-leave {
+  0%, 24% { transform: translateX(0); }
+  100% { transform: translateX(var(--reach)); }
+}
+
+.rex.is-snap .dn-jaw-up,
+.rex.is-snap .dn-jaw-low {
+  transform: rotate(0);
+  transition: transform 0.07s ease-in;
+}
+
+.getaway-leaves i {
+  position: absolute;
+  z-index: 6;
+  left: var(--side);
+  top: var(--y);
+  width: 90px;
+  height: 34px;
+  margin: 0 -45px;
+  border-radius: 100% 0;
+  background: linear-gradient(100deg, #2f7a44, #14422a);
+  rotate: var(--r);
+  animation: getaway-leaf 1.6s linear var(--d) infinite;
+}
+
+@keyframes getaway-leaf {
+  from { transform: translateY(-160px); opacity: 0; }
+  20%, 80% { opacity: 1; }
+  to { transform: translateY(160px); opacity: 0; }
+}
+
+.jeep.is-winner {
+  z-index: 7;
+  transform: translate(var(--to-x), var(--to-y)) scale(var(--grown));
+  transition: transform 0.9s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+
+.scene-chase.is-done .jeep:not(.is-winner),
+.scene-chase.is-done .jeep-name {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+@media (max-width: 600px) {
+  .jeep-name {
+    padding: 0 4px;
+    font-size: 0.7rem;
+  }
+
+  .getaway-leaves i {
+    width: 54px;
+    margin: 0 -34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dn-stomp *,
+  .getaway * {
+    animation: none !important;
+  }
+
+  .dn-stomp-foot {
+    transform: translateY(-10%);
+  }
+
+  .rex.is-snap {
+    display: none;
+  }
+}

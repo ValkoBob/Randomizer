@@ -21,17 +21,51 @@ describe('THEMES', () => {
 
   it('describe each elimination with all three labels', () => {
     for (const theme of THEMES) {
-      if (!theme.elimination) continue;
       const { startLabel, outLabel, lastLabel } = theme.elimination;
       for (const label of [startLabel, outLabel, lastLabel]) expect(label.trim(), theme.id).not.toBe('');
       expect(outLabel, theme.id).toContain('{name}');
     }
   });
 
-  it('give New Year, Mafia, Wild West and Ukrainian their own elimination scene', () => {
-    const kinds = Object.fromEntries(THEMES.map((t) => [t.id, t.elimination?.kind]));
-    expect(kinds).toMatchObject({ newyear: 'tree', mafia: 'shooting', wildwest: 'race', ukrainian: 'hopak' });
-    expect(kinds.halloween).toBeUndefined();
+  it('give every theme an avatar palette with enough colours to tell people apart', () => {
+    for (const theme of THEMES) {
+      expect(theme.avatarPalette.length, theme.id).toBeGreaterThanOrEqual(4);
+      expect(new Set(theme.avatarPalette.map(String)).size, theme.id).toBe(theme.avatarPalette.length);
+    }
+  });
+
+  it('give every theme its own elimination scene', () => {
+    const kinds = THEMES.map((t) => t.elimination.kind);
+    expect(new Set(kinds).size).toBe(THEMES.length);
+    expect(getTheme('halloween').elimination.kind).toBe('pumpkins');
+    expect(getTheme('medieval').elimination.kind).toBe('shields');
+  });
+});
+
+describe('film themes', () => {
+  it.each([
+    ['wizard', 'goblet', 'spell'],
+    ['rings', 'eye', 'ring'],
+    ['agent', 'lasers', 'scope'],
+    ['mask', 'twister', 'twister'],
+    ['space', 'dogfight', 'warp'],
+    ['pirates', 'plank', 'compass'],
+    ['dino', 'chase', 'stomp'],
+    ['matrix', 'decode', 'rain'],
+    ['chem', 'flasks', 'reaction'],
+    ['ninja', 'clones', 'shuriken'],
+    ['raven', 'portraits', 'flock'],
+    ['coven', 'potions', 'grimoire'],
+    ['hunter', 'notices', 'signs'],
+    ['vigil', 'grapple', 'beacon'],
+    ['heroes', 'dust', 'portal'],
+    ['doom', 'worlds', 'rift'],
+    ['dune', 'worm', 'sandstorm'],
+  ])('%s has its own scene and shuffle effect', (id, kind, shuffleFx) => {
+    const theme = getTheme(id);
+    expect(theme.id).toBe(id);
+    expect(theme.elimination.kind).toBe(kind);
+    expect(theme.shuffleFx).toBe(shuffleFx);
   });
 });
 

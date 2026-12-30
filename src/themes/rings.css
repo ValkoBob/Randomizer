@@ -1,0 +1,417 @@
+/* ───────────── Володар перснів: зелені пагорби, золотий перстень, вогняна гора ───────────── */
+
+[data-theme='rings'] {
+  --bg: #1b130f;
+  --bg-raised: #2b2018;
+  --bg-input: #3a2c20;
+  --accent: #dda63a;
+  --accent-rgb: 221, 166, 58;
+  --accent-light: #ffe09a;
+  --accent-light-rgb: 255, 224, 154;
+  --highlight: #ffd36b;
+  --highlight-rgb: 255, 190, 80;
+  --secondary-rgb: 78, 104, 48;
+  --text: #f8eedb;
+  --muted: #d6c3a6;
+
+  --font-display: 'Forum', Georgia, serif;
+  --title-weight: 400;
+  --title-spacing: 1px;
+  --title-color: #ffdf94;
+  --title-shadow:
+    0 2px 0 #5c3507,
+    0 0 6px rgba(27, 12, 8, 0.8),
+    0 0 28px rgba(255, 132, 40, 0.6);
+
+  --body-bg: linear-gradient(180deg, #1d1826, #6d3a35 60%, #1b130f);
+
+  --btn-primary-text: #2c1804;
+  --btn-primary-bg: linear-gradient(180deg, #ffe08c, #c8872a);
+
+  --card-front-border: #b8842c;
+  --card-name-color: #38260d;
+  --card-name-bg: linear-gradient(180deg, #efdcae, #cdb079);
+  --card-back-border: #dda63a;
+
+  --overlay-bg: rgba(20, 9, 6, 0.84);
+}
+
+[data-theme='rings'] .btn-primary {
+  border: 1px solid #fff0b8;
+}
+
+[data-theme='rings'] .card-name {
+  font-family: var(--font-display);
+}
+
+/* Initials inside a golden ring on a mossy cloak. */
+[data-theme='rings'] .monogram {
+  color: #fff3d0;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.7);
+  background:
+    repeating-linear-gradient(48deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-42deg, rgba(0, 0, 0, 0.09) 0 2px, transparent 2px 6px),
+    radial-gradient(circle at 50% 44%, #5f7440, #26341a);
+}
+
+[data-theme='rings'] .monogram::before {
+  content: '';
+  inset: 11%;
+  border-radius: 50%;
+  background: conic-gradient(from 210deg, #8d5c14, #ffe9a4, #d59a2e, #fff6d0, #b57a1e, #f3c659, #7a4a0c, #8d5c14);
+  box-shadow:
+    0 4px 9px rgba(0, 0, 0, 0.6),
+    0 0 14px rgba(255, 150, 40, 0.35);
+}
+
+[data-theme='rings'] .monogram::after {
+  content: '';
+  inset: 20%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 32%, var(--tone), var(--tone-dark) 85%);
+  box-shadow:
+    inset 0 3px 7px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(90, 50, 8, 0.8);
+}
+
+[data-theme='rings'] .participant-list .monogram::after {
+  inset: 15%;
+}
+
+.rg-crater-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rg-breathe 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes rg-breathe {
+  from { transform: scale(0.92); opacity: 0.75; }
+  to { transform: scale(1.08); opacity: 1; }
+}
+
+.rg-lava {
+  animation: rg-lava 3s ease-in-out infinite alternate;
+}
+
+@keyframes rg-lava {
+  from { filter: brightness(0.82); }
+  to { filter: brightness(1.18); }
+}
+
+.rg-embers circle {
+  animation: rg-ember 5s linear var(--d) infinite;
+}
+
+@keyframes rg-ember {
+  0% { transform: translate(0, 60px); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(-50px, -110px); opacity: 0; }
+}
+
+/* ───────── Перстень над колодою ───────── */
+
+.fire-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(440px, 96%);
+  transform: translate(-50%, -50%);
+}
+
+.fire-ring-glow {
+  position: absolute;
+  inset: -40% -10%;
+  background: radial-gradient(ellipse closest-side, rgba(255, 140, 30, 0.6), rgba(210, 60, 10, 0.25) 55%, transparent);
+  animation: rg-breathe 0.9s ease-in-out infinite alternate;
+}
+
+.fire-ring svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.55));
+  animation: fire-ring-tilt 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes fire-ring-tilt {
+  from { transform: translateY(-10px) rotate(-7deg); }
+  to { transform: translateY(8px) rotate(7deg); }
+}
+
+.fire-ring-marks {
+  fill: none;
+  stroke: #ff4d00;
+  stroke-width: 6;
+  stroke-dasharray: 3 7 14 6 4 9 9 5 3 12;
+  filter: drop-shadow(0 0 4px #ff7a1a);
+  animation: fire-ring-turn 0.9s linear infinite;
+}
+
+.fire-ring-marks.is-second {
+  stroke-width: 4;
+  stroke-dasharray: 12 8 3 6 7 10 4 5 9 8;
+}
+
+.fire-ring-marks.is-back {
+  stroke-width: 4;
+  opacity: 0.5;
+  animation-direction: reverse;
+}
+
+@keyframes fire-ring-turn {
+  to { stroke-dashoffset: -72; }
+}
+
+.fire-ring i {
+  position: absolute;
+  bottom: 20%;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #ffd36b;
+  box-shadow: 0 0 8px 2px #ff7a1a;
+  animation: fire-ring-spark 1.8s ease-out var(--d) infinite;
+}
+
+@keyframes fire-ring-spark {
+  0% { opacity: 0; transform: translate(0, 0); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), -190px) scale(0.3); }
+}
+
+/* ───────── Вогняне око вишукує мандрівників ───────── */
+
+.wilds {
+  position: relative;
+  width: min(100%, 980px);
+  height: var(--scene-h);
+}
+
+.wilds::before {
+  content: '';
+  position: absolute;
+  inset: -8% -6%;
+  background: radial-gradient(ellipse closest-side, rgba(20, 8, 6, 0.88) 45%, rgba(20, 8, 6, 0.6) 72%, transparent);
+}
+
+.eye {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 3;
+  aspect-ratio: 300 / 180;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 18px rgba(255, 90, 10, 0.85));
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.fire-eye {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fire-eye-flames {
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+  animation: eye-flames 0.5s ease-in-out infinite alternate;
+}
+
+.fire-eye-flames.is-inner {
+  animation-duration: 0.36s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes eye-flames {
+  from { transform: scale(0.97, 0.93) skewX(-2deg); }
+  to { transform: scale(1.03, 1.08) skewX(2deg); }
+}
+
+.fire-eye-pupil {
+  transform: translateX(calc(var(--look, 0) * 34px));
+  transition: transform calc(var(--step) * 0.35) ease-out;
+}
+
+.gaze {
+  position: absolute;
+  z-index: 2;
+  transform-origin: 0 50%;
+  clip-path: polygon(0 47%, 100% 0, 100% 100%, 0 53%);
+  background: linear-gradient(90deg, rgba(255, 214, 110, 0.75), rgba(255, 130, 30, 0.34) 45%, rgba(255, 150, 50, 0.42));
+  -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent);
+  mask-image: linear-gradient(90deg, #000 72%, transparent);
+  opacity: 0.4;
+  pointer-events: none;
+  transition:
+    transform calc(var(--step) * 0.36) cubic-bezier(0.5, 0, 0.3, 1),
+    width calc(var(--step) * 0.36) cubic-bezier(0.5, 0, 0.3, 1),
+    opacity 0.2s;
+}
+
+.gaze.is-locked {
+  opacity: 1;
+}
+
+.wanderer {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition:
+    transform 0.8s cubic-bezier(0.3, 1.3, 0.5, 1),
+    opacity 0.6s;
+}
+
+.wanderer-body {
+  position: relative;
+  width: 100%;
+  flex: none;
+  transform-origin: 50% 100%;
+  transition: transform 0.4s, filter 0.4s;
+  animation: wanderer-walk 1.3s ease-in-out var(--lag) infinite alternate;
+}
+
+@keyframes wanderer-walk {
+  from { transform: rotate(-2.4deg) translateY(1%); }
+  to { transform: rotate(2.4deg) translateY(-2%); }
+}
+
+.wanderer-cloak {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.6));
+}
+
+.wanderer-face {
+  position: absolute;
+  left: 25%;
+  top: 18%;
+  width: 50%;
+  height: 50%;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45);
+}
+
+.wanderer-face .monogram {
+  background: linear-gradient(150deg, var(--tone), var(--tone-dark));
+}
+
+.wanderer-face .monogram::before,
+.wanderer-face .monogram::after {
+  display: none;
+}
+
+.wanderer-clasp {
+  position: absolute;
+  left: 42%;
+  top: 68%;
+  width: 16%;
+}
+
+.wanderer-name {
+  position: relative;
+  max-width: 100%;
+  margin-top: 5px;
+  padding: 1px 9px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 99px;
+  background: rgba(32, 17, 9, 0.88);
+  color: #ffe2a6;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 21px;
+}
+
+/* Caught: cowers in the glare, then turns to ash */
+.wanderer.is-target {
+  z-index: 3;
+}
+
+.wanderer.is-target .wanderer-body {
+  animation: wanderer-caught 0.12s linear infinite alternate;
+  filter: brightness(1.35) sepia(0.5) saturate(1.8) drop-shadow(0 0 14px #ff8a1f);
+}
+
+@keyframes wanderer-caught {
+  from { transform: translateX(-2%); }
+  to { transform: translateX(2%); }
+}
+
+.wanderer.is-out .wanderer-body {
+  animation: wanderer-ash 0.7s ease-out both;
+}
+
+@keyframes wanderer-ash {
+  0% { filter: brightness(2.2) sepia(1) saturate(4) hue-rotate(-18deg); transform: scale(1.06); }
+  100% { filter: grayscale(1) brightness(0.38); transform: scale(0.84); }
+}
+
+.wanderer.is-out .wanderer-name {
+  color: #9a8a78;
+  text-decoration: line-through;
+}
+
+.doom {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 1;
+  width: min(100%, calc(var(--scene-h) * 1.35));
+  opacity: 0;
+  transform: translateX(-50%) translateY(12%);
+  transition: opacity 0.7s, transform 0.9s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.doom-glow,
+.doom-lava {
+  animation: rg-lava 0.8s ease-in-out infinite alternate;
+}
+
+.scene-eye.is-done .doom {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+.scene-eye.is-done .gaze {
+  opacity: 0;
+}
+
+.scene-eye.is-done .eye {
+  opacity: 0;
+  transform: translateX(-50%) scaleY(0.05);
+}
+
+.scene-eye.is-done .wanderer:not(.is-winner) {
+  opacity: 0;
+}
+
+.wanderer.is-winner {
+  z-index: 5;
+  transform: translate(var(--to-x), var(--to-y)) scale(var(--grown));
+}
+
+.wanderer.is-winner .wanderer-body {
+  filter: drop-shadow(0 0 12px rgba(255, 196, 80, 0.9));
+}
+
+@media (max-width: 600px) {
+  .wanderer-name {
+    padding: 1px 6px;
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fire-ring * {
+    animation: none !important;
+  }
+
+  .fire-ring i {
+    display: none;
+  }
+}

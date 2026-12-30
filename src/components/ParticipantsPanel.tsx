@@ -21,6 +21,8 @@ type ParticipantsPanelProps = {
   onClear: () => void;
   excludeWinners: boolean;
   onExcludeWinnersChange: (value: boolean) => void;
+  noRepeat: boolean;
+  onNoRepeatChange: (value: boolean) => void;
   winners: WinnerRecord[];
   onClearWinners: () => void;
 };
@@ -38,6 +40,8 @@ export function ParticipantsPanel({
   onClear,
   excludeWinners,
   onExcludeWinnersChange,
+  noRepeat,
+  onNoRepeatChange,
   winners,
   onClearWinners,
 }: ParticipantsPanelProps) {
@@ -127,6 +131,13 @@ export function ParticipantsPanel({
               <label className="toggle">
                 <input type="checkbox" checked={excludeWinners} onChange={(e) => onExcludeWinnersChange(e.target.checked)} />
                 Виключати переможців з наступних раундів
+              </label>
+              <label className="toggle">
+                <input type="checkbox" checked={noRepeat} onChange={(e) => onNoRepeatChange(e.target.checked)} />
+                <span>
+                  Не двічі поспіль
+                  <small className="muted">Той, хто щойно виграв, пропускає наступний раунд. Діє від 3 учасників.</small>
+                </span>
               </label>
               {winners.length > 0 ? (
                 <>

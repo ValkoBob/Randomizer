@@ -1,7 +1,24 @@
 import type { CSSProperties } from 'react';
 import { motion } from 'motion/react';
 import type { ShuffleFxKind } from '../themes/themes';
+import { Compass } from './Compass';
+import { FireRing } from './FireRing';
+import { Scope } from './Scope';
+import { Stomp } from './Stomp';
+import { CodeRain } from './CodeRain';
+import { Reaction } from './Reaction';
+import { Shuriken } from './Shuriken';
+import { Flock } from './Flock';
+import { Grimoire } from './Grimoire';
+import { Signs } from './Signs';
+import { Beacon } from './Beacon';
+import { Portal } from './Portal';
+import { Rift } from './Rift';
+import { Sandstorm } from './Sandstorm';
+import { Spell } from './Spell';
+import { Twister } from './Twister';
 import { Tumbleweed } from './Tumbleweed';
+import { Warp } from './Warp';
 
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
 
@@ -126,7 +143,28 @@ function Hopak() {
   );
 }
 
-const CONTENT: Record<ShuffleFxKind, () => JSX.Element> = { smoke: Smoke, tumbleweed: Tumbleweed, hopak: Hopak };
+const CONTENT: Record<ShuffleFxKind, () => JSX.Element> = {
+  smoke: Smoke,
+  tumbleweed: Tumbleweed,
+  hopak: Hopak,
+  spell: Spell,
+  ring: FireRing,
+  scope: Scope,
+  twister: Twister,
+  warp: Warp,
+  compass: Compass,
+  sandstorm: Sandstorm,
+  rift: Rift,
+  portal: Portal,
+  beacon: Beacon,
+  signs: Signs,
+  grimoire: Grimoire,
+  flock: Flock,
+  shuriken: Shuriken,
+  reaction: Reaction,
+  rain: CodeRain,
+  stomp: Stomp,
+};
 
 /** Theme decoration shown over the deck while it is being shuffled. Purely visual. */
 export function ShuffleFx({ kind }: { kind: ShuffleFxKind }) {

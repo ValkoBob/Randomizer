@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hueFromName, initials, parseNames } from './names';
+import { hueFromName, initials, paletteIndex, parseNames } from './names';
 
 describe('parseNames', () => {
   it('splits by new lines, commas, semicolons and tabs', () => {
@@ -46,5 +46,15 @@ describe('hueFromName', () => {
       expect(hueFromName(name)).toBeGreaterThanOrEqual(0);
       expect(hueFromName(name)).toBeLessThan(360);
     }
+  });
+});
+
+describe('paletteIndex', () => {
+  it('is stable, in range and spreads names over the palette', () => {
+    const names = ['Олена', 'Тарас', 'Марко', 'Ірина', 'Богдан', 'Софія', 'Андрій', 'Юлія', 'A', ''];
+    const used = new Set(names.map((name) => paletteIndex(name, 6)));
+    for (const index of used) expect([0, 1, 2, 3, 4, 5]).toContain(index);
+    expect(used.size).toBeGreaterThanOrEqual(4);
+    expect(paletteIndex('Олена', 6)).toBe(paletteIndex('Олена', 6));
   });
 });

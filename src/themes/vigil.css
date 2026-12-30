@@ -1,0 +1,469 @@
+/* ───────────── Варта нічного міста: ар-деко, прожектор і гак ───────────── */
+
+[data-theme='vigil'] {
+  --bg: #0c1430;
+  --bg-raised: #17224a;
+  --bg-input: #2b3f7880;
+  --accent: #ffd75a;
+  --accent-rgb: 255, 215, 90;
+  --accent-light: #fff0b8;
+  --accent-light-rgb: 255, 240, 184;
+  --highlight: #7fb0ff;
+  --highlight-rgb: 127, 176, 255;
+  --secondary-rgb: 211, 38, 58;
+  --text: #f1f4ff;
+  --muted: #b9c4e6;
+
+  --font-display: 'Poiret One', 'Trebuchet MS', sans-serif;
+  --title-weight: 400;
+  --title-spacing: 0.01em;
+  --title-color: #ffe48c;
+  --title-shadow: 0 0 1px #ffe48c, 0 2px 0 #0a1230, 0 0 22px rgba(47, 111, 214, 0.95);
+
+  --body-bg: linear-gradient(180deg, #0a1230, #24386e 60%, #141d40);
+
+  --btn-primary-text: #0c1430;
+  --btn-primary-bg: linear-gradient(180deg, #ffe58a, #e9b52e);
+
+  --card-front-border: #ffd75a;
+  --card-name-color: #fff0b8;
+  --card-name-bg: #111b3e;
+  --card-back-border: #0a1230;
+
+  --overlay-bg: rgba(8, 13, 34, 0.92);
+}
+
+[data-theme='vigil'] .header h1 {
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  -webkit-text-stroke: 1px currentColor;
+}
+
+[data-theme='vigil'] .header .subtitle {
+  color: #eef2ff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+[data-theme='vigil'] .btn-primary {
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 3px #0a1230,
+    0 0 0 5px #ffd75a,
+    0 0 28px rgba(255, 215, 90, 0.45);
+}
+
+[data-theme='vigil'] .header .btn-secondary {
+  border-color: rgba(255, 215, 90, 0.5);
+  background: rgba(12, 20, 48, 0.88);
+}
+
+[data-theme='vigil'] .header .btn-secondary:hover:not(:disabled) {
+  background: rgba(43, 63, 120, 0.95);
+}
+
+/* Initials on a stepped art-deco plate with rays behind. */
+[data-theme='vigil'] .monogram {
+  color: #fffdf2;
+  background:
+    radial-gradient(circle, rgba(255, 215, 90, 0.35), transparent 62%),
+    repeating-conic-gradient(from -5deg at 50% 100%, #1d2c60 0 10deg, #16224c 10deg 20deg);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+[data-theme='vigil'] .monogram::before {
+  inset: 12%;
+  border-radius: 0;
+  background: linear-gradient(160deg, var(--tone), var(--tone-dark));
+  clip-path: polygon(24% 0, 76% 0, 76% 8%, 92% 8%, 92% 24%, 100% 24%, 100% 76%, 92% 76%, 92% 92%, 76% 92%, 76% 100%, 24% 100%, 24% 92%, 8% 92%, 8% 76%, 0 76%, 0 24%, 8% 24%, 8% 8%, 24% 8%);
+}
+
+[data-theme='vigil'] .monogram::after {
+  inset: 20%;
+  border: 2px solid rgba(255, 226, 140, 0.75);
+  border-radius: 50%;
+}
+
+[data-theme='vigil'] .participant-list .monogram::before {
+  inset: 5%;
+  box-shadow: none;
+}
+
+[data-theme='vigil'] .participant-list .monogram::after {
+  display: none;
+}
+
+/* Moving details */
+
+.dc-cloud {
+  animation: dc-cloud 26s ease-in-out var(--d) infinite alternate;
+}
+
+@keyframes dc-cloud {
+  from { transform: translateX(-46px); }
+  to { transform: translateX(60px); }
+}
+
+.dc-beam {
+  transform-origin: 160px 650px;
+  animation: dc-beam 9s ease-in-out infinite alternate;
+}
+
+@keyframes dc-beam {
+  from { transform: rotate(-1.6deg); }
+  to { transform: rotate(2.4deg); }
+}
+
+.dc-cape {
+  transform-origin: 0 -146px;
+  animation: dc-cape 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes dc-cape {
+  from { transform: skewX(4deg); }
+  to { transform: skewX(-7deg) scaleX(1.08); }
+}
+
+.dc-train {
+  animation: dc-train 16s linear infinite;
+}
+
+@keyframes dc-train {
+  from { transform: translateX(-1000px); }
+  to { transform: translateX(1300px); }
+}
+
+/* ───────── Прожектори й блискавки ───────── */
+
+.dc-beacon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.dc-ray {
+  position: absolute;
+  bottom: -60px;
+  width: 150px;
+  height: 560px;
+  margin-left: var(--x);
+  clip-path: polygon(44% 100%, 56% 100%, 100% 0, 0 0);
+  background: linear-gradient(0deg, rgba(255, 243, 192, 0.6), rgba(255, 243, 192, 0) 92%);
+  mix-blend-mode: screen;
+  transform-origin: 50% 100%;
+  animation: dc-ray 1.9s ease-in-out var(--d) infinite alternate;
+}
+
+@keyframes dc-ray {
+  from { transform: rotate(-24deg); }
+  to { transform: rotate(24deg); }
+}
+
+.dc-track {
+  position: absolute;
+  width: min(460px, 94vw);
+  overflow: visible;
+}
+
+.dc-lap {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 26 74;
+  animation: dc-lap 0.75s linear infinite;
+}
+
+.dc-lap.is-gold { stroke: #ffd75a; filter: drop-shadow(0 0 5px #ffd75a); }
+.dc-lap.is-red { stroke: #ff4a5c; animation-duration: 1.05s; filter: drop-shadow(0 0 5px #ff4a5c); }
+.dc-lap.is-blue { stroke: #6aa8ff; animation-duration: 0.9s; animation-direction: reverse; filter: drop-shadow(0 0 5px #6aa8ff); }
+
+@keyframes dc-lap {
+  to { stroke-dashoffset: -100; }
+}
+
+.dc-bolt {
+  position: absolute;
+  width: 46px;
+  fill: #fff3b0;
+  filter: drop-shadow(0 0 8px #ffd75a);
+  transform: rotate(var(--r)) translateX(min(196px, 38vw)) rotate(calc(var(--r) * -1));
+  animation: dc-bolt 0.92s steps(1) var(--d) infinite;
+}
+
+@keyframes dc-bolt {
+  0% { opacity: 1; }
+  22% { opacity: 0; }
+  34% { opacity: 0.9; }
+  46%, 100% { opacity: 0; }
+}
+
+.dc-sign {
+  position: absolute;
+  top: -14px;
+  width: 116px;
+  fill: #12204a;
+  filter: drop-shadow(0 0 16px rgba(255, 231, 150, 0.95));
+  animation: dc-sign 0.8s ease-in-out infinite alternate;
+}
+
+.dc-sign ellipse {
+  fill: #ffe796;
+}
+
+@keyframes dc-sign {
+  from { transform: scale(0.94); }
+  to { transform: scale(1.06); }
+}
+
+/* ───────── Вікна хмарочоса ───────── */
+
+.dc-tower {
+  position: relative;
+  width: min(100%, 980px);
+  height: var(--scene-h);
+  overflow: hidden;
+  border: 4px solid #ffd75a;
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 30%),
+    repeating-linear-gradient(90deg, transparent 0 58px, rgba(0, 0, 0, 0.26) 58px 62px),
+    repeating-linear-gradient(180deg, #27376b 0 30px, #1c2952 30px 32px);
+  box-shadow:
+    0 0 0 5px #0a1230,
+    0 16px 44px rgba(0, 0, 0, 0.65);
+}
+
+.dc-cell {
+  position: absolute;
+}
+
+.dc-window {
+  position: relative;
+  border: 4px solid #c39a3a;
+  border-bottom-width: 9px;
+  background: #0a1024;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+}
+
+.dc-room {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, #fff1b8, #e7a83c);
+  box-shadow: 0 0 22px rgba(255, 205, 100, 0.55);
+}
+
+.dc-blind {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 14%;
+  background: repeating-linear-gradient(180deg, #7a1f33 0 3px, #571223 3px 6px);
+}
+
+.dc-person {
+  position: absolute;
+  inset: 16% 10% 0;
+  display: grid;
+  place-items: end center;
+}
+
+.dc-photo {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 2px solid #12204a;
+  border-bottom: 0;
+  border-radius: 46% 46% 0 0;
+}
+
+.dc-photo .monogram {
+  background: linear-gradient(160deg, var(--tone), var(--tone-dark));
+}
+
+.dc-photo .monogram::before,
+.dc-photo .monogram::after {
+  display: none;
+}
+
+.dc-name {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0 9px;
+  border: 1px solid rgba(255, 215, 90, 0.6);
+  background: #0c1430;
+  color: #fff0b8;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.dc-rope {
+  position: absolute;
+  left: 50%;
+  bottom: 76%;
+  z-index: 4;
+  width: 4px;
+  height: var(--drop);
+  margin-left: -2px;
+  background: repeating-linear-gradient(180deg, #e8eefc 0 5px, #8b99bd 5px 10px);
+}
+
+.dc-rope svg {
+  position: absolute;
+  left: 50%;
+  bottom: -26px;
+  width: 44px;
+  margin-left: -22px;
+  overflow: visible;
+  fill: none;
+  stroke: #e8eefc;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.7));
+}
+
+.dc-cell.is-target {
+  z-index: 5;
+}
+
+.dc-cell.is-target .dc-rope {
+  animation: dc-throw calc(var(--step) * 0.45) cubic-bezier(0.5, 0, 0.8, 1) backwards;
+}
+
+@keyframes dc-throw {
+  0% { transform: translateY(calc(var(--drop) * -1 - 40px)); }
+  72% { transform: translateY(6px); }
+  100% { transform: none; }
+}
+
+.dc-cell.is-target .dc-window {
+  border-color: #ff5a6b;
+}
+
+.dc-cell.is-target .dc-name {
+  border-color: #ff5a6b;
+  color: #ffc2c8;
+}
+
+.dc-cell.is-out {
+  z-index: 4;
+}
+
+.dc-cell.is-out .dc-rope {
+  transform: translateY(-900px);
+  animation: dc-yank calc(var(--step) * 0.5) cubic-bezier(0.6, -0.1, 0.9, 0.6);
+}
+
+.dc-cell.is-out .dc-person {
+  opacity: 0;
+  animation: dc-yank calc(var(--step) * 0.5) cubic-bezier(0.6, -0.1, 0.9, 0.6);
+}
+
+@keyframes dc-yank {
+  0% { transform: none; opacity: 1; }
+  18% { transform: translateY(9px); opacity: 1; }
+  99% { transform: translateY(-900px); opacity: 1; }
+  100% { transform: translateY(-900px); opacity: 0; }
+}
+
+.dc-cell.is-out .dc-room {
+  background: linear-gradient(180deg, #16204a, #0a1024);
+  box-shadow: none;
+  transition: background 0.2s calc(var(--step) * 0.3), box-shadow 0.2s calc(var(--step) * 0.3);
+}
+
+.dc-cell.is-out .dc-window {
+  border-color: #5d5333;
+}
+
+.dc-cell.is-out .dc-name {
+  opacity: 0.45;
+}
+
+.dc-spot {
+  position: absolute;
+  left: 50%;
+  bottom: -10%;
+  z-index: 5;
+  width: 74%;
+  height: 130%;
+  margin-left: -37%;
+  clip-path: polygon(46% 100%, 54% 100%, 100% 0, 0 0);
+  background: linear-gradient(0deg, rgba(255, 243, 192, 0.85), rgba(255, 243, 192, 0.12));
+  animation: dc-ray-in 0.6s ease-out;
+}
+
+@keyframes dc-ray-in {
+  from { opacity: 0; transform: scaleX(0.2); }
+}
+
+.dc-cell.is-winner {
+  z-index: 6;
+  transform: translate(var(--to-x), var(--to-y)) scale(var(--grown));
+  transition: transform 0.9s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+
+.dc-cell.is-winner .dc-window {
+  border-color: #ffd75a;
+  box-shadow: 0 0 34px 6px rgba(255, 226, 140, 0.8);
+}
+
+.dc-badge {
+  position: absolute;
+  left: 50%;
+  bottom: -9%;
+  z-index: 4;
+  width: 48%;
+  margin-left: -24%;
+  fill: #12204a;
+  animation: dc-badge 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) 0.6s backwards;
+}
+
+.dc-badge ellipse {
+  fill: #ffe796;
+  stroke: #0a1230;
+  stroke-width: 5;
+}
+
+@keyframes dc-badge {
+  from { transform: scale(0); }
+}
+
+.scene-grapple.is-done .dc-cell:not(.is-winner),
+.scene-grapple.is-done .dc-name {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+@media (max-width: 600px) {
+  .dc-name {
+    padding: 0 5px;
+    font-size: 0.68rem;
+  }
+
+  .dc-window {
+    border-width: 3px;
+    border-bottom-width: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-beam,
+  .dc-cape,
+  .dc-cloud,
+  .dc-beacon *,
+  .dc-tower * {
+    animation: none !important;
+  }
+
+  .dc-train {
+    animation: none;
+  }
+}

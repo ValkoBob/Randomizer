@@ -1,10 +1,11 @@
-import type { CSSProperties } from 'react';
-import { RACE_FINISH, raceProgress, seededUnit } from '../../elimination';
+import { useMemo, type CSSProperties } from 'react';
+import { RACE_FINISH, raceLanes, raceProgress, seededUnit } from '../../elimination';
 import { hueFromName } from '../../participants/names';
 import { Tumbleweed } from '../Tumbleweed';
 import { Avatar } from './Avatar';
 import { Horse } from './Horse';
 import type { SceneProps } from './EliminationStage';
+import { useStageSize } from './useStageSize';
 
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
 
@@ -16,13 +17,14 @@ export function RaceScene({ participants, out, target, winnerId, done, stepMs }:
   const n = participants.length;
   const totalTicks = Math.max(1, 2 * (n - 1));
   const tick = out.length * 2 + (target ? 1 : 0);
-  const laneH = Math.max(42, Math.min(76, Math.floor(560 / Math.max(1, n))));
+  const [lanesRef, stage] = useStageSize();
+  const { cols, rows, laneH, horseH } = useMemo(() => raceLanes(n, stage.width, stage.height), [n, stage]);
 
   return (
-    <div className="race" style={{ '--lane-h': `${laneH}px`, '--finish': `${RACE_FINISH}%`, '--travel': `${stepMs * (target ? 0.45 : 0.55)}ms` } as Vars}>
+    <div className={`race ${cols > 1 ? 'is-split' : ''}`} style={{ '--cols': cols, '--rows': rows, '--lane-h': `${laneH}px`, '--horse-h': `${horseH}px`, '--finish': `${RACE_FINISH}%`, '--travel': `${stepMs * (target ? 0.45 : 0.55)}ms` } as Vars}>
       <div className="race-heading" aria-hidden="true"><span>ПРЕРІЯ · ВЕЛИКІ СКАЧКИ</span><span>ФІНІШ 🏁</span></div>
-      <div className="race-lanes">
-        {participants.map((p) => {
+      <div className="race-lanes" ref={lanesRef}>
+        {stage.width > 0 && participants.map((p) => {
           const outIndex = out.indexOf(p.id);
           const fallen = outIndex >= 0;
           const left = fallen

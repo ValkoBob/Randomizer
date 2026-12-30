@@ -46,10 +46,6 @@
   --card-name-color: #e8c26a;
   --card-name-bg: linear-gradient(180deg, #1f1618, #0e0a0b);
   --card-back-border: #8f0d15;
-  --card-back-inner-border: 1px solid rgba(232, 194, 106, 0.6);
-  --card-back-bg:
-    radial-gradient(circle at 50% 50%, rgba(192, 20, 30, 0.45), transparent 50%),
-    repeating-linear-gradient(45deg, #1d0b0e 0 9px, #0e0607 9px 18px);
 
   --overlay-bg: rgba(0, 0, 0, 0.85);
 }
@@ -57,14 +53,6 @@
 [data-theme='mafia'] .card-name {
   font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
-}
-
-[data-theme='mafia'] .card-back::after {
-  content: '';
-  position: absolute;
-  inset: 14px;
-  border: 1px solid rgba(232, 194, 106, 0.3);
-  border-radius: 6px;
 }
 
 /* ───────────── Новий рік / Різдво: ялинка, карамель, сніг ───────────── */
@@ -103,16 +91,8 @@
   --card-name-color: #f5c542;
   --card-name-bg: linear-gradient(180deg, #13402a, #0a2216);
   --card-back-border: #f5c542;
-  --card-back-inner-border: 1px dashed rgba(255, 255, 255, 0.75);
-  --card-back-bg:
-    radial-gradient(circle at 50% 50%, #0f4a2c 0 30%, #f5c542 30.5% 33%, transparent 33.5%),
-    repeating-linear-gradient(45deg, #c41e2a 0 12px, #f8f4ec 12px 24px);
 
   --overlay-bg: rgba(2, 12, 8, 0.82);
-}
-
-[data-theme='newyear'] .card-back-icon {
-  filter: drop-shadow(0 0 10px rgba(245, 197, 66, 0.8));
 }
 
 /* Snowfall: two layers of dots drifting at different speeds behind the app. */
@@ -191,13 +171,6 @@
   --card-name-color: #33240f;
   --card-name-bg: linear-gradient(180deg, #f8eed6, #e4d0a2);
   --card-back-border: #5a3e1b;
-  --card-back-inner-border: 1px solid rgba(255, 248, 230, 0.55);
-  /* A land tile: city with a wall on top, a road running down, fields around. */
-  --card-back-bg:
-    linear-gradient(180deg, #c9a46a 0 24%, #7d5a2c 24% 27%, transparent 27%),
-    linear-gradient(90deg, transparent 43%, #6d5a3a 43% 44%, #eadcb4 44% 56%, #6d5a3a 56% 57%, transparent 57%),
-    repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.06) 0 6px, transparent 6px 12px),
-    #6f9a3c;
 
   --overlay-bg: rgba(45, 28, 10, 0.72);
   color-scheme: light;
@@ -211,10 +184,6 @@
   font-family: 'Cormorant SC', Georgia, serif;
   font-weight: 700;
   font-size: clamp(1.05rem, 1.7vw, 1.35rem);
-}
-
-[data-theme='medieval'] .card-back-icon {
-  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
 }
 
 [data-theme='medieval'] .overlay-content h2 {
@@ -270,11 +239,6 @@
   --card-name-color: #3b2410;
   --card-name-bg: linear-gradient(180deg, #ecd8aa, #d4b47a);
   --card-back-border: #3b2410;
-  --card-back-inner-border: 2px dashed rgba(233, 194, 122, 0.7);
-  --card-back-bg:
-    radial-gradient(circle at 50% 50%, rgba(242, 193, 78, 0.35), transparent 50%),
-    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.08), transparent 40%),
-    linear-gradient(135deg, #7d4c25, #4a2a12);
 
   --overlay-bg: rgba(15, 8, 3, 0.82);
 }
@@ -352,15 +316,6 @@
   --card-name-color: #1a1a1a;
   --card-name-bg: #f4efe3;
   --card-back-border: #c8102e;
-  --card-back-inner-border: 2px solid rgba(26, 26, 26, 0.85);
-  /* Cross-stitch: red diamond lattice on linen, a medallion in the middle, a faint stitch grid. */
-  --card-back-bg:
-    radial-gradient(circle at 50% 50%, #f4efe3 0 26%, #1a1a1a 26.5% 29%, transparent 29.5%),
-    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 4px),
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 4px),
-    repeating-linear-gradient(45deg, transparent 0 13px, #c8102e 13px 17px),
-    repeating-linear-gradient(-45deg, transparent 0 13px, #c8102e 13px 17px),
-    #f4efe3;
 
   --overlay-bg: rgba(3, 10, 24, 0.82);
 }
@@ -398,10 +353,6 @@
 [data-theme='ukrainian'] .card-name::before {
   top: 0;
   height: 8px;
-}
-
-[data-theme='ukrainian'] .card-back-icon {
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
 }
 
 /* ───────────── Спецефекти під час тасування (src/components/ShuffleFx.tsx) ───────────── */

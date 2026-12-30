@@ -1,0 +1,407 @@
+/* ───────────── Академія круків: чорне, біле й трохи фіолетового ───────────── */
+
+[data-theme='raven'] {
+  --bg: #15121f;
+  --bg-raised: #221e30;
+  --bg-input: #322c4680;
+  --accent: #a893d8;
+  --accent-rgb: 168, 147, 216;
+  --accent-light: #ddd2f7;
+  --accent-light-rgb: 221, 210, 247;
+  --highlight: #efeaf8;
+  --highlight-rgb: 239, 234, 248;
+  --secondary-rgb: 143, 47, 60;
+  --text: #f4f1fa;
+  --muted: #c0b8d2;
+
+  --font-display: 'Oranienbaum', 'Times New Roman', serif;
+  --title-weight: 400;
+  --title-spacing: 0.02em;
+  --title-color: #f6f3fc;
+  --title-shadow: 0 2px 0 #0c0a12, 0 0 26px rgba(168, 147, 216, 0.65);
+
+  --body-bg: linear-gradient(180deg, #120f1c, #3b3354 60%, #1c1829);
+
+  --btn-primary-text: #17141f;
+  --btn-primary-bg: linear-gradient(180deg, #ffffff, #cbc3dc);
+
+  --card-front-border: #17141f;
+  --card-name-color: #17141f;
+  --card-name-bg: #efeaf8;
+  --card-back-border: #0c0a12;
+
+  --overlay-bg: rgba(14, 11, 22, 0.92);
+}
+
+[data-theme='raven'] .header h1 {
+  font-size: clamp(2.2rem, 5.2vw, 3.7rem);
+}
+
+[data-theme='raven'] .btn-primary {
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 3px #17141f,
+    0 0 0 5px #a893d8,
+    0 12px 26px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme='raven'] .header .btn-secondary {
+  border-color: rgba(221, 210, 247, 0.45);
+  background: rgba(21, 18, 31, 0.88);
+}
+
+[data-theme='raven'] .header .btn-secondary:hover:not(:disabled) {
+  background: rgba(54, 47, 78, 0.96);
+}
+
+/* Initials cut from black paper on an ivory cameo. */
+[data-theme='raven'] .monogram {
+  color: #17141f;
+  background:
+    repeating-linear-gradient(90deg, rgba(12, 10, 18, 0.34) 0 9px, transparent 9px 18px),
+    linear-gradient(180deg, var(--tone), var(--tone-dark));
+}
+
+[data-theme='raven'] .monogram::before {
+  inset: 10% 15%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 32%, #ffffff, #e4dcf0 70%, #c9bedb);
+  box-shadow:
+    0 0 0 4px #17141f,
+    0 0 0 7px #cbc3dc,
+    0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='raven'] .monogram::after {
+  inset: 14% 20%;
+  border: 2px dotted rgba(23, 20, 31, 0.6);
+  border-radius: 50%;
+}
+
+[data-theme='raven'] .participant-list .monogram::before {
+  inset: 5%;
+  box-shadow: none;
+}
+
+[data-theme='raven'] .participant-list .monogram::after {
+  display: none;
+}
+
+/* Moving details */
+
+.we-window {
+  animation: we-window 7s ease-in-out var(--d) infinite;
+}
+
+@keyframes we-window {
+  0%, 88%, 100% { opacity: 1; }
+  92% { opacity: 0.55; }
+  95% { opacity: 0.9; }
+}
+
+.we-cloud {
+  animation: we-drift 60s linear var(--d) infinite alternate;
+}
+
+.we-mist {
+  animation: we-drift 26s ease-in-out var(--d) infinite alternate;
+}
+
+@keyframes we-drift {
+  from { transform: translateX(-90px); }
+  to { transform: translateX(110px); }
+}
+
+.we-bolt {
+  opacity: 0;
+  animation: we-bolt 11s linear infinite;
+}
+
+@keyframes we-bolt {
+  0%, 92%, 94%, 97%, 100% { opacity: 0; }
+  93%, 95.5% { opacity: 0.85; }
+}
+
+/* ───────── Зграя круків ───────── */
+
+.we-flock {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.we-bird {
+  position: absolute;
+  width: 104px;
+  animation: we-circle var(--t) linear infinite;
+}
+
+.we-bird svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.45));
+}
+
+@keyframes we-circle {
+  from { transform: rotate(var(--from)) translateX(calc(min(180px, 36vw) * var(--r))) rotate(180deg); }
+  to { transform: rotate(calc(var(--from) + 360deg)) translateX(calc(min(180px, 36vw) * var(--r))) rotate(180deg); }
+}
+
+.we-wing {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: we-flap 0.22s ease-in-out infinite alternate;
+}
+
+@keyframes we-flap {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.45); }
+}
+
+.we-feather {
+  position: absolute;
+  width: 9px;
+  height: 30px;
+  border-radius: 90% 10% 90% 10%;
+  background: linear-gradient(90deg, #0c0a12 46%, #6d6096 46% 54%, #1d1829 54%);
+  animation: we-feather 2.4s linear var(--d) infinite;
+}
+
+@keyframes we-feather {
+  0% { transform: translate(var(--x), -150px) rotate(20deg); opacity: 0; }
+  15% { opacity: 1; }
+  50% { transform: translate(calc(var(--x) + 34px), 20px) rotate(-50deg); }
+  100% { transform: translate(var(--x), 200px) rotate(60deg); opacity: 0; }
+}
+
+/* ───────── Стіна портретів ───────── */
+
+.we-wall {
+  position: relative;
+  width: min(100%, 980px);
+  height: var(--scene-h);
+  overflow: hidden;
+  border: 5px solid #17141f;
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, transparent calc(100% - 22px), #0f0c18 calc(100% - 22px) calc(100% - 18px), #2f2942 calc(100% - 18px)),
+    radial-gradient(ellipse at 50% 40%, rgba(203, 189, 240, 0.3), transparent 68%),
+    repeating-linear-gradient(90deg, #3a3350 0 26px, #2d2740 26px 52px);
+  box-shadow:
+    0 0 0 2px #a893d8,
+    0 16px 44px rgba(0, 0, 0, 0.65);
+}
+
+.we-place,
+.we-hand {
+  position: absolute;
+}
+
+.we-portrait {
+  position: relative;
+  transform: rotate(var(--tilt));
+  transform-origin: 50% 2%;
+}
+
+.we-wire {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 12%;
+  overflow: visible;
+}
+
+.we-frame {
+  position: absolute;
+  inset: 11% 4% 4%;
+  overflow: hidden;
+  border: calc(var(--size) * 0.07) solid #17141f;
+  outline: 2px solid #a59cbd;
+  outline-offset: calc(var(--size) * -0.035);
+  border-radius: 4px;
+  background: #17141f;
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.5);
+}
+
+.we-face {
+  width: 100%;
+  height: 100%;
+  filter: grayscale(0.55) contrast(1.05);
+}
+
+.we-face .monogram {
+  color: #f6f3fc;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.we-face .monogram::before,
+.we-face .monogram::after {
+  display: none;
+}
+
+.we-crack {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.we-plate {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  max-width: 96%;
+  padding: 0 9px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 1px solid #17141f;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f6f3fc, #bdb3d2);
+  color: #17141f;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 20px;
+  transform: translateX(-50%);
+}
+
+.we-ghost {
+  position: absolute;
+  inset: 13% 7% 6%;
+  border-radius: 3px;
+  background: rgba(203, 189, 240, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(221, 210, 247, 0.22);
+  opacity: 0;
+}
+
+.we-place.is-target {
+  z-index: 3;
+}
+
+.we-place.is-target .we-portrait {
+  animation: we-swing calc(var(--step) * 0.45) ease-in-out;
+}
+
+@keyframes we-swing {
+  0%, 50% { transform: rotate(var(--tilt)); }
+  62% { transform: rotate(13deg); }
+  76% { transform: rotate(-15deg); }
+  90% { transform: rotate(18deg); }
+  100% { transform: rotate(-8deg); }
+}
+
+.we-place.is-target .we-plate {
+  background: #8f2f3c;
+  color: #fff;
+}
+
+.we-place.is-out {
+  z-index: 2;
+}
+
+.we-place.is-out .we-ghost {
+  opacity: 1;
+}
+
+.we-place.is-out .we-crack {
+  opacity: 0.9;
+}
+
+.we-place.is-out .we-portrait {
+  opacity: 0;
+  animation: we-fall calc(var(--step) * 0.52) cubic-bezier(0.5, 0, 0.9, 0.6);
+}
+
+@keyframes we-fall {
+  0% { transform: rotate(-8deg); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(420px) rotate(64deg); opacity: 0; }
+}
+
+.we-hand {
+  z-index: 5;
+  transition:
+    left calc(var(--step) * 0.24) linear,
+    top calc(var(--step) * 0.24) ease-in-out;
+  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.55));
+}
+
+.we-hand svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.we-fingers {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+.we-hand.is-walking .we-fingers {
+  animation: we-walk 0.16s ease-in-out infinite alternate;
+}
+
+.we-hand.is-walking .we-fingers.is-odd {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes we-walk {
+  from { transform: rotate(-16deg); }
+  to { transform: rotate(14deg) translateY(-5%); }
+}
+
+.we-hand.is-tapping .we-fingers {
+  animation: we-tap 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes we-tap {
+  to { transform: translateY(-8%); }
+}
+
+.we-place.is-winner {
+  z-index: 6;
+  transform: translate(var(--to-x), var(--to-y)) scale(var(--grown));
+  transition: transform 0.9s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+
+.we-place.is-winner .we-face {
+  filter: none;
+}
+
+.we-place.is-winner .we-frame {
+  box-shadow:
+    0 0 0 2px #efeaf8,
+    0 0 34px 8px rgba(203, 189, 240, 0.85);
+}
+
+.scene-portraits.is-done .we-place:not(.is-winner),
+.scene-portraits.is-done .we-plate {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+@media (max-width: 600px) {
+  .we-plate {
+    padding: 0 4px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .we-flock *,
+  .we-wall * {
+    animation: none !important;
+  }
+
+  .we-bird {
+    transform: rotate(var(--from)) translateX(calc(min(180px, 36vw) * var(--r))) rotate(180deg);
+  }
+
+  .we-hand {
+    transition: none;
+  }
+}

@@ -1,0 +1,401 @@
+/* ───────────── Шлях через дюни: спека, прянощі, два місяці ───────────── */
+
+[data-theme='dune'] {
+  --bg: #3a1a0c;
+  --bg-raised: #5a2c14;
+  --bg-input: #8a4c2480;
+  --accent: #f0963c;
+  --accent-rgb: 240, 150, 60;
+  --accent-light: #ffdfa8;
+  --accent-light-rgb: 255, 223, 168;
+  --highlight: #6cc0f5;
+  --highlight-rgb: 108, 192, 245;
+  --secondary-rgb: 47, 143, 216;
+  --text: #fff5e4;
+  --muted: #ecc9a0;
+
+  --font-display: 'Jura', 'Segoe UI', sans-serif;
+  --title-weight: 700;
+  --title-spacing: 0.14em;
+  --title-color: #fff3da;
+  --title-shadow: 0 2px 3px rgba(74, 26, 6, 0.9), 0 0 24px rgba(74, 26, 6, 0.85);
+
+  --body-bg: linear-gradient(180deg, #27456b, #b56a4a 40%, #6e2f0e);
+
+  --btn-primary-text: #2c1004;
+  --btn-primary-bg: linear-gradient(180deg, #ffd28a, #ea8430);
+
+  --card-front-border: #f2d3a0;
+  --card-name-color: #4a1c08;
+  --card-name-bg: #f6dcae;
+  --card-back-border: #4a1c08;
+
+  --overlay-bg: rgba(48, 20, 8, 0.92);
+}
+
+[data-theme='dune'] .header h1 {
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  text-transform: uppercase;
+}
+
+[data-theme='dune'] .header .subtitle {
+  color: #fff0d8;
+  text-shadow: 0 1px 4px rgba(60, 20, 4, 0.95), 0 0 12px rgba(60, 20, 4, 0.7);
+}
+
+[data-theme='dune'] .btn-primary {
+  border-radius: 999px 18px;
+}
+
+[data-theme='dune'] .header .btn-secondary {
+  border-color: rgba(255, 223, 168, 0.5);
+  background: rgba(74, 32, 12, 0.88);
+}
+
+[data-theme='dune'] .header .btn-secondary:hover:not(:disabled) {
+  background: rgba(122, 58, 24, 0.95);
+}
+
+/* Initials on a sun-bleached disc with a blue ring, like spice-stained eyes. */
+[data-theme='dune'] .monogram {
+  color: #fff;
+  background: linear-gradient(170deg, #f3cf93, #d98a42 70%, #a8551f);
+  text-shadow: 0 2px 5px rgba(40, 12, 0, 0.75);
+}
+
+[data-theme='dune'] .monogram::before {
+  inset: 12%;
+  border: 3px solid #fbe6bd;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 30%, var(--tone), var(--tone-dark) 78%);
+  box-shadow: 0 0 0 4px #2f8fd8, 0 4px 10px rgba(60, 20, 0, 0.55);
+}
+
+[data-theme='dune'] .monogram::after {
+  inset: auto 0 0;
+  height: 22%;
+  border-radius: 0;
+  background: radial-gradient(ellipse at 28% 120%, #b8602a 62%, transparent 63%), radial-gradient(ellipse at 82% 130%, #8f431a 62%, transparent 63%);
+}
+
+[data-theme='dune'] .participant-list .monogram::before {
+  inset: 5%;
+  border-width: 1px;
+  box-shadow: none;
+}
+
+[data-theme='dune'] .participant-list .monogram::after {
+  display: none;
+}
+
+/* Moving details */
+
+.du-flyer {
+  animation: du-hover 7s ease-in-out infinite alternate;
+}
+
+@keyframes du-hover {
+  from { transform: translate(0, 0); }
+  to { transform: translate(46px, -24px); }
+}
+
+.du-wings {
+  transform-origin: 8px -4px;
+  animation: du-flap 0.12s linear infinite alternate;
+}
+
+@keyframes du-flap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0.72); }
+}
+
+.du-spice {
+  animation: du-spice 5s ease-in-out infinite alternate;
+}
+
+@keyframes du-spice {
+  from { transform: translate(-14px, 6px); opacity: 0.45; }
+  to { transform: translate(22px, -12px); opacity: 1; }
+}
+
+/* ───────── Піщана буря ───────── */
+
+.du-storm {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.du-haze {
+  position: absolute;
+  width: min(480px, 96vw);
+  aspect-ratio: 1.2;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 214, 140, 0.75), rgba(224, 130, 52, 0.42) 62%, transparent);
+}
+
+.du-band {
+  position: absolute;
+  width: min(calc(var(--w) * 4.6), 100vw);
+  max-width: min(460px, 96vw);
+  fill: #ffdc9c;
+  opacity: 0.72;
+  animation: du-whirl var(--t) linear infinite;
+}
+
+.du-band:nth-of-type(even) {
+  fill: #c96a26;
+}
+
+@keyframes du-whirl {
+  to { transform: rotate(360deg); }
+}
+
+.du-grain {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #fff0b8;
+  box-shadow: 0 0 6px #ff9d3c;
+  animation: du-grain var(--t) linear infinite;
+}
+
+@keyframes du-grain {
+  from { transform: rotate(var(--a)) translateX(calc(min(230px, 45vw) * var(--r))); }
+  to { transform: rotate(calc(var(--a) + 360deg)) translateX(calc(min(230px, 45vw) * var(--r))); }
+}
+
+/* ───────── Хробак під піском ───────── */
+
+.du-sands {
+  position: relative;
+  width: min(100%, 980px);
+  height: var(--scene-h);
+  overflow: hidden;
+  border: 5px solid #f2d3a0;
+  border-radius: 26px 10px;
+  background:
+    radial-gradient(ellipse at 22% 8%, rgba(255, 232, 176, 0.75), transparent 52%),
+    radial-gradient(ellipse at 84% 96%, rgba(122, 48, 14, 0.6), transparent 56%),
+    #dd9048;
+  box-shadow:
+    0 0 0 3px #6e2f0e,
+    0 16px 44px rgba(50, 16, 0, 0.6);
+}
+
+.du-ripples {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #a85a24;
+  stroke-width: 2;
+  opacity: 0.6;
+}
+
+.du-ridge {
+  fill: #b8622a;
+  stroke: #ffe0a4;
+  opacity: 0.42;
+}
+
+.du-ripples path {
+  vector-effect: non-scaling-stroke;
+}
+
+.du-cell {
+  position: absolute;
+}
+
+.du-body {
+  position: relative;
+}
+
+.du-pit {
+  position: absolute;
+  inset: -4%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #2c0e04, #7a3a14 62%, rgba(156, 79, 30, 0.6) 82%, transparent);
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.du-hood {
+  position: absolute;
+  inset: 4%;
+  padding: 7%;
+  border-radius: 54% 46% 48% 52% / 58% 58% 42% 42%;
+  background: linear-gradient(150deg, #8a6446, #4f3626 70%);
+  box-shadow: 9px 12px 10px -4px rgba(84, 32, 6, 0.6);
+  transform: rotate(var(--lean));
+}
+
+.du-photo {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 3px solid #f6dcae;
+  border-radius: 50%;
+}
+
+.du-photo .monogram {
+  background: radial-gradient(circle at 38% 30%, var(--tone), var(--tone-dark) 80%);
+}
+
+.du-photo .monogram::before,
+.du-photo .monogram::after {
+  display: none;
+}
+
+.du-name {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  max-width: 104%;
+  overflow: hidden;
+  padding: 0 9px;
+  border-radius: 10px 4px;
+  background: #4a1c08;
+  color: #ffeccb;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.du-cell.is-target {
+  z-index: 3;
+}
+
+.du-cell.is-target .du-pit {
+  opacity: 1;
+  transform: scale(1.12);
+  transition: transform calc(var(--step) * 0.4) ease-in, opacity calc(var(--step) * 0.2);
+}
+
+.du-cell.is-target .du-hood {
+  animation: du-quake 0.1s linear infinite alternate;
+}
+
+@keyframes du-quake {
+  from { transform: translate(-3px, 1px) rotate(calc(var(--lean) - 3deg)); }
+  to { transform: translate(3px, -1px) rotate(calc(var(--lean) + 3deg)); }
+}
+
+.du-cell.is-target .du-name {
+  background: #b8300e;
+}
+
+.du-cell.is-out {
+  z-index: 2;
+}
+
+.du-cell.is-out .du-hood {
+  opacity: 0;
+  transform: rotate(200deg) scale(0.08);
+  transition: transform calc(var(--step) * 0.36) ease-in, opacity calc(var(--step) * 0.1) calc(var(--step) * 0.28);
+}
+
+.du-cell.is-out .du-pit {
+  opacity: 0.55;
+  transform: scale(0.8);
+  transition: transform 0.4s, opacity 0.4s;
+}
+
+.du-cell.is-out .du-name {
+  opacity: 0.45;
+}
+
+.du-maw {
+  position: absolute;
+  inset: -14%;
+  width: 128%;
+  height: 128%;
+  opacity: 0;
+  animation: du-maw calc(var(--step) * 0.54) ease-in-out;
+}
+
+@keyframes du-maw {
+  0% { opacity: 0; transform: scale(0.3) rotate(-30deg); }
+  28% { opacity: 1; transform: scale(1.12) rotate(0deg); }
+  66% { opacity: 1; transform: scale(1) rotate(16deg); }
+  100% { opacity: 0; transform: scale(0.2) rotate(50deg); }
+}
+
+.du-spray {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2);
+  border-radius: 50%;
+  background: #f6c67e;
+  opacity: 0;
+  animation: du-spray calc(var(--step) * 0.46) ease-out;
+}
+
+@keyframes du-spray {
+  0% { opacity: 1; transform: rotate(var(--a)) translateX(calc(var(--size, 110px) * 0.4)); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(calc(var(--size, 110px) * 0.95)) scale(0.4); }
+}
+
+.du-gust {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 236, 190, 0.32) 48%, transparent 64%);
+  pointer-events: none;
+  animation: du-gust 4.5s linear infinite;
+}
+
+@keyframes du-gust {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.du-cell.is-winner {
+  z-index: 7;
+  transform: translate(var(--to-x), var(--to-y)) scale(var(--grown));
+  transition: transform 0.9s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+
+.du-cell.is-winner .du-hood {
+  box-shadow: 0 0 0 4px #2f8fd8, 0 0 30px 10px rgba(255, 240, 190, 0.95);
+  transform: none;
+}
+
+.scene-worm.is-done .du-cell:not(.is-winner),
+.scene-worm.is-done .du-name {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+@media (max-width: 600px) {
+  .du-sands {
+    border-width: 3px;
+  }
+
+  .du-name {
+    padding: 0 4px;
+    font-size: 0.68rem;
+  }
+
+  .du-photo {
+    border-width: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .du-flyer,
+  .du-wings,
+  .du-spice,
+  .du-storm *,
+  .du-sands * {
+    animation: none !important;
+  }
+}

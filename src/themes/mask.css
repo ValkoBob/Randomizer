@@ -1,0 +1,406 @@
+/* ───────────── Маска: нічний клуб, свінг і зелений вихор ───────────── */
+
+[data-theme='mask'] {
+  --bg: #1a0636;
+  --bg-raised: #2b0f52;
+  --bg-input: #3a1a68;
+  --accent: #35c93f;
+  --accent-rgb: 53, 201, 63;
+  --accent-light: #d5ff72;
+  --accent-light-rgb: 213, 255, 114;
+  --highlight: #ffe03a;
+  --highlight-rgb: 255, 224, 58;
+  --secondary-rgb: 255, 79, 139;
+  --text: #fdf4ff;
+  --muted: #d6bfe8;
+
+  --font-display: 'Seymour One', 'Arial Black', sans-serif;
+  --title-weight: 400;
+  --title-spacing: 0;
+  --title-color: #ffe03a;
+  --title-shadow:
+    0 3px 0 #1c8a2c,
+    0 6px 0 #0c4a18,
+    0 8px 22px rgba(20, 0, 44, 0.8);
+
+  --body-bg: linear-gradient(180deg, #1a0636, #4a1583 60%, #1f0838);
+
+  --btn-primary-text: #0e3314;
+  --btn-primary-bg: linear-gradient(180deg, #d8ff6a, #35c93f);
+
+  --card-front-border: #ffe03a;
+  --card-name-color: #3a0f6a;
+  --card-name-bg: linear-gradient(180deg, #ffe95e, #f2bd18);
+  --card-back-border: #4a1583;
+
+  --overlay-bg: rgba(20, 3, 42, 0.86);
+}
+
+/* The face is wide: keep the title on one line on phones. */
+[data-theme='mask'] .header h1 {
+  font-size: clamp(1.7rem, 5vw, 3.4rem);
+}
+
+[data-theme='mask'] .btn-primary {
+  border: 2px solid #f3ffc0;
+}
+
+/* The buttons sit on the red curtain, so they need a dark base. */
+[data-theme='mask'] .header .btn-secondary {
+  border-color: rgba(255, 224, 58, 0.55);
+  background: rgba(42, 8, 78, 0.78);
+}
+
+[data-theme='mask'] .header .btn-secondary:hover:not(:disabled) {
+  background: rgba(74, 21, 131, 0.92);
+}
+
+[data-theme='mask'] .header .subtitle {
+  color: #fdf4ff;
+  text-shadow: 0 1px 4px rgba(20, 0, 44, 0.9);
+}
+
+[data-theme='mask'] .card-name {
+  font-family: var(--font-display);
+}
+
+/* Initials on the label of a vinyl record. */
+[data-theme='mask'] .monogram {
+  color: #fffdf2;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  background:
+    repeating-conic-gradient(from 0deg at 50% 44%, rgba(255, 224, 58, 0.16) 0 9deg, transparent 9deg 18deg),
+    radial-gradient(circle at 50% 44%, #a23fd8, #3a1070 88%);
+}
+
+[data-theme='mask'] .monogram::before {
+  content: '';
+  inset: 6%;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 20deg, transparent 0 8%, rgba(255, 255, 255, 0.28) 13%, transparent 19% 58%, rgba(255, 255, 255, 0.22) 63%, transparent 69%),
+    repeating-radial-gradient(circle, #17131c 0 3px, #2b2533 3px 4px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='mask'] .monogram::after {
+  content: '';
+  inset: 20%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, var(--tone), var(--tone-dark) 105%);
+  box-shadow:
+    0 0 0 3px #ffe03a,
+    inset 0 0 0 4px rgba(255, 255, 255, 0.12);
+}
+
+/* The display face is very wide: two initials must fit the label. */
+[data-theme='mask'] .monogram span {
+  font-size: 0.68em;
+}
+
+[data-theme='mask'] .participant-list .monogram::before {
+  inset: 2%;
+}
+
+[data-theme='mask'] .participant-list .monogram::after {
+  inset: 15%;
+}
+
+.mk-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mk-sway 1.1s ease-in-out var(--d, 0s) infinite alternate;
+}
+
+@keyframes mk-sway {
+  from { transform: rotate(-2.4deg); }
+  to { transform: rotate(2.4deg) scaleY(0.985); }
+}
+
+.mk-beam {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: mk-beam 6s ease-in-out infinite alternate;
+}
+
+.mk-beam.is-right {
+  animation-delay: -4s;
+}
+
+@keyframes mk-beam {
+  from { transform: rotate(-9deg); }
+  to { transform: rotate(11deg); }
+}
+
+.mk-note {
+  animation: mk-note 4.8s ease-out var(--d) infinite;
+}
+
+@keyframes mk-note {
+  0% { transform: translateY(60px); opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { transform: translateY(-80px); opacity: 0; }
+}
+
+/* ───────── Вихор ───────── */
+
+.funnel {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 14px rgba(120, 255, 90, 0.5));
+}
+
+.funnel-band {
+  animation: funnel-sway 0.7s ease-in-out var(--d) infinite alternate;
+}
+
+@keyframes funnel-sway {
+  from { transform: translateX(calc(var(--sway) * -1)); }
+  to { transform: translateX(var(--sway)); }
+}
+
+.funnel-streak {
+  animation: funnel-spin 0.5s linear infinite;
+}
+
+@keyframes funnel-spin {
+  to { stroke-dashoffset: -100; }
+}
+
+.twister {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(480px, 98%);
+  aspect-ratio: 480 / 330;
+  transform: translate(-50%, -54%);
+}
+
+.twister-dance {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 56%;
+  height: 100%;
+  margin-left: -28%;
+  animation: twister-dance 1.9s ease-in-out infinite alternate;
+}
+
+@keyframes twister-dance {
+  from { transform: translateX(-34%) rotate(-5deg); }
+  to { transform: translateX(34%) rotate(5deg); }
+}
+
+.twister-bit {
+  position: absolute;
+  left: 50%;
+  top: var(--y);
+  color: #ffe03a;
+  font-size: 2rem;
+  line-height: 1;
+  text-shadow: 0 2px 4px rgba(20, 0, 44, 0.8);
+  animation: twister-bit 2.4s linear var(--d) infinite;
+}
+
+.twister-bit.is-pink {
+  color: #ff8ab4;
+}
+
+@keyframes twister-bit {
+  0% { transform: translate(-190px, 10px) scale(0.9) rotate(0); opacity: 1; }
+  25% { transform: translate(0, 34px) scale(1.4) rotate(90deg); opacity: 1; }
+  50% { transform: translate(170px, 8px) scale(0.9) rotate(180deg); opacity: 0.9; }
+  75% { transform: translate(0, -20px) scale(0.5) rotate(270deg); opacity: 0.25; }
+  100% { transform: translate(-190px, 10px) scale(0.9) rotate(360deg); opacity: 1; }
+}
+
+/* ───────── Сцена клубу ───────── */
+
+.club {
+  position: relative;
+  width: min(100%, 980px);
+  height: var(--scene-h);
+  border: 3px solid #ffe03a;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 50% 60%, #571a94, #1c0739 80%);
+  box-shadow:
+    0 0 0 5px #4a1583,
+    0 0 34px rgba(255, 224, 58, 0.3),
+    0 18px 50px rgba(0, 0, 0, 0.5);
+}
+
+.club-rays {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 17px;
+  background: repeating-conic-gradient(from 0deg at 50% 108%, rgba(80, 220, 90, 0.13) 0 6deg, transparent 6deg 12deg);
+}
+
+.club-spot {
+  position: absolute;
+  inset: 0;
+  border-radius: 17px;
+  background: radial-gradient(ellipse 34% 60% at 50% 52%, rgba(255, 249, 190, 0.75), rgba(255, 224, 58, 0.22) 60%, transparent 75%);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.guest {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition:
+    transform 0.8s cubic-bezier(0.3, 1.3, 0.5, 1),
+    opacity 0.5s;
+}
+
+/* Marquee bulbs around a guest */
+.guest-light {
+  position: relative;
+  flex: none;
+  aspect-ratio: 1;
+  max-width: 100%;
+  padding: 8%;
+  border-radius: 50%;
+  background: #2a0a4e;
+  box-shadow:
+    inset 0 0 0 2px #ffe03a,
+    0 6px 16px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.4s;
+}
+
+.guest-light::after {
+  content: '';
+  position: absolute;
+  inset: 3%;
+  border: clamp(3px, 0.4vw, 5px) dotted #fff3b0;
+  border-radius: 50%;
+}
+
+.guest-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.guest-photo .monogram {
+  background: linear-gradient(150deg, var(--tone), var(--tone-dark));
+}
+
+.guest-photo .monogram span,
+[data-theme='mask'] .guest-photo .monogram span,
+[data-theme='mask'] .guest-photo.monogram span {
+  font-size: 0.85em;
+}
+
+.guest-photo .monogram::before,
+.guest-photo .monogram::after {
+  display: none;
+}
+
+.guest-name {
+  position: relative;
+  max-width: 100%;
+  margin-top: 5px;
+  padding: 1px 9px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 99px;
+  background: rgba(24, 4, 48, 0.88);
+  color: #ffef9a;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 21px;
+}
+
+.guest.is-target .guest-photo {
+  animation: guest-shake 0.12s linear infinite alternate;
+}
+
+@keyframes guest-shake {
+  from { transform: rotate(-9deg) scale(1.03); }
+  to { transform: rotate(9deg) scale(1.03); }
+}
+
+.guest.is-out .guest-photo {
+  opacity: 0;
+  transform: scale(0);
+  animation: guest-suck calc(var(--step) * 0.6) ease-in;
+}
+
+@keyframes guest-suck {
+  from { opacity: 1; transform: none; }
+  70% { opacity: 1; }
+  to { opacity: 0; transform: translateY(-46%) rotate(900deg) scale(0.08); }
+}
+
+.guest.is-out .guest-light {
+  box-shadow: inset 0 0 0 2px #6a4b86;
+}
+
+.guest.is-out .guest-light::after {
+  border-color: #5c3d78;
+}
+
+.guest.is-out .guest-name {
+  color: #a891bd;
+  text-decoration: line-through;
+}
+
+.whirl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  opacity: 0.94;
+  pointer-events: none;
+  transition:
+    transform calc(var(--step) * 0.4) cubic-bezier(0.5, 0, 0.3, 1),
+    opacity 0.35s;
+}
+
+.scene-twister.is-done .whirl {
+  opacity: 0;
+}
+
+.scene-twister.is-done .club-spot {
+  opacity: 1;
+}
+
+.scene-twister.is-done .guest:not(.is-winner) {
+  opacity: 0;
+}
+
+.guest.is-winner {
+  z-index: 5;
+  transform: translate(var(--to-x), var(--to-y)) scale(var(--grown));
+}
+
+@media (max-width: 600px) {
+  .guest-name {
+    padding: 1px 6px;
+    font-size: 0.7rem;
+  }
+
+  .twister-bit {
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twister *,
+  .twister-dance {
+    animation: none !important;
+  }
+
+  .twister-bit {
+    display: none;
+  }
+}

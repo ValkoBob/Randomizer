@@ -1,6 +1,6 @@
 import { motion, type MotionStyle, type TargetAndTransition, type Transition } from 'motion/react';
 import type { Participant } from '../participants/types';
-import { useTheme } from '../themes/ThemeContext';
+import { CardBackArt } from './art/ThemeArt';
 import { Monogram } from './Monogram';
 
 type CardProps = {
@@ -18,7 +18,6 @@ type CardProps = {
  * The shared layoutId lets the same card fly between the table, the deck and the winner overlay.
  */
 export function Card({ participant, faceDown = false, flipDelay = 0, className = '', style, animate, transition }: CardProps) {
-  const theme = useTheme();
   return (
     <motion.div
       layout
@@ -44,7 +43,7 @@ export function Card({ participant, faceDown = false, flipDelay = 0, className =
           <div className="card-name">{participant.name}</div>
         </div>
         <div className="card-face card-back" aria-hidden="true">
-          <span className="card-back-icon">{theme.cardBackIcon}</span>
+          <CardBackArt />
         </div>
       </motion.div>
     </motion.div>

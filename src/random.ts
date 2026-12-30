@@ -44,25 +44,40 @@ export function interleave<T>(left: readonly T[], right: readonly T[]): T[] {
   return result;
 }
 
-export function riffle<T>(items: readonly T[]): T[] {
-  const cut = riffleCut(items.length);
-  return interleave(items.slice(0, cut), items.slice(cut));
+/**
+ * One visible pass over the deck: the half that slides left and the order after merging.
+ * A few riffles alone keep the top card on top too often, so the last pass is a full
+ * Fisher–Yates shuffle; the cards are face down, it looks the same.
+ */
+export function shufflePass<T>(deck: readonly T[], isLast: boolean): { left: T[]; next: T[] } {
+  const cut = riffleCut(deck.length);
+  const left = deck.slice(0, cut);
+  return { left, next: isLast ? shuffle(deck) : interleave(left, deck.slice(cut)) };
+}
+
+/** With fewer participants, skipping the last winner would make the result known in advance. */
+const MIN_FOR_NO_REPEAT = 3;
+
+/** Uniformly random winner; `lastWinnerId`, if given and in the round, is skipped. */
+export function pickWinner(ids: readonly string[], lastWinnerId: string | null = null): string {
+  const candidates = ids.length >= MIN_FOR_NO_REPEAT ? ids.filter((id) => id !== lastWinnerId) : ids;
+  return candidates[randomInt(candidates.length)];
 }
 
 export type ScanStep = { pos: number; delay: number };
 
 /**
  * Steps for the highlight running over the cards: a few full laps that slow down
- * and stop exactly on `winnerPos`. `delay` is how long the highlight stays on the step.
+ * and stop exactly on `winnerPos`. It begins on the card at `start`. `delay` is how long the highlight stays on the step.
  */
-export function buildScanSchedule(count: number, winnerPos: number, minDelay = 60, maxDelay = 520): ScanStep[] {
+export function buildScanSchedule(count: number, winnerPos: number, start = 0, minDelay = 60, maxDelay = 520): ScanStep[] {
   if (count <= 0) return [];
   const laps = count <= 6 ? 3 : count <= 15 ? 2 : 1;
-  const total = laps * count + winnerPos + 1;
+  const total = laps * count + ((winnerPos - start + count) % count) + 1;
   const steps: ScanStep[] = [];
   for (let k = 0; k < total; k++) {
     const t = total === 1 ? 1 : k / (total - 1);
-    steps.push({ pos: k % count, delay: Math.round(minDelay + (maxDelay - minDelay) * t ** 3) });
+    steps.push({ pos: (start + k) % count, delay: Math.round(minDelay + (maxDelay - minDelay) * t ** 3) });
   }
   return steps;
 }
