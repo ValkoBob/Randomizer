@@ -1,0 +1,473 @@
+/* ───────────── Книга темряви: сутінки, старий будинок і зілля ───────────── */
+
+[data-theme='coven'] {
+  --bg: #26163f;
+  --bg-raised: #372057;
+  --bg-input: #50317680;
+  --accent: #f08ab4;
+  --accent-rgb: 240, 138, 180;
+  --accent-light: #ffd0e0;
+  --accent-light-rgb: 255, 208, 224;
+  --highlight: #ffd98a;
+  --highlight-rgb: 255, 217, 138;
+  --secondary-rgb: 79, 199, 164;
+  --text: #fff5f4;
+  --muted: #dcc6e2;
+
+  --font-display: 'Marck Script', 'Segoe Script', cursive;
+  --title-weight: 400;
+  --title-spacing: 0;
+  --title-color: #fff0d2;
+  --title-shadow: 0 2px 0 #5a1f54, 0 0 24px rgba(255, 170, 120, 0.75);
+
+  --body-bg: linear-gradient(180deg, #2a1a52, #8a3f86 55%, #1f3a38);
+
+  --btn-primary-text: #3d1230;
+  --btn-primary-bg: linear-gradient(180deg, #ffe3a8, #f59ab0);
+
+  --card-front-border: #d9a04a;
+  --card-name-color: #4a1c44;
+  --card-name-bg: #fbe9cc;
+  --card-back-border: #1a3024;
+
+  --overlay-bg: rgba(32, 16, 54, 0.9);
+}
+
+[data-theme='coven'] .header h1 {
+  font-size: clamp(2.4rem, 5.6vw, 4rem);
+}
+
+[data-theme='coven'] .btn-primary {
+  box-shadow:
+    0 0 0 3px #7a2a6a,
+    0 0 22px rgba(255, 170, 190, 0.55),
+    0 10px 22px rgba(30, 10, 50, 0.5);
+}
+
+[data-theme='coven'] .header .btn-secondary {
+  border-color: rgba(255, 208, 224, 0.5);
+  background: rgba(38, 22, 63, 0.88);
+}
+
+[data-theme='coven'] .header .btn-secondary:hover:not(:disabled) {
+  background: rgba(78, 46, 118, 0.96);
+}
+
+/* Initials in a gilded mirror over a page of spells. */
+[data-theme='coven'] .monogram {
+  color: #fff8ea;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 240, 200, 0.2), transparent 62%),
+    linear-gradient(160deg, #f6e6c4, #dcbc86);
+  text-shadow: 0 2px 6px rgba(30, 10, 40, 0.65);
+}
+
+[data-theme='coven'] .monogram::before {
+  inset: 11% 16%;
+  border-radius: 50%;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0 24%, transparent 24.5% 34%, rgba(255, 255, 255, 0.18) 34.5% 41%, transparent 41.5%),
+    radial-gradient(circle at 40% 30%, var(--tone), var(--tone-dark));
+  box-shadow:
+    0 0 0 5px #d9a04a,
+    0 0 0 7px #8a5420,
+    0 8px 16px rgba(60, 24, 40, 0.5);
+}
+
+[data-theme='coven'] .monogram::after {
+  inset: 8.5% 13.5%;
+  border: 3px dotted #ffe9b8;
+  border-radius: 50%;
+}
+
+[data-theme='coven'] .participant-list .monogram::before {
+  inset: 5%;
+  box-shadow: none;
+}
+
+[data-theme='coven'] .participant-list .monogram::after {
+  display: none;
+}
+
+/* Moving details */
+
+.ch-window {
+  animation: ch-window 5s ease-in-out var(--d) infinite alternate;
+}
+
+@keyframes ch-window {
+  from { opacity: 1; }
+  to { opacity: 0.8; }
+}
+
+.ch-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ch-flame 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes ch-flame {
+  from { transform: scale(1.04, 0.92) skewX(-3deg); }
+  to { transform: scale(0.94, 1.1) skewX(4deg); }
+}
+
+.ch-bubble {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ch-bubble 1.9s ease-in var(--d, 0s) infinite;
+}
+
+@keyframes ch-bubble {
+  0% { transform: scale(0.2); opacity: 0.9; }
+  80% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.ch-steam {
+  animation: ch-steam 3.4s ease-out infinite;
+}
+
+@keyframes ch-steam {
+  0% { transform: translateY(16px); opacity: 0; }
+  40% { opacity: 0.55; }
+  100% { transform: translateY(-26px); opacity: 0; }
+}
+
+.ch-glow {
+  animation: ch-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes ch-glow {
+  from { transform: translateY(8px); opacity: 0.35; }
+  to { transform: translateY(-10px); opacity: 1; }
+}
+
+/* ───────── Книга гортає сторінки ───────── */
+
+.ch-magic {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.ch-book {
+  position: absolute;
+  width: min(400px, 84vw);
+  height: 132px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #24402f, #3f6448 48%, #1a3024 50%, #3f6448 52%, #24402f);
+  box-shadow: 0 16px 34px rgba(20, 8, 36, 0.7), 0 0 60px rgba(255, 224, 150, 0.55);
+  perspective: 900px;
+  transform: translateY(158px) perspective(700px) rotateX(38deg);
+  transform-style: preserve-3d;
+}
+
+.ch-page {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  width: calc(50% - 9px);
+  background:
+    repeating-linear-gradient(180deg, transparent 0 13px, rgba(110, 70, 40, 0.4) 13px 15px) 50% 60% / 74% 72% no-repeat,
+    linear-gradient(90deg, #f0dca8, #fff4d6);
+}
+
+.ch-page.is-left {
+  left: 9px;
+  border-radius: 8px 0 0 8px;
+}
+
+.ch-page.is-right,
+.ch-page.is-turning {
+  right: 9px;
+  border-radius: 0 8px 8px 0;
+}
+
+.ch-page.is-turning {
+  transform-origin: 0 50%;
+  animation: ch-turn 0.9s ease-in-out var(--d) infinite;
+}
+
+@keyframes ch-turn {
+  from { transform: rotateY(0); }
+  to { transform: rotateY(-180deg); }
+}
+
+.ch-sign {
+  position: absolute;
+  width: 78px;
+  color: #ffe9a8;
+  filter: drop-shadow(0 0 9px rgba(255, 170, 90, 0.95));
+  animation: ch-orbit 2.4s linear infinite;
+}
+
+.ch-sign svg {
+  display: block;
+}
+
+@keyframes ch-orbit {
+  from { transform: rotate(var(--from)) translateX(min(200px, 38vw)) rotate(calc(var(--from) * -1)); }
+  to { transform: rotate(calc(var(--from) + 360deg)) translateX(min(200px, 38vw)) rotate(calc(var(--from) * -1 - 360deg)); }
+}
+
+.ch-spark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffe9a8;
+  box-shadow: 0 0 10px 3px rgba(255, 150, 190, 0.85);
+  animation: ch-spark 1.8s ease-out var(--d) infinite;
+}
+
+@keyframes ch-spark {
+  0% { transform: translate(calc(var(--x) * 0.5), 150px) scale(1.2); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(var(--x), -190px) scale(0.2); opacity: 0; }
+}
+
+/* ───────── Горище: зілля проти дзеркал ───────── */
+
+.ch-attic {
+  position: relative;
+  width: min(100%, 980px);
+  height: var(--scene-h);
+  overflow: hidden;
+  border: 5px solid #5a2f24;
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, #7a4a34, #4a2a20) 0 100% / 100% 24px no-repeat,
+    linear-gradient(58deg, #5a3a34 0 12%, transparent 12.2%),
+    linear-gradient(-58deg, #5a3a34 0 12%, transparent 12.2%),
+    radial-gradient(ellipse at 50% 40%, rgba(255, 190, 130, 0.42), transparent 66%),
+    repeating-linear-gradient(90deg, #6b3f5e 0 58px, #613854 58px 61px);
+  box-shadow:
+    0 0 0 3px #d9a04a,
+    0 16px 44px rgba(26, 10, 44, 0.6);
+}
+
+.ch-rosette {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 88%;
+  color: #ffd98a;
+  opacity: 0.1;
+  transform: translate(-50%, -52%);
+}
+
+.ch-spot {
+  position: absolute;
+}
+
+.ch-body {
+  position: relative;
+}
+
+.ch-mirror,
+.ch-mirror svg,
+.ch-ash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ch-photo {
+  position: absolute;
+  inset: 11% 13.5% 13%;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #2a1838;
+}
+
+.ch-photo .monogram {
+  background: radial-gradient(circle at 40% 30%, var(--tone), var(--tone-dark));
+}
+
+.ch-photo .monogram::before,
+.ch-photo .monogram::after {
+  display: none;
+}
+
+.ch-ash,
+.ch-halo {
+  opacity: 0;
+}
+
+.ch-name {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  max-width: 100%;
+  padding: 0 9px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 10px;
+  background: #fbe9cc;
+  color: #4a1c44;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 20px;
+  transform: translateX(-50%);
+}
+
+.ch-spot.is-target {
+  z-index: 3;
+}
+
+.ch-spot.is-target .ch-mirror {
+  animation: ch-tremble calc(var(--step) * 0.45) ease-in;
+}
+
+@keyframes ch-tremble {
+  0%, 40% { transform: none; }
+  55%, 75% { transform: rotate(-4deg); }
+  65%, 85% { transform: rotate(4deg); }
+}
+
+.ch-spot.is-target .ch-name {
+  background: var(--potion);
+  color: #24102e;
+}
+
+.ch-potion {
+  position: absolute;
+  left: 26%;
+  top: 18%;
+  z-index: 5;
+  width: 48%;
+  filter: drop-shadow(0 0 10px var(--potion));
+  animation:
+    ch-throw-x calc(var(--step) * 0.45) linear,
+    ch-throw-y calc(var(--step) * 0.45) cubic-bezier(0.2, 0.7, 0.5, 1);
+}
+
+@keyframes ch-throw-x {
+  from { translate: -260px 0; rotate: -560deg; scale: 1.5; }
+}
+
+@keyframes ch-throw-y {
+  from { transform: translateY(330px); }
+  70% { transform: translateY(-26px); }
+  to { transform: none; }
+}
+
+.ch-spot.is-out .ch-mirror {
+  opacity: 0;
+  animation: ch-vanish calc(var(--step) * 0.3) ease-in;
+}
+
+@keyframes ch-vanish {
+  0% { transform: scale(1); opacity: 1; filter: brightness(1.6); }
+  100% { transform: scale(0.6, 1.15); opacity: 0; filter: brightness(2.6); }
+}
+
+.ch-spot.is-out .ch-ash {
+  opacity: 0.95;
+  transition: opacity 0.3s calc(var(--step) * 0.2);
+}
+
+.ch-spot.is-out .ch-name {
+  background: rgba(251, 233, 204, 0.28);
+  color: #ffe9dc;
+  text-decoration: line-through;
+}
+
+.ch-burst {
+  position: absolute;
+  inset: -12% -10% 0;
+  z-index: 4;
+}
+
+.ch-burst b {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 42%;
+  height: 100%;
+  margin-left: -21%;
+  border-radius: 50% 50% 46% 46% / 74% 74% 26% 26%;
+  background: radial-gradient(ellipse at 50% 84%, #fffbe6 0 18%, var(--potion) 44%, transparent 72%);
+  transform-origin: 50% 100%;
+  opacity: 0;
+  animation: ch-blaze calc(var(--step) * 0.52) ease-out;
+}
+
+@keyframes ch-blaze {
+  0% { transform: translateX(var(--x)) scale(0.5, 0.1); opacity: 1; }
+  35% { transform: translateX(var(--x)) scale(1.1, calc(var(--s) * 1.15)) skewX(-4deg); opacity: 1; }
+  60% { transform: translateX(var(--x)) scale(0.9, var(--s)) skewX(5deg); opacity: 0.9; }
+  100% { transform: translateX(var(--x)) scale(0.3, 0.3); opacity: 0; }
+}
+
+.ch-burst i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 14px;
+  clip-path: polygon(50% 0, 100% 70%, 30% 100%, 0 40%);
+  background: #f4eaff;
+  opacity: 0;
+  animation: ch-shard calc(var(--step) * 0.5) ease-out;
+}
+
+@keyframes ch-shard {
+  0% { transform: none; opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+}
+
+.ch-spot.is-winner {
+  z-index: 6;
+  transform: translate(var(--to-x), var(--to-y)) scale(var(--grown));
+  transition: transform 0.9s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+
+.ch-spot.is-winner .ch-halo {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  width: 142%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 233, 168, 0.4), rgba(255, 150, 190, 0.18) 60%, transparent 70%);
+  color: #ffe9a8;
+  opacity: 1;
+  animation: ch-halo 14s linear infinite;
+}
+
+.ch-halo {
+  transform: translate(-50%, -50%);
+}
+
+@keyframes ch-halo {
+  from { transform: translate(-50%, -50%) rotate(0); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.scene-potions.is-done .ch-spot:not(.is-winner),
+.scene-potions.is-done .ch-name {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+@media (max-width: 600px) {
+  .ch-name {
+    padding: 0 5px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch-magic *,
+  .ch-attic * {
+    animation: none !important;
+  }
+
+  .ch-sign {
+    transform: rotate(var(--from)) translateX(min(200px, 38vw)) rotate(calc(var(--from) * -1));
+  }
+}

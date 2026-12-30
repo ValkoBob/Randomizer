@@ -1,0 +1,436 @@
+/* ───────────── Судний день світів: залізо, зелене сяйво, зіткнення планет ───────────── */
+
+[data-theme='doom'] {
+  --bg: #0a1f16;
+  --bg-raised: #133526;
+  --bg-input: #2a5a4280;
+  --accent: #7dff9a;
+  --accent-rgb: 125, 255, 154;
+  --accent-light: #d6ffdc;
+  --accent-light-rgb: 214, 255, 220;
+  --highlight: #e6c45a;
+  --highlight-rgb: 230, 196, 90;
+  --secondary-rgb: 201, 166, 64;
+  --text: #f0fff2;
+  --muted: #b2d1bc;
+
+  --font-display: 'Tektur', 'Arial Black', sans-serif;
+  --title-weight: 800;
+  --title-spacing: 0.02em;
+  --title-color: #dfe7ea;
+  --title-shadow: 0 2px 0 #56636b, 0 4px 0 #2a343a, 0 0 26px rgba(125, 255, 154, 0.75);
+
+  --body-bg: linear-gradient(180deg, #061410, #0f4a33 60%, #0d2b1f);
+
+  --btn-primary-text: #06180f;
+  --btn-primary-bg: linear-gradient(180deg, #a6ffb8, #3fcf6a);
+
+  --card-front-border: #8d9aa3;
+  --card-name-color: #e8f3ea;
+  --card-name-bg: #10291d;
+  --card-back-border: #061410;
+
+  --overlay-bg: rgba(5, 18, 12, 0.92);
+}
+
+[data-theme='doom'] .header h1 {
+  font-size: clamp(1.8rem, 4.3vw, 3rem);
+}
+
+[data-theme='doom'] .header .subtitle {
+  color: #e4f7e7;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+[data-theme='doom'] .btn-primary {
+  border-radius: 4px;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+}
+
+[data-theme='doom'] .header .btn-secondary {
+  border-color: rgba(201, 166, 64, 0.65);
+  background: rgba(10, 31, 22, 0.88);
+}
+
+[data-theme='doom'] .header .btn-secondary:hover:not(:disabled) {
+  background: rgba(31, 90, 60, 0.95);
+}
+
+/* Initials on a riveted iron plate with a coloured core. */
+[data-theme='doom'] .monogram {
+  color: #fff;
+  background: linear-gradient(155deg, #a9b4bb, #5d6a72 55%, #7d8a93);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+[data-theme='doom'] .monogram::before {
+  inset: 13%;
+  border: 3px solid #c9a640;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, var(--tone), var(--tone-dark) 75%);
+  box-shadow: inset 0 0 0 4px #10291d, 0 3px 8px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme='doom'] .monogram::after {
+  inset: 5%;
+  border-radius: 0;
+  background:
+    radial-gradient(circle, #e8eef0 0 3px, #3a464d 3.5px 5px, transparent 5.5px) 0 0 / 12px 12px no-repeat,
+    radial-gradient(circle, #e8eef0 0 3px, #3a464d 3.5px 5px, transparent 5.5px) 100% 0 / 12px 12px no-repeat,
+    radial-gradient(circle, #e8eef0 0 3px, #3a464d 3.5px 5px, transparent 5.5px) 0 100% / 12px 12px no-repeat,
+    radial-gradient(circle, #e8eef0 0 3px, #3a464d 3.5px 5px, transparent 5.5px) 100% 100% / 12px 12px no-repeat;
+}
+
+[data-theme='doom'] .participant-list .monogram::before {
+  inset: 5%;
+  border-width: 1px;
+  box-shadow: none;
+}
+
+[data-theme='doom'] .participant-list .monogram::after {
+  display: none;
+}
+
+/* Moving details */
+
+.dm-clash {
+  transform-origin: 1010px 190px;
+  animation: dm-clash 0.24s linear infinite alternate;
+}
+
+@keyframes dm-clash {
+  from { transform: translate(-1px, 1px); }
+  to { transform: translate(2px, -1px); }
+}
+
+.dm-strike {
+  animation: dm-strike 5.4s steps(1) infinite;
+}
+
+@keyframes dm-strike {
+  0%, 100% { opacity: 0; }
+  60% { opacity: 1; }
+  62% { opacity: 0.2; }
+  64% { opacity: 1; }
+  69% { opacity: 0; }
+}
+
+.dm-embers {
+  animation: dm-embers 6s ease-in-out infinite alternate;
+}
+
+@keyframes dm-embers {
+  from { transform: translateY(20px); opacity: 0.4; }
+  to { transform: translateY(-40px); opacity: 1; }
+}
+
+/* ───────── Розлом у небі ───────── */
+
+.dm-rift {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.dm-tear {
+  position: absolute;
+  width: min(420px, 90vw);
+  aspect-ratio: 1.15;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(214, 255, 200, 0.6), rgba(63, 207, 106, 0.36) 60%, transparent);
+  animation: dm-tear 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes dm-tear {
+  from { transform: scale(0.88); }
+  to { transform: scale(1.1); }
+}
+
+.dm-arc {
+  position: absolute;
+  width: 110px;
+  overflow: visible;
+  fill: none;
+  stroke: #d6ffdc;
+  stroke-width: 5;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px #3fcf6a);
+  transform: rotate(var(--r)) translateY(min(170px, 34vw));
+  animation: dm-arc 1s steps(1) var(--d) infinite;
+}
+
+@keyframes dm-arc {
+  0% { opacity: 1; }
+  16% { opacity: 0.15; }
+  26% { opacity: 1; }
+  40%, 100% { opacity: 0; }
+}
+
+.dm-orbit {
+  position: absolute;
+  width: 92px;
+  animation: dm-orbit 1.7s linear infinite;
+}
+
+.dm-orbit.is-second {
+  width: 76px;
+  animation-delay: -0.85s;
+}
+
+.dm-orbit svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 0 12px rgba(125, 255, 154, 0.8));
+}
+
+@keyframes dm-orbit {
+  0% { transform: rotate(0deg) translateX(min(196px, 39vw)) rotate(0deg); }
+  50% { transform: rotate(180deg) translateX(min(170px, 34vw)) rotate(-180deg); }
+  100% { transform: rotate(360deg) translateX(min(196px, 39vw)) rotate(-360deg); }
+}
+
+/* ───────── Світи в порожнечі ───────── */
+
+.dm-void {
+  position: relative;
+  width: min(100%, 980px);
+  height: var(--scene-h);
+  overflow: hidden;
+  border: 5px solid #8d9aa3;
+  border-radius: 8px;
+  background:
+    radial-gradient(ellipse at 88% 108%, rgba(63, 207, 106, 0.5), transparent 46%),
+    radial-gradient(ellipse at 20% 10%, rgba(31, 122, 69, 0.55), transparent 52%),
+    #050f0b;
+  box-shadow:
+    0 0 0 3px #c9a640,
+    0 16px 44px rgba(0, 0, 0, 0.7);
+}
+
+.dm-star {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #dfffe4;
+  opacity: 0.7;
+}
+
+.dm-cell {
+  position: absolute;
+}
+
+.dm-body {
+  position: relative;
+}
+
+.dm-half {
+  position: absolute;
+  inset: 0;
+}
+
+.dm-globe {
+  position: absolute;
+  inset: 3%;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--sea);
+  box-shadow: inset 0 0 0 5px var(--sea);
+}
+
+.dm-photo {
+  position: absolute;
+  inset: 8%;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.dm-photo .monogram {
+  background: radial-gradient(circle at 36% 30%, var(--tone), var(--tone-dark) 80%);
+}
+
+.dm-photo .monogram::before,
+.dm-photo .monogram::after {
+  display: none;
+}
+
+.dm-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.5), transparent 26%);
+  box-shadow: inset -8px -10px 18px rgba(0, 0, 0, 0.5);
+}
+
+.dm-ringed {
+  position: absolute;
+  inset: -2%;
+  border-radius: 50%;
+  box-shadow: 0 0 18px 2px var(--sea);
+  opacity: 0.8;
+}
+
+.dm-name {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  max-width: 104%;
+  overflow: hidden;
+  padding: 0 9px;
+  border: 1px solid #c9a640;
+  border-radius: 3px;
+  background: #0a1f16;
+  color: #e8f3ea;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.dm-cell.is-target {
+  z-index: 3;
+}
+
+.dm-cell.is-target .dm-body {
+  animation: dm-tremble 0.09s linear infinite alternate;
+}
+
+@keyframes dm-tremble {
+  from { transform: translate(-2px, 1px); }
+  to { transform: translate(2px, -1px); }
+}
+
+.dm-cell.is-target .dm-ringed {
+  box-shadow: 0 0 26px 8px #7dff9a;
+  opacity: 1;
+}
+
+.dm-cell.is-target .dm-name {
+  border-color: #7dff9a;
+  background: #1f7a45;
+}
+
+.dm-cell.is-out .dm-ringed {
+  opacity: 0;
+}
+
+.dm-cell.is-out .dm-half {
+  clip-path: var(--clip);
+  opacity: 0.2;
+  filter: grayscale(1);
+  transform: translate(-7%, 3%) rotate(-9deg);
+  transition:
+    transform calc(var(--step) * 0.4) cubic-bezier(0.2, 0.8, 0.4, 1),
+    opacity calc(var(--step) * 0.4) ease-in,
+    filter calc(var(--step) * 0.4) ease-in;
+}
+
+.dm-cell.is-out .dm-half.is-right {
+  transform: translate(7%, 5%) rotate(11deg);
+}
+
+.dm-cell.is-out .dm-name {
+  opacity: 0.45;
+}
+
+.dm-burst {
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f4ffd8, rgba(125, 255, 154, 0.75) 40%, transparent 68%);
+  opacity: 0;
+  animation: dm-burst calc(var(--step) * 0.34) ease-out;
+}
+
+@keyframes dm-burst {
+  0% { opacity: 1; transform: scale(0.3); }
+  100% { opacity: 0; transform: scale(1.25); }
+}
+
+.dm-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: visible;
+  fill: none;
+  stroke: #eaffdc;
+  stroke-width: 5;
+  stroke-linejoin: round;
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 0 8px #3fcf6a);
+  animation: dm-hit calc(var(--step) * 0.36) steps(1);
+}
+
+@keyframes dm-hit {
+  0% { opacity: 1; }
+  30% { opacity: 0.3; }
+  45% { opacity: 1; }
+  80%, 100% { opacity: 0; }
+}
+
+.dm-hand {
+  position: absolute;
+  right: 1%;
+  bottom: -26px;
+  z-index: 6;
+  width: clamp(76px, 12%, 116px);
+  pointer-events: none;
+  transform: rotate(-14deg);
+  transition: transform 0.2s;
+}
+
+.dm-hand.is-raised {
+  transform: translateY(-14px) rotate(-22deg);
+}
+
+.dm-hand svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 0 14px rgba(125, 255, 154, 0.75));
+}
+
+.dm-cell.is-winner {
+  z-index: 7;
+  transform: translate(var(--to-x), var(--to-y)) scale(var(--grown));
+  transition: transform 0.9s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+
+.dm-cell.is-winner .dm-ringed {
+  box-shadow: 0 0 30px 8px #7dff9a, 0 0 0 3px #e6c45a;
+  opacity: 1;
+}
+
+.scene-worlds.is-done .dm-cell:not(.is-winner),
+.scene-worlds.is-done .dm-name {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+@media (max-width: 600px) {
+  .dm-void {
+    border-width: 3px;
+  }
+
+  .dm-name {
+    padding: 0 4px;
+    font-size: 0.68rem;
+  }
+
+  .dm-hand {
+    width: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-clash,
+  .dm-strike,
+  .dm-embers,
+  .dm-rift *,
+  .dm-void * {
+    animation: none !important;
+  }
+}

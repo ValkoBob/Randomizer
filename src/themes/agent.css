@@ -1,0 +1,420 @@
+/* ───────────── Агент 007: казино над затокою, чорний лак і золото ───────────── */
+
+[data-theme='agent'] {
+  --bg: #06181f;
+  --bg-raised: #0d2831;
+  --bg-input: #14363f;
+  --accent: #d3a54c;
+  --accent-rgb: 211, 165, 76;
+  --accent-light: #ffe3a3;
+  --accent-light-rgb: 255, 227, 163;
+  --highlight: #f7d583;
+  --highlight-rgb: 247, 213, 131;
+  --secondary-rgb: 178, 51, 60;
+  --text: #f5efe2;
+  --muted: #b7cac8;
+
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --title-weight: 600;
+  --title-spacing: 4px;
+  --title-color: #fff4dc;
+  --title-shadow:
+    0 2px 0 #7d5a1d,
+    0 0 26px rgba(211, 165, 76, 0.5),
+    0 4px 14px rgba(0, 12, 18, 0.8);
+
+  --body-bg: linear-gradient(180deg, #051a26, #1c5a60 60%, #06181f);
+
+  --btn-primary-text: #0a1b20;
+  --btn-primary-bg: linear-gradient(180deg, #ffe7ae, #c08f35);
+
+  --card-front-border: #c79a44;
+  --card-name-color: #ffe9bc;
+  --card-name-bg: linear-gradient(180deg, #12282e, #060f13);
+  --card-back-border: #c79a44;
+
+  --overlay-bg: rgba(2, 14, 19, 0.86);
+}
+
+[data-theme='agent'] .header h1 {
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  line-height: 1.12;
+}
+
+[data-theme='agent'] .btn-primary {
+  border: 1px solid #fff0c8;
+}
+
+[data-theme='agent'] .card-name {
+  font-family: var(--font-display);
+  letter-spacing: 0.6px;
+}
+
+/* Initials on a casino chip lying on green baize. */
+[data-theme='agent'] .monogram {
+  color: #fffaf0;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);
+  background:
+    repeating-linear-gradient(48deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 4px),
+    radial-gradient(circle at 50% 40%, #14705e, #06302f 90%);
+}
+
+[data-theme='agent'] .monogram::before {
+  content: '';
+  inset: 11%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 66%, rgba(0, 0, 0, 0.3) 71%),
+    repeating-conic-gradient(from -11deg, #fbf3df 0 22deg, var(--tone) 22deg 60deg);
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.4),
+    0 7px 12px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='agent'] .monogram::after {
+  content: '';
+  inset: 22%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 34%, var(--tone), var(--tone-dark) 92%);
+  box-shadow:
+    0 0 0 2px #fbf3df,
+    inset 0 0 0 3px rgba(255, 255, 255, 0.14);
+}
+
+[data-theme='agent'] .participant-list .monogram::before {
+  inset: 3%;
+}
+
+[data-theme='agent'] .participant-list .monogram::after {
+  inset: 18%;
+}
+
+.ag-yacht {
+  animation: ag-bob 5s ease-in-out infinite alternate;
+}
+
+@keyframes ag-bob {
+  from { transform: translateY(-3px) rotate(-0.5deg); }
+  to { transform: translateY(4px) rotate(0.6deg); }
+}
+
+.ag-heli {
+  animation: ag-hover 13s ease-in-out infinite alternate;
+}
+
+@keyframes ag-hover {
+  from { transform: translate(-60px, 10px) rotate(-3deg); }
+  50% { transform: translate(40px, -16px) rotate(2deg); }
+  to { transform: translate(130px, 8px) rotate(-2deg); }
+}
+
+.ag-searchlight {
+  transform-box: fill-box;
+  transform-origin: 75% 0;
+  animation: ag-search 6s ease-in-out infinite alternate;
+}
+
+@keyframes ag-search {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(16deg); }
+}
+
+.ag-rotor {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-rotor 0.14s linear infinite alternate;
+}
+
+@keyframes ag-rotor {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.35); }
+}
+
+/* ───────── Приціл над колодою ───────── */
+
+.scope {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(520px, 100%);
+  height: calc(var(--card-h, 240px) + 80px);
+  transform: translate(-50%, -50%);
+}
+
+.scope-sight {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(250px, 62%);
+  aspect-ratio: 1;
+  margin: calc(min(250px, 62%) / -2) 0 0 calc(min(250px, 62%) / -2);
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+  animation: scope-sweep 2.4s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+
+.scope-sight svg {
+  display: block;
+  width: 100%;
+}
+
+@keyframes scope-sweep {
+  0%, 100% { transform: translate(-34%, -22%); }
+  22% { transform: translate(38%, -14%) scale(0.92); }
+  46% { transform: translate(20%, 28%); }
+  70% { transform: translate(-38%, 20%) scale(1.06); }
+  86% { transform: translate(0, 0); }
+}
+
+.scope-dot {
+  filter: drop-shadow(0 0 6px #ff2b2b);
+  animation: art-flicker 0.4s linear infinite alternate;
+}
+
+/* ───────── Лазерний коридор ───────── */
+
+.corridor {
+  position: relative;
+  width: min(100%, 980px);
+  height: var(--scene-h);
+  overflow: hidden;
+  border: 1px solid rgba(211, 165, 76, 0.55);
+  border-radius: 14px;
+  background:
+    linear-gradient(90deg, #0d2027, #23424a calc(var(--wall) - 3px), #040c0f calc(var(--wall) - 2px), transparent calc(var(--wall)) calc(100% - var(--wall)), #040c0f calc(100% - var(--wall) + 2px), #23424a calc(100% - var(--wall) + 3px), #0d2027),
+    repeating-linear-gradient(90deg, transparent 0 118px, rgba(0, 0, 0, 0.45) 118px 120px),
+    repeating-linear-gradient(0deg, transparent 0 118px, rgba(0, 0, 0, 0.45) 118px 120px),
+    radial-gradient(ellipse at 50% 45%, #1e4650, #081a20 78%);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+}
+
+.laser {
+  position: absolute;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 9px;
+  transform-origin: 0 50%;
+  background: #ff5a4d;
+  box-shadow:
+    0 0 6px 1px #ff2418,
+    0 0 16px 2px rgba(255, 36, 24, 0.55);
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.laser.is-idle {
+  opacity: 0.55;
+  animation: laser-hum 2.6s ease-in-out var(--d) infinite alternate;
+}
+
+@keyframes laser-hum {
+  from { opacity: 0.28; }
+  to { opacity: 0.7; }
+}
+
+.laser.is-shot {
+  z-index: 4;
+  height: 5px;
+  margin-top: -2.5px;
+  background: #fff0ec;
+  box-shadow:
+    0 0 10px 3px #ff2418,
+    0 0 30px 6px rgba(255, 36, 24, 0.8);
+  animation: laser-shot 0.16s ease-out;
+}
+
+@keyframes laser-shot {
+  from { clip-path: inset(-90px 100% -90px 0); }
+  to { clip-path: inset(-90px -40px -90px 0); }
+}
+
+.corridor-alarm {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(255, 24, 16, 0.55));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.corridor.is-alarm .corridor-alarm {
+  opacity: 1;
+}
+
+.spy {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition:
+    transform 0.8s cubic-bezier(0.3, 1.2, 0.5, 1),
+    opacity 0.5s;
+}
+
+/* A surveillance camera frame around the photo */
+.spy-frame {
+  position: relative;
+  flex: none;
+  width: 100%;
+  padding: 7%;
+  --c: #7ce8d0;
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / 22% 3px,
+    linear-gradient(var(--c), var(--c)) 0 0 / 3px 22%,
+    linear-gradient(var(--c), var(--c)) 100% 0 / 22% 3px,
+    linear-gradient(var(--c), var(--c)) 100% 0 / 3px 22%,
+    linear-gradient(var(--c), var(--c)) 0 100% / 22% 3px,
+    linear-gradient(var(--c), var(--c)) 0 100% / 3px 22%,
+    linear-gradient(var(--c), var(--c)) 100% 100% / 22% 3px,
+    linear-gradient(var(--c), var(--c)) 100% 100% / 3px 22%;
+  background-repeat: no-repeat;
+}
+
+.spy-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 2px solid rgba(var(--accent-rgb), 0.45);
+  border-radius: 6px;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.6);
+  transition: filter 0.4s;
+}
+
+.spy-photo .monogram {
+  background: linear-gradient(150deg, var(--tone), var(--tone-dark));
+}
+
+.spy-photo .monogram::before,
+.spy-photo .monogram::after {
+  display: none;
+}
+
+.spy-cage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: translateY(-42%);
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.6));
+}
+
+.spy-name {
+  max-width: 100%;
+  margin-top: 5px;
+  padding: 1px 9px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 4px;
+  background: rgba(4, 14, 18, 0.88);
+  color: #ffe9bc;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 21px;
+}
+
+.spy.is-target {
+  z-index: 4;
+}
+
+.spy.is-target .spy-frame {
+  --c: #ff4a3d;
+  animation: wanderer-caught 0.1s linear infinite alternate;
+}
+
+.spy.is-target .spy-photo {
+  filter: brightness(1.15) sepia(0.6) hue-rotate(-40deg) saturate(2.4);
+}
+
+.spy.is-out .spy-frame {
+  --c: #59686a;
+}
+
+.spy.is-out .spy-photo {
+  filter: grayscale(1) brightness(0.45);
+}
+
+.spy.is-out .spy-cage {
+  opacity: 1;
+  transform: none;
+  transition: transform 0.32s cubic-bezier(0.6, 0, 0.9, 0.6), opacity 0.1s;
+}
+
+.spy.is-out .spy-name {
+  color: #8fa0a2;
+  text-decoration: line-through;
+}
+
+.vault-door {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 96%;
+  max-width: 94%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.92);
+  transition: opacity 0.4s, transform 0.6s;
+}
+
+.vault-leaf {
+  transition: transform 0.55s cubic-bezier(0.6, 0, 0.2, 1) 0.1s;
+}
+
+.vault-leaf.is-left { transform-origin: 46px 200px; }
+.vault-leaf.is-right { transform-origin: 354px 200px; }
+
+.vault-rays {
+  transform-origin: 200px 200px;
+  animation: art-spin 14s linear infinite;
+}
+
+.scene-lasers.is-done .vault-door {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.scene-lasers.is-done .vault-leaf {
+  transform: scaleX(0.12);
+}
+
+.scene-lasers.is-done .laser {
+  opacity: 0;
+  animation: none;
+}
+
+.scene-lasers.is-done .spy:not(.is-winner) {
+  opacity: 0;
+}
+
+.spy.is-winner {
+  z-index: 5;
+  transform: translate(var(--to-x), var(--to-y)) scale(var(--grown));
+}
+
+.spy.is-winner .spy-frame {
+  --c: transparent;
+}
+
+.spy.is-winner .spy-photo {
+  box-shadow:
+    0 0 0 3px #fff0c2,
+    0 6px 24px rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 600px) {
+  .spy-name {
+    padding: 1px 5px;
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scope-sight,
+  .scope-dot {
+    animation: none !important;
+  }
+}

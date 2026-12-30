@@ -40,3 +40,8 @@ export function hueFromName(name: string): number {
   for (const char of name) hash = (hash * 31 + (char.codePointAt(0) ?? 0)) % 360;
   return hash;
 }
+
+/** Which colour of a theme's palette a name gets; stable, like the hue. */
+export function paletteIndex(name: string, size: number): number {
+  return hueFromName(name) % size;
+}

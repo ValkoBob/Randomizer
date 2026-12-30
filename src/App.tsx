@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { FamousCredits, FamousLogo } from './components/art/FamousArt';
+import { ThemeBackdrop } from './components/art/ThemeArt';
 import { ModeSwitch } from './components/ModeSwitch';
 import { NamePicker } from './components/NamePicker';
 import { ParticipantsPanel } from './components/ParticipantsPanel';
@@ -9,6 +11,7 @@ import type { Participant, ParticipantMode, WinnerRecord } from './participants/
 import { useNameParticipants } from './participants/useNameParticipants';
 import { useParticipants } from './participants/useParticipants';
 import { usePersistentState } from './participants/usePersistentState';
+import { FamousContext, getFamous } from './themes/famous';
 import { ThemeContext } from './themes/ThemeContext';
 import { getTheme, seasonalTheme, type ThemeId } from './themes/themes';
 
@@ -26,12 +29,23 @@ export function App() {
   const participants: Participant[] = active.participants;
   const [winners, setWinners, winnersLoaded] = usePersistentState<WinnerRecord[]>('winners', []);
   const [excludeWinners, setExcludeWinners, excludeLoaded] = usePersistentState('excludeWinners', false);
+  const [noRepeat, setNoRepeat, noRepeatLoaded] = usePersistentState('noRepeatWinner', true);
   // null = the user never picked a theme, so it follows the season.
   const [storedTheme, setStoredTheme, themeLoaded] = usePersistentState<ThemeId | null>('theme', null);
+  const [famousOn, setFamousOn, famousLoaded] = usePersistentState('famousThemes', false);
   const [panelOpen, setPanelOpen] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const theme = useMemo(() => getTheme(storedTheme ?? seasonalTheme(new Date())), [storedTheme]);
+  const famous = useMemo(() => (famousOn ? getFamous(theme.id) : null), [famousOn, theme]);
+
+  const chooseTheme = useCallback(
+    (id: ThemeId, wellKnown: boolean) => {
+      setStoredTheme(id);
+      setFamousOn(wellKnown);
+    },
+    [setStoredTheme, setFamousOn],
+  );
 
   useEffect(() => {
     if (!themeLoaded) return;
@@ -53,71 +67,78 @@ export function App() {
   const clearWinners = useCallback(() => setWinners([]), [setWinners]);
   const closePanel = useCallback(() => setPanelOpen(false), []);
 
-  if (!photos.loaded || !names.loaded || !modeLoaded || !winnersLoaded || !excludeLoaded || !themeLoaded) {
+  if (!photos.loaded || !names.loaded || !modeLoaded || !winnersLoaded || !excludeLoaded || !noRepeatLoaded || !themeLoaded || !famousLoaded) {
     return <div className="loading">🎲</div>;
   }
 
   return (
     <ThemeContext.Provider value={theme}>
-      <div className="app">
-        <header className="header">
-          <div>
-            <h1>{theme.title}</h1>
-            <p className="subtitle">{theme.subtitle}</p>
-          </div>
-          <div className="header-actions">
-            <ThemePicker onChange={setStoredTheme} disabled={busy} />
-            <button type="button" className="btn-secondary" onClick={() => setPanelOpen(true)} disabled={busy}>
-              👥 Учасники · {participants.length}
-            </button>
-          </div>
-        </header>
+      <FamousContext.Provider value={famous}>
+        <ThemeBackdrop />
+        {famous && <FamousCredits famous={famous} />}
+        <div className="app">
+          <header className="header">
+            <div>
+              <h1>{famous ? <FamousLogo famous={famous} /> : theme.title}</h1>
+              <p className="subtitle">{theme.subtitle}</p>
+            </div>
+            <div className="header-actions">
+              <ThemePicker onChange={chooseTheme} disabled={busy} />
+              <button type="button" className="btn-secondary" onClick={() => setPanelOpen(true)} disabled={busy}>
+                👥 Учасники · {participants.length}
+              </button>
+            </div>
+          </header>
 
-        {participants.length === 0 ? (
-          <section className="empty-state">
-            <div className="empty-state-icon">{theme.emptyIcon}</div>
-            <ModeSwitch mode={mode} onChange={setMode} />
-            {mode === 'photos' ? (
-              <>
-                <h2>Додайте фото учасників</h2>
-                <p className="muted">Виберіть фото на комп&apos;ютері — по одному чи кілька, або цілу папку.</p>
-                <PhotoPicker onAddFiles={photos.addFiles} />
-              </>
-            ) : (
-              <>
-                <h2>Впишіть імена учасників</h2>
-                <p className="muted">Без фото — на картках будуть ініціали. Список можна завантажити з файлу.</p>
-                <NamePicker onAddNames={names.addNames} />
-              </>
-            )}
-          </section>
-        ) : (
-          <Table
-            pool={pool}
-            allExcluded={pool.length === 0}
-            onRoundEnd={handleRoundEnd}
-            onBusyChange={setBusy}
-            onResetWinners={clearWinners}
+          {participants.length === 0 ? (
+            <section className="empty-state">
+              <div className="empty-state-icon">{theme.emptyIcon}</div>
+              <ModeSwitch mode={mode} onChange={setMode} />
+              {mode === 'photos' ? (
+                <>
+                  <h2>Додайте фото учасників</h2>
+                  <p className="muted">Виберіть фото на комп&apos;ютері — по одному чи кілька, або цілу папку.</p>
+                  <PhotoPicker onAddFiles={photos.addFiles} />
+                </>
+              ) : (
+                <>
+                  <h2>Впишіть імена учасників</h2>
+                  <p className="muted">Без фото — на картках будуть ініціали. Список можна завантажити з файлу.</p>
+                  <NamePicker onAddNames={names.addNames} />
+                </>
+              )}
+            </section>
+          ) : (
+            <Table
+              pool={pool}
+              allExcluded={pool.length === 0}
+              lastWinnerId={noRepeat ? (winners.at(-1)?.id ?? null) : null}
+              onRoundEnd={handleRoundEnd}
+              onBusyChange={setBusy}
+              onResetWinners={clearWinners}
+            />
+          )}
+
+          <ParticipantsPanel
+            open={panelOpen && !busy}
+            onClose={closePanel}
+            mode={mode}
+            onModeChange={setMode}
+            participants={participants}
+            onAddFiles={photos.addFiles}
+            onAddNames={names.addNames}
+            onRename={active.rename}
+            onRemove={active.remove}
+            onClear={active.clear}
+            excludeWinners={excludeWinners}
+            onExcludeWinnersChange={setExcludeWinners}
+            noRepeat={noRepeat}
+            onNoRepeatChange={setNoRepeat}
+            winners={winners}
+            onClearWinners={clearWinners}
           />
-        )}
-
-        <ParticipantsPanel
-          open={panelOpen && !busy}
-          onClose={closePanel}
-          mode={mode}
-          onModeChange={setMode}
-          participants={participants}
-          onAddFiles={photos.addFiles}
-          onAddNames={names.addNames}
-          onRename={active.rename}
-          onRemove={active.remove}
-          onClear={active.clear}
-          excludeWinners={excludeWinners}
-          onExcludeWinnersChange={setExcludeWinners}
-          winners={winners}
-          onClearWinners={clearWinners}
-        />
-      </div>
+        </div>
+      </FamousContext.Provider>
     </ThemeContext.Provider>
   );
 }

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { AnimatePresence, useReducedMotion, type TargetAndTransition, type Transition } from 'motion/react';
 import type { Participant } from '../participants/types';
 import { ELIMINATION_FINALE_MS, ELIMINATION_INTRO_MS, eliminationStepMs } from '../elimination';
-import { buildScanSchedule, interleave, randomInt, riffleCut, shuffle } from '../random';
+import { buildScanSchedule, pickWinner, randomInt, shuffle, shufflePass } from '../random';
 import { useTheme } from '../themes/ThemeContext';
 import type { LabelledPhase } from '../themes/themes';
 import { Card } from './Card';
@@ -29,12 +29,14 @@ type DeckSize = { cardWidth: number; cardHeight: number; tableHeight: number };
 type TableProps = {
   pool: Participant[];
   allExcluded: boolean;
+  /** Who may not win this round (the previous winner), or null when anyone may. */
+  lastWinnerId: string | null;
   onRoundEnd: (winner: Participant) => void;
   onBusyChange: (busy: boolean) => void;
   onResetWinners: () => void;
 };
 
-export function Table({ pool, allExcluded, onRoundEnd, onBusyChange, onResetWinners }: TableProps) {
+export function Table({ pool, allExcluded, lastWinnerId, onRoundEnd, onBusyChange, onResetWinners }: TableProps) {
   const theme = useTheme();
   const [phase, setPhase] = useState<Phase>('idle');
   const [order, setOrder] = useState<string[]>(() => pool.map((p) => p.id));
@@ -68,8 +70,8 @@ export function Table({ pool, allExcluded, onRoundEnd, onBusyChange, onResetWinn
   );
 
   // The async round reads the latest values through refs, so it can stay a stable callback.
-  const latest = useRef({ cards, speed, elimination: theme.elimination });
-  latest.current = { cards, speed, elimination: theme.elimination };
+  const latest = useRef({ cards, speed, lastWinnerId, elimination: theme.elimination });
+  latest.current = { cards, speed, lastWinnerId, elimination: theme.elimination };
 
   useEffect(() => {
     alive.current = true;
@@ -96,7 +98,7 @@ export function Table({ pool, allExcluded, onRoundEnd, onBusyChange, onResetWinn
   const runRound = useCallback(async () => {
     const controller = new AbortController();
     roundController.current = controller;
-    const { cards: roundCards, speed: roundSpeed, elimination } = latest.current;
+    const { cards: roundCards, speed: roundSpeed, lastWinnerId: previousWinner, elimination } = latest.current;
     const wait = async (ms: number) => {
       await new Promise<void>((resolve, reject) => {
         const cancel = () => {
@@ -115,7 +117,7 @@ export function Table({ pool, allExcluded, onRoundEnd, onBusyChange, onResetWinn
     const ids = roundCards.map((p) => p.id);
     if (ids.length === 0) return;
     // The winner is decided up front with crypto randomness; the animation just lands on it.
-    const winner = ids[randomInt(ids.length)];
+    const winner = pickWinner(ids, previousWinner);
     setWinnerId(winner);
     if (ids.length === 1) {
       setPhase('result');
@@ -137,11 +139,10 @@ export function Table({ pool, allExcluded, onRoundEnd, onBusyChange, onResetWinn
     setPhase('shuffle');
     let current = ids;
     for (let pass = 0; pass < SHUFFLE_PASSES; pass++) {
-      const cut = riffleCut(current.length);
-      const left = current.slice(0, cut);
+      const { left, next } = shufflePass(current, pass === SHUFFLE_PASSES - 1);
       setSplitLeft(new Set(left));
       await wait(400);
-      current = interleave(left, current.slice(cut));
+      current = next;
       setOrder(current);
       setSplitLeft(null);
       await wait(550);
@@ -171,7 +172,7 @@ export function Table({ pool, allExcluded, onRoundEnd, onBusyChange, onResetWinn
     await wait(800 + current.length * 60);
 
     setPhase('scan');
-    for (const step of buildScanSchedule(current.length, current.indexOf(winner))) {
+    for (const step of buildScanSchedule(current.length, current.indexOf(winner), randomInt(current.length))) {
       setHighlight(step.pos);
       await wait(step.delay);
     }

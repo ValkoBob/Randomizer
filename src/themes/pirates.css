@@ -1,0 +1,576 @@
+/* ───────────── Пірати: лагуна перед заходом сонця ───────────── */
+
+[data-theme='pirates'] {
+  --bg: #08303a;
+  --bg-raised: #0d434e;
+  --bg-input: #15596380;
+  --accent: #e0a437;
+  --accent-rgb: 224, 164, 55;
+  --accent-light: #ffd98c;
+  --accent-light-rgb: 255, 217, 140;
+  --highlight: #ffe08e;
+  --highlight-rgb: 255, 224, 142;
+  --secondary-rgb: 200, 80, 47;
+  --text: #fff8e6;
+  --muted: #c3ddd6;
+
+  --font-display: 'Underdog', 'Georgia', serif;
+  --title-weight: 400;
+  --title-spacing: 0.01em;
+  --title-color: #ffe08e;
+  --title-shadow:
+    0 0 3px #2a1206,
+    0 3px 0 #6a3410,
+    0 6px 16px rgba(4, 26, 34, 0.7);
+
+  --body-bg: linear-gradient(180deg, #0b3a4e, #7fbfa6 50%, #1a8088 64%, #b98a4c);
+
+  --btn-primary-text: #3a1c06;
+  --btn-primary-bg: linear-gradient(180deg, #ffe39a, #dd9a2c);
+
+  --card-front-border: #c8963c;
+  --card-name-color: #4a260c;
+  --card-name-bg: linear-gradient(180deg, #f6e4b6, #dcb974);
+  --card-back-border: #c8963c;
+
+  --overlay-bg: rgba(4, 26, 34, 0.88);
+}
+
+[data-theme='pirates'] .btn-primary {
+  box-shadow:
+    0 0 0 3px #6a3410,
+    0 8px 20px rgba(4, 26, 34, 0.5);
+}
+
+[data-theme='pirates'] .header .btn-secondary {
+  border-color: rgba(255, 224, 142, 0.45);
+  background: rgba(6, 40, 50, 0.78);
+}
+
+[data-theme='pirates'] .header .btn-secondary:hover:not(:disabled) {
+  background: rgba(16, 78, 90, 0.95);
+}
+
+[data-theme='pirates'] .card-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+/* Initials on a doubloon lying on a map. */
+[data-theme='pirates'] .monogram {
+  color: #fff8e2;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+  background:
+    radial-gradient(circle at 12% 88%, transparent 5%, rgba(166, 58, 36, 0.8) 5.5% 7%, transparent 7.5%),
+    linear-gradient(38deg, transparent 47%, rgba(106, 67, 24, 0.22) 47.5% 48.5%, transparent 49%),
+    linear-gradient(-52deg, transparent 61%, rgba(106, 67, 24, 0.2) 61.5% 62.5%, transparent 63%),
+    radial-gradient(circle at 50% 46%, #f7e6b8, #cfa35c);
+}
+
+[data-theme='pirates'] .monogram::before {
+  inset: 13%;
+  border: clamp(2px, 0.14em, 8px) solid #f2c14a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, var(--tone), var(--tone-dark) 92%);
+  box-shadow:
+    0 0 0 clamp(1px, 0.04em, 3px) #8a5a14,
+    inset 0 0 0 clamp(1px, 0.03em, 2px) #8a5a14,
+    0 5px 12px rgba(60, 30, 6, 0.55);
+}
+
+[data-theme='pirates'] .monogram::after {
+  inset: 22%;
+  border: clamp(1px, 0.05em, 3px) dotted rgba(255, 224, 142, 0.75);
+  border-radius: 50%;
+}
+
+[data-theme='pirates'] .participant-list .monogram::before {
+  inset: 5%;
+}
+
+[data-theme='pirates'] .participant-list .monogram::after {
+  display: none;
+}
+
+/* Moving details */
+
+.pr-sway {
+  transform-origin: 0 0;
+  animation: pr-sway 7s ease-in-out infinite alternate;
+}
+
+@keyframes pr-sway {
+  from { transform: rotate(-1.8deg); }
+  to { transform: translateY(5px) rotate(1.8deg); }
+}
+
+.pr-flag {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: pr-flag 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes pr-flag {
+  from { transform: skewY(-5deg); }
+  to { transform: skewY(6deg) scaleX(0.92); }
+}
+
+.pr-clouds {
+  animation: pr-clouds 60s ease-in-out infinite alternate;
+}
+
+@keyframes pr-clouds {
+  to { transform: translateX(90px); }
+}
+
+.pr-gulls {
+  animation: pr-gulls 18s ease-in-out infinite alternate;
+}
+
+@keyframes pr-gulls {
+  to { transform: translate(-120px, -40px); }
+}
+
+.pr-wave {
+  animation: pr-wave 5s ease-in-out var(--d) infinite alternate;
+}
+
+@keyframes pr-wave {
+  from { transform: translateX(-10px); opacity: 0.2; }
+  to { transform: translateX(14px); }
+}
+
+.pr-ember {
+  animation: pr-ember 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes pr-ember {
+  to { opacity: 0.25; }
+}
+
+.pr-leaves {
+  animation: pr-leaves 5s ease-in-out infinite alternate;
+}
+
+@keyframes pr-leaves {
+  from { transform: rotate(-2.5deg); }
+  to { transform: rotate(3deg); }
+}
+
+.pr-crab {
+  animation: pr-crab 12s ease-in-out infinite alternate;
+}
+
+@keyframes pr-crab {
+  0%, 20% { transform: none; }
+  50%, 65% { transform: translateX(110px); }
+  100% { transform: translateX(-90px); }
+}
+
+.pr-glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pr-glint 2.7s ease-in-out var(--d) infinite;
+}
+
+@keyframes pr-glint {
+  0%, 60%, 100% { transform: scale(0); }
+  80% { transform: scale(1.2) rotate(40deg); }
+}
+
+/* ───────── Компас над колодою ───────── */
+
+.pr-compass {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.pr-compass-dial {
+  grid-area: 1 / 1;
+  width: min(300px, 68vw);
+  overflow: visible;
+  filter: drop-shadow(0 14px 26px rgba(4, 20, 26, 0.65));
+  animation: pr-compass-rock 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes pr-compass-rock {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg) translateY(-6px); }
+}
+
+.pr-compass-side {
+  font-family: 'Underdog', Georgia, serif;
+}
+
+.pr-compass-needle {
+  animation: pr-compass-needle 2.2s cubic-bezier(0.4, 0, 0.3, 1) infinite;
+}
+
+@keyframes pr-compass-needle {
+  0% { transform: rotate(0); }
+  22% { transform: rotate(560deg); }
+  34% { transform: rotate(470deg); }
+  62% { transform: rotate(1130deg); }
+  74% { transform: rotate(1010deg); }
+  100% { transform: rotate(1440deg); }
+}
+
+.pr-coin {
+  grid-area: 1 / 1;
+  width: 26px;
+  height: 26px;
+  border: 3px solid #b07a1c;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #fff0b4, #f2c14a 60%, #c98a22);
+  animation: pr-coin 1.6s linear var(--d) infinite;
+}
+
+@keyframes pr-coin {
+  0% { transform: rotate(var(--turn)) translateX(90px) scale(0.3) rotateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: rotate(var(--turn)) translateX(var(--far)) scale(1.1) rotateY(720deg); opacity: 0; }
+}
+
+/* ───────── Прогулянка по дошці ───────── */
+
+.brig {
+  position: relative;
+  width: min(100%, 980px);
+  height: var(--scene-h);
+  overflow: hidden;
+  border: 3px solid #c8963c;
+  border-radius: 16px;
+  background: #1a8088;
+  box-shadow:
+    0 0 0 5px #3a1c0c,
+    0 18px 46px rgba(4, 20, 26, 0.6);
+}
+
+.brig-deck {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  background:
+    linear-gradient(180deg, rgba(40, 16, 4, 0.35), transparent 30% 80%, rgba(40, 16, 4, 0.45)),
+    repeating-linear-gradient(90deg, transparent 0 168px, rgba(50, 22, 8, 0.5) 168px 170px, transparent 170px 260px),
+    repeating-linear-gradient(180deg, #9a6536 0 25px, #55300f 25px 27px, #8a5829 27px 52px, #55300f 52px 54px);
+}
+
+.brig-rail {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: -7px;
+  height: 14px;
+  border-top: 3px solid #f2c14a;
+  border-bottom: 3px solid #2a1208;
+  background: #6a3a1a;
+  box-shadow: 0 6px 12px rgba(20, 8, 2, 0.5);
+}
+
+.brig-side {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.brig-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #4fa79c, #ffd98c 72%);
+}
+
+.brig-hull {
+  position: absolute;
+  inset: 0 50% 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0 9% 10% 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 40%),
+    repeating-linear-gradient(180deg, #5e3318 0 20px, #2c140a 20px 23px);
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+}
+
+.brig-hull i {
+  width: clamp(20px, 5vw, 40px);
+  aspect-ratio: 1;
+  border: 4px solid #c8963c;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe9a8, #ffb84a 60%, #8a4a14);
+}
+
+.brig-plank {
+  position: absolute;
+  left: 40%;
+  height: 9px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #d9a765, #8a5526);
+  box-shadow: 0 3px 0 #4a260c;
+}
+
+.brig-sea {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, #2fa39c, #0d5660);
+}
+
+.brig-sea::before {
+  content: '';
+  position: absolute;
+  left: -60px;
+  right: 0;
+  top: -9px;
+  height: 11px;
+  background: radial-gradient(ellipse 17px 12px at 50% 100%, #2fa39c 88%, #dffcf0 90% 98%, transparent) 0 0 / 30px 100%;
+  animation: brig-sea 2.6s linear infinite;
+}
+
+@keyframes brig-sea {
+  to { transform: translateX(60px); }
+}
+
+.brig-fin {
+  position: absolute;
+  left: 62%;
+  bottom: 26%;
+  width: 34px;
+  height: 30px;
+  background: #47656f;
+  clip-path: path('M0 30 C6 12 18 2 30 0 C25 12 27 22 34 30 Z');
+  animation: brig-fin 6s ease-in-out infinite alternate;
+}
+
+.brig-fin.is-second {
+  left: 88%;
+  scale: 0.75;
+  animation-duration: 7.6s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes brig-fin {
+  0% { transform: translateX(-40px); }
+  46% { transform: translateX(120px); }
+  50% { transform: translateX(124px) scaleX(-1); }
+  100% { transform: translateX(-30px) scaleX(-1); }
+}
+
+.pirate {
+  position: absolute;
+  z-index: 2;
+}
+
+.pirate.is-target,
+.pirate.is-out {
+  z-index: 3;
+}
+
+.pirate-body {
+  position: relative;
+  transition: transform calc(var(--step) * 0.36) cubic-bezier(0.4, 0, 0.3, 1);
+}
+
+.pirate-photo {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: clamp(2px, 0.4vw, 4px) solid #f2c14a;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #5a3408,
+    0 5px 10px rgba(30, 12, 2, 0.6);
+}
+
+.pirate-photo .monogram {
+  background: radial-gradient(circle at 34% 28%, var(--tone), var(--tone-dark) 100%);
+}
+
+.pirate-photo .monogram::before,
+.pirate-photo .monogram::after {
+  display: none;
+}
+
+/* A cross like on a treasure map stays where the sailor stood. */
+.pirate-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  opacity: 0;
+  background:
+    linear-gradient(45deg, transparent 46%, #7a1c10 46% 54%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, #7a1c10 46% 54%, transparent 54%);
+  transform: scale(0.42);
+  transition: opacity 0.4s;
+}
+
+.pirate.is-out .pirate-mark {
+  opacity: 0.8;
+}
+
+.pirate-name {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  max-width: 100%;
+  padding: 0 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 3px;
+  background: #f4e0ae;
+  color: #4a260c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 18px;
+  transform: translateX(-50%);
+}
+
+.pirate.is-target .pirate-body {
+  transform: translate(var(--plank-x), var(--plank-y)) scale(var(--small));
+}
+
+.pirate.is-target .pirate-photo {
+  animation: pirate-shiver 0.14s linear infinite alternate;
+}
+
+@keyframes pirate-shiver {
+  from { transform: translateX(-3%) rotate(-4deg); }
+  to { transform: translateX(3%) rotate(4deg); }
+}
+
+.pirate.is-out .pirate-body {
+  opacity: 0;
+  transform: translate(var(--plank-x), calc(var(--plank-y) + var(--fall))) scale(calc(var(--small) * 0.7));
+  transition: none;
+  animation: pirate-fall calc(var(--step) * 0.32) cubic-bezier(0.5, 0, 0.9, 0.7);
+}
+
+@keyframes pirate-fall {
+  0% { opacity: 1; transform: translate(var(--plank-x), var(--plank-y)) scale(var(--small)); }
+  30% { opacity: 1; transform: translate(var(--plank-x), calc(var(--plank-y) - 14px)) scale(var(--small)) rotate(60deg); }
+  98% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--plank-x), calc(var(--plank-y) + var(--fall))) scale(calc(var(--small) * 0.7)) rotate(250deg); }
+}
+
+.pirate.is-out .pirate-name {
+  background: rgba(244, 224, 174, 0.45);
+  text-decoration: line-through;
+}
+
+.brig-bite {
+  position: absolute;
+  z-index: 4;
+  bottom: 0;
+  aspect-ratio: 0.8;
+  transform: translateX(-50%);
+}
+
+.shark-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: translateY(100%);
+  animation: brig-shark calc(var(--step) * 0.55) ease-in-out;
+}
+
+@keyframes brig-shark {
+  0% { transform: translateY(100%); }
+  42% { transform: translateY(8%) rotate(-3deg); }
+  56% { transform: translateY(12%) rotate(4deg); }
+  100% { transform: translateY(100%); }
+}
+
+.brig-splash {
+  position: absolute;
+  left: 50%;
+  bottom: 26%;
+}
+
+.brig-splash i {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin: -5px;
+  border-radius: 60% 0 60% 60%;
+  background: #e2fff6;
+  opacity: 0;
+  animation: brig-splash calc(var(--step) * 0.4) ease-out calc(var(--step) * 0.22) both;
+}
+
+@keyframes brig-splash {
+  0% { transform: rotate(var(--a)) translateY(0) scale(0.4); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: rotate(var(--a)) translateY(-96px) scale(1); opacity: 0; }
+}
+
+.pirate-hat {
+  position: absolute;
+  left: 4%;
+  bottom: 84%;
+  width: 92%;
+  overflow: visible;
+  opacity: 0;
+  transform: translateY(-60%);
+  transition:
+    transform 0.6s cubic-bezier(0.4, 1.6, 0.6, 1) 0.5s,
+    opacity 0.2s 0.5s;
+}
+
+.pirate.is-winner {
+  z-index: 7;
+}
+
+.pirate.is-winner .pirate-body {
+  transform: translate(var(--to-x), var(--to-y)) scale(var(--grown));
+  transition: transform 0.8s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.pirate.is-winner .pirate-photo {
+  box-shadow:
+    0 0 0 2px #5a3408,
+    0 0 40px 16px rgba(255, 224, 142, 0.7);
+}
+
+.pirate.is-winner .pirate-hat {
+  opacity: 1;
+  transform: translateY(16%);
+}
+
+.scene-plank.is-done .pirate-name,
+.scene-plank.is-done .pirate-mark {
+  opacity: 0;
+}
+
+@media (max-width: 600px) {
+  .pirate-name {
+    padding: 0 4px;
+    font-size: 0.68rem;
+  }
+
+  .pr-coin {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-compass *,
+  .brig *,
+  .brig-sea::before {
+    animation: none !important;
+  }
+
+  .shark-svg {
+    display: none;
+  }
+}

@@ -1,0 +1,444 @@
+/* ───────────── Замовлення на чудовисько: болото, срібло й дошка оголошень ───────────── */
+
+[data-theme='hunter'] {
+  --bg: #17211f;
+  --bg-raised: #24302c;
+  --bg-input: #3a483f80;
+  --accent: #e0a45c;
+  --accent-rgb: 224, 164, 92;
+  --accent-light: #ffdfae;
+  --accent-light-rgb: 255, 223, 174;
+  --highlight: #dfe6ea;
+  --highlight-rgb: 223, 230, 234;
+  --secondary-rgb: 192, 57, 47;
+  --text: #f6f0e2;
+  --muted: #c9c4ae;
+
+  --font-display: 'Cormorant Unicase', 'Georgia', serif;
+  --title-weight: 700;
+  --title-spacing: 0;
+  --title-color: #f4f7f8;
+  --title-shadow: 0 2px 0 #7a1f18, 0 0 20px rgba(192, 57, 47, 0.85), 0 3px 10px rgba(0, 0, 0, 0.7);
+
+  --body-bg: linear-gradient(180deg, #1c2f38, #8a7a4e 60%, #1d2a22);
+
+  --btn-primary-text: #fff4e4;
+  --btn-primary-bg: linear-gradient(180deg, #c0392f, #7a1f18);
+
+  --card-front-border: #5a636b;
+  --card-name-color: #2c1a12;
+  --card-name-bg: #ead9b4;
+  --card-back-border: #120b08;
+
+  --overlay-bg: rgba(16, 24, 22, 0.92);
+}
+
+[data-theme='hunter'] .header h1 {
+  font-size: clamp(2rem, 4.8vw, 3.4rem);
+}
+
+[data-theme='hunter'] .header .subtitle {
+  color: #f6f0e2;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+[data-theme='hunter'] .btn-primary {
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 3px #2c1a12,
+    0 0 0 5px #aeb8bf,
+    0 12px 24px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme='hunter'] .header .btn-secondary {
+  border-color: rgba(174, 184, 191, 0.55);
+  background: rgba(23, 33, 31, 0.9);
+}
+
+[data-theme='hunter'] .header .btn-secondary:hover:not(:disabled) {
+  background: rgba(56, 74, 68, 0.96);
+}
+
+/* Initials on a riveted shield plate. */
+[data-theme='hunter'] .monogram {
+  color: #fdf8ec;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(255, 240, 200, 0.4), transparent 66%),
+    linear-gradient(160deg, #dcc696, #a98a58);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+[data-theme='hunter'] .monogram::before {
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 28%, var(--tone), var(--tone-dark));
+  box-shadow:
+    inset 0 0 0 3px rgba(0, 0, 0, 0.3),
+    0 0 0 6px #aeb8bf,
+    0 0 0 8px #3a434b,
+    0 8px 14px rgba(40, 24, 12, 0.5);
+}
+
+[data-theme='hunter'] .monogram::after {
+  inset: 9%;
+  border: 4px dotted #4b555d;
+  border-radius: 50%;
+}
+
+[data-theme='hunter'] .participant-list .monogram::before {
+  inset: 5%;
+  box-shadow: none;
+}
+
+[data-theme='hunter'] .participant-list .monogram::after {
+  display: none;
+}
+
+/* Moving details */
+
+.wt-drift {
+  animation: wt-drift 60s linear var(--d) infinite alternate;
+}
+
+@keyframes wt-drift {
+  from { transform: translateX(-80px); }
+  to { transform: translateX(100px); }
+}
+
+.wt-lit {
+  animation: wt-lit 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes wt-lit {
+  from { opacity: 1; }
+  to { opacity: 0.7; }
+}
+
+.wt-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: wt-flame 0.55s ease-in-out var(--d, 0s) infinite alternate;
+}
+
+@keyframes wt-flame {
+  from { transform: scale(1.05, 0.9) skewX(-4deg); }
+  to { transform: scale(0.94, 1.1) skewX(5deg); }
+}
+
+.wt-wisp {
+  animation: wt-wisp 5s ease-in-out var(--d) infinite alternate;
+}
+
+@keyframes wt-wisp {
+  from { transform: translate(-24px, 10px); opacity: 0.2; }
+  to { transform: translate(28px, -26px); opacity: 0.95; }
+}
+
+/* ───────── Знаки ───────── */
+
+.wt-magic {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.wt-ring {
+  position: absolute;
+  width: min(470px, 96vw);
+  fill: none;
+  stroke: #ffc56a;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 5px #ff8f3a);
+  animation: wt-ring 7s linear infinite reverse;
+}
+
+.wt-ring path {
+  stroke-width: 7;
+}
+
+@keyframes wt-ring {
+  to { transform: rotate(360deg); }
+}
+
+.wt-sign {
+  position: absolute;
+  width: 74px;
+  animation: wt-orbit 2.6s linear infinite;
+}
+
+.wt-sign svg {
+  display: block;
+  fill: rgba(16, 24, 22, 0.55);
+  stroke: var(--sign);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 7px var(--sign));
+}
+
+@keyframes wt-orbit {
+  from { transform: rotate(var(--from)) translateX(min(172px, 34vw)) rotate(calc(var(--from) * -1)); }
+  to { transform: rotate(calc(var(--from) + 360deg)) translateX(min(172px, 34vw)) rotate(calc(var(--from) * -1 - 360deg)); }
+}
+
+.wt-spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffe6ae;
+  box-shadow: 0 0 9px 2px #ff8f3a;
+  animation: wt-spark 1.6s ease-out var(--d) infinite;
+}
+
+@keyframes wt-spark {
+  0% { transform: translate(var(--x), 160px); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(calc(var(--x) * 0.7), -190px) scale(0.2); opacity: 0; }
+}
+
+/* ───────── Дошка оголошень ───────── */
+
+.wt-board {
+  position: relative;
+  width: min(100%, 980px);
+  height: var(--scene-h);
+  overflow: hidden;
+  border: 14px solid #3f2a1b;
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 26px),
+    radial-gradient(ellipse at 50% 40%, rgba(255, 190, 110, 0.32), transparent 70%),
+    repeating-linear-gradient(180deg, #7d5b3c 0 52px, #46301f 52px 55px, #725236 55px 108px, #46301f 108px 111px);
+  box-shadow:
+    0 0 0 3px #1e1410,
+    0 16px 44px rgba(0, 0, 0, 0.65);
+}
+
+.wt-notice {
+  position: absolute;
+}
+
+.wt-sheet {
+  position: relative;
+  transform: rotate(var(--tilt));
+  transform-origin: 50% 4%;
+}
+
+.wt-half {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5%;
+  padding: 12% 9% 7%;
+  background:
+    radial-gradient(circle at 82% 12%, rgba(120, 80, 40, 0.35), transparent 26%),
+    linear-gradient(165deg, #f4e6c4, #d4b987);
+  filter: drop-shadow(0 4px 4px rgba(20, 10, 4, 0.55));
+}
+
+.wt-half.is-top {
+  clip-path: polygon(0 0, 100% 0, 100% 36%, 0 66%);
+}
+
+.wt-half.is-bottom {
+  clip-path: polygon(0 65.4%, 100% 35.4%, 100% 98%, 88% 100%, 74% 97%, 58% 100%, 40% 97%, 22% 100%, 0 97%);
+}
+
+.wt-photo {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 2px solid #5a3a24;
+}
+
+.wt-photo .monogram {
+  background: radial-gradient(circle at 40% 30%, var(--tone), var(--tone-dark));
+}
+
+.wt-photo .monogram::before,
+.wt-photo .monogram::after {
+  display: none;
+}
+
+.wt-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #3a1c10;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 18px;
+}
+
+.wt-lines {
+  width: 84%;
+  height: 11%;
+  background: repeating-linear-gradient(180deg, #7d5b3c 0 2px, transparent 2px 5px);
+}
+
+.wt-nail {
+  position: absolute;
+  left: 50%;
+  top: 3%;
+  z-index: 2;
+  width: 11px;
+  height: 11px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #dfe6ea, #4b555d 70%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
+}
+
+.wt-scrap {
+  position: absolute;
+  inset: 0;
+  background: #c9ab78;
+  clip-path: polygon(28% 0, 74% 1%, 70% 10%, 60% 8%, 52% 15%, 42% 9%, 32% 13%);
+  opacity: 0;
+}
+
+.wt-notice.is-target {
+  z-index: 3;
+}
+
+.wt-notice.is-target .wt-sheet {
+  animation: wt-flutter calc(var(--step) * 0.45) ease-in-out;
+}
+
+@keyframes wt-flutter {
+  0%, 40% { transform: rotate(var(--tilt)); }
+  60% { transform: rotate(5deg) scale(1.05); }
+  100% { transform: rotate(-3deg) scale(1.05); }
+}
+
+.wt-notice.is-target .wt-name {
+  color: #b3231a;
+}
+
+.wt-strike {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+.wt-strike svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--size) * 0.62);
+  margin-left: calc(var(--size) * -0.31);
+  overflow: visible;
+  transform-origin: 50% 88%;
+  filter: drop-shadow(0 0 7px #bff0ff);
+  animation: wt-swing calc(var(--step) * 0.45) cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+@keyframes wt-swing {
+  0% { transform: translate(90%, 10%) rotate(20deg); opacity: 0; }
+  30% { transform: translate(80%, -6%) rotate(48deg); opacity: 1; }
+  60% { transform: translate(80%, -6%) rotate(56deg); }
+  100% { transform: translate(-70%, 12%) rotate(-112deg); }
+}
+
+.wt-strike b {
+  position: absolute;
+  left: -30%;
+  top: 49%;
+  width: 160%;
+  height: 5px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #fff 20% 80%, transparent);
+  box-shadow: 0 0 16px 4px #9fe6ff;
+  rotate: -21deg;
+  transform: scaleX(0);
+  animation: wt-slash calc(var(--step) * 0.45) linear;
+}
+
+@keyframes wt-slash {
+  0%, 70% { transform: scaleX(0); }
+  92%, 100% { transform: scaleX(1); }
+}
+
+.wt-notice.is-out .wt-scrap {
+  opacity: 1;
+}
+
+.wt-notice.is-out .wt-half {
+  opacity: 0;
+}
+
+.wt-notice.is-out .wt-half.is-top {
+  animation: wt-fall-top calc(var(--step) * 0.54) cubic-bezier(0.4, 0, 0.9, 0.6);
+}
+
+.wt-notice.is-out .wt-half.is-bottom {
+  animation: wt-fall-bottom calc(var(--step) * 0.5) cubic-bezier(0.4, 0, 0.9, 0.6);
+}
+
+@keyframes wt-fall-top {
+  0% { transform: none; opacity: 1; }
+  30% { transform: translate(-8%, -4%) rotate(-7deg); opacity: 1; }
+  100% { transform: translate(-40%, 260px) rotate(-64deg); opacity: 0; }
+}
+
+@keyframes wt-fall-bottom {
+  0% { transform: none; opacity: 1; }
+  30% { transform: translate(9%, 9%) rotate(8deg); opacity: 1; }
+  100% { transform: translate(46%, 280px) rotate(80deg); opacity: 0; }
+}
+
+.wt-notice.is-winner {
+  z-index: 6;
+  transform: translate(var(--to-x), var(--to-y)) scale(var(--grown));
+  transition: transform 0.9s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+
+.wt-notice.is-winner .wt-sheet {
+  box-shadow: 0 0 40px 10px rgba(255, 197, 106, 0.75);
+}
+
+.wt-seal {
+  position: absolute;
+  right: -13%;
+  bottom: -7%;
+  z-index: 4;
+  width: 46%;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+  animation: wt-stamp 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 0.5s backwards;
+}
+
+@keyframes wt-stamp {
+  from { transform: scale(2.6) rotate(-40deg); opacity: 0; }
+}
+
+.scene-notices.is-done .wt-notice:not(.is-winner) {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+@media (max-width: 600px) {
+  .wt-board {
+    border-width: 8px;
+  }
+
+  .wt-name {
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wt-magic *,
+  .wt-board * {
+    animation: none !important;
+  }
+
+  .wt-sign {
+    transform: rotate(var(--from)) translateX(min(172px, 34vw)) rotate(calc(var(--from) * -1));
+  }
+}

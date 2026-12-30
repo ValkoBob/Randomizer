@@ -1,10 +1,13 @@
-import type { CSSProperties } from 'react';
-import { seededUnit } from '../../elimination';
+import { useMemo, type CSSProperties } from 'react';
+import { fitGrid, seededUnit } from '../../elimination';
 import { Smoke } from '../ShuffleFx';
 import { Avatar } from './Avatar';
 import type { SceneProps } from './EliminationStage';
+import { useStageSize } from './useStageSize';
 
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
+
+const CELL = { ratio: 4 / 3, caption: 32, gap: 14, maxW: 165, minCaptionW: 58 };
 
 function Crosshair() {
   return (
@@ -19,19 +22,20 @@ function Crosshair() {
 
 /** Police line-up: the mafia aims at the suspects one by one; whoever is left standing wins. */
 export function ShootingScene({ participants, out, target, winnerId, done }: SceneProps) {
-  const n = participants.length;
-  const cols = Math.min(6, Math.ceil(Math.sqrt(n * 1.6)));
+  const [gridRef, stage] = useStageSize();
+  const { slots, w, h, labelled } = useMemo(() => fitGrid(participants.length, stage.width, stage.height, CELL), [participants.length, stage]);
+  const grown = Math.max(1.1, Math.min(2.2, (stage.height * 0.7) / Math.max(1, h)));
   const lastShot = out[out.length - 1];
 
   return (
-    <div className="lineup" style={{ '--cols': cols, '--cols-small': Math.min(cols, 3) } as Vars}>
+    <div className="lineup">
       <div className="lineup-smoke" aria-hidden="true">
         <Smoke />
       </div>
       {/* key = shot count, so the flash replays on every shot */}
       {lastShot && <div key={out.length} className="muzzle-flash" aria-hidden="true" />}
-      <div className="lineup-grid">
-        {participants.map((p) => {
+      <div className="lineup-grid" ref={gridRef}>
+        {stage.width > 0 && participants.map((p, i) => {
           const shot = out.includes(p.id);
           const className = ['suspect', shot && 'is-shot', p.id === target && 'is-target', done && p.id === winnerId && 'is-winner']
             .filter(Boolean)
@@ -41,7 +45,20 @@ export function ShootingScene({ participants, out, target, winnerId, done }: Sce
               key={p.id}
               className={className}
               title={p.name}
-              style={{ '--hole-x': `${30 + seededUnit(p.id, 3) * 40}%`, '--hole-y': `${22 + seededUnit(p.id, 4) * 36}%`, '--tilt': `${(seededUnit(p.id, 5) - 0.5) * 24}deg` } as Vars}
+              style={
+                {
+                  width: w,
+                  height: h,
+                  left: slots[i].x - w / 2,
+                  top: slots[i].y - h / 2,
+                  '--to-x': `${stage.width / 2 - slots[i].x}px`,
+                  '--to-y': `${stage.height / 2 - slots[i].y}px`,
+                  '--grown': grown,
+                  '--hole-x': `${30 + seededUnit(p.id, 3) * 40}%`,
+                  '--hole-y': `${22 + seededUnit(p.id, 4) * 36}%`,
+                  '--tilt': `${(seededUnit(p.id, 5) - 0.5) * 24}deg`,
+                } as Vars
+              }
             >
               <div className="suspect-photo">
                 <Avatar participant={p} />
@@ -49,7 +66,7 @@ export function ShootingScene({ participants, out, target, winnerId, done }: Sce
                 {shot && <span className="bullet-hole" aria-hidden="true" />}
                 {shot && <span className="suspect-stamp">✖</span>}
               </div>
-              <span className="suspect-name">{p.name}</span>
+              {labelled && <span className="suspect-name">{p.name}</span>}
             </div>
           );
         })}

@@ -1,0 +1,432 @@
+/* ───────────── Приховане село: захід сонця й тіньові клони ───────────── */
+
+[data-theme='ninja'] {
+  --bg: #1a2547;
+  --bg-raised: #24335f;
+  --bg-input: #33467c80;
+  --accent: #ff8a2a;
+  --accent-rgb: 255, 138, 42;
+  --accent-light: #ffd08a;
+  --accent-light-rgb: 255, 208, 138;
+  --highlight: #ffe07a;
+  --highlight-rgb: 255, 224, 122;
+  --secondary-rgb: 63, 127, 208;
+  --text: #fff8ea;
+  --muted: #cdd3ea;
+
+  --font-display: 'Dela Gothic One', 'Arial Black', sans-serif;
+  --title-weight: 400;
+  --title-spacing: 0;
+  --title-color: #ffb23c;
+  --title-shadow:
+    -2px -2px 0 #1a2547,
+    2px -2px 0 #1a2547,
+    -2px 2px 0 #1a2547,
+    2px 2px 0 #1a2547,
+    0 5px 0 #c8372a,
+    0 9px 18px rgba(16, 20, 46, 0.7);
+
+  --body-bg: linear-gradient(180deg, #274a86, #ff9a4a 60%, #6b4522);
+
+  --btn-primary-text: #33120a;
+  --btn-primary-bg: linear-gradient(180deg, #ffc04a, #f5711c);
+
+  --card-front-border: #24407c;
+  --card-name-color: #fff3d2;
+  --card-name-bg: #1f2f5a;
+  --card-back-border: #1d2f57;
+
+  --overlay-bg: rgba(20, 24, 54, 0.9);
+}
+
+[data-theme='ninja'] .header h1 {
+  font-size: clamp(1.7rem, 3.9vw, 2.8rem);
+}
+
+[data-theme='ninja'] .header .subtitle {
+  color: #fff8ea;
+  text-shadow: 0 1px 5px #1a2547, 0 0 14px #1a2547;
+}
+
+[data-theme='ninja'] .btn-primary {
+  box-shadow:
+    0 0 0 3px #1f2f5a,
+    0 9px 20px rgba(40, 14, 10, 0.5);
+}
+
+[data-theme='ninja'] .header .btn-secondary {
+  border-color: rgba(255, 176, 90, 0.6);
+  background: rgba(26, 37, 71, 0.88);
+}
+
+[data-theme='ninja'] .header .btn-secondary:hover:not(:disabled) {
+  background: rgba(46, 64, 116, 0.96);
+}
+
+/* Initials engraved on the metal plate of a headband. */
+[data-theme='ninja'] .monogram {
+  color: #22304e;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.32), transparent 60%),
+    linear-gradient(180deg, var(--tone), var(--tone-dark));
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+[data-theme='ninja'] .monogram::before {
+  left: 0;
+  right: 0;
+  top: 24%;
+  bottom: 24%;
+  background: linear-gradient(180deg, #2f4f94, #1b2c58);
+  box-shadow: 0 5px 12px rgba(10, 14, 34, 0.45);
+}
+
+[data-theme='ninja'] .monogram::after {
+  left: 13%;
+  right: 13%;
+  top: 28%;
+  bottom: 28%;
+  border-radius: 9px;
+  background:
+    radial-gradient(circle at 7% 50%, #4c5a68 0 3px, transparent 3.5px),
+    radial-gradient(circle at 93% 50%, #4c5a68 0 3px, transparent 3.5px),
+    linear-gradient(165deg, #f7fafc, #a9b6c4 55%, #dfe6ec);
+  box-shadow: inset 0 0 0 2px rgba(76, 90, 104, 0.6);
+}
+
+[data-theme='ninja'] .participant-list .monogram {
+  color: #fff;
+  text-shadow: none;
+}
+
+[data-theme='ninja'] .participant-list .monogram::before,
+[data-theme='ninja'] .participant-list .monogram::after {
+  display: none;
+}
+
+/* Moving details */
+
+.nj-cloud {
+  animation: nj-cloud 46s linear var(--d) infinite alternate;
+}
+
+@keyframes nj-cloud {
+  to { transform: translateX(150px); }
+}
+
+.nj-flag,
+.nj-banner {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+  animation: nj-sway 2.2s ease-in-out var(--d, 0s) infinite alternate;
+}
+
+@keyframes nj-sway {
+  from { transform: skewY(-3deg); }
+  to { transform: skewY(4deg) scaleX(0.96); }
+}
+
+.nj-lantern {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: nj-lantern 2.8s ease-in-out var(--d) infinite alternate;
+}
+
+@keyframes nj-lantern {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(7deg); }
+}
+
+.nj-steam {
+  animation: nj-steam 2.6s ease-out infinite;
+}
+
+@keyframes nj-steam {
+  0% { transform: translateY(14px); opacity: 0; }
+  40% { opacity: 0.8; }
+  100% { transform: translateY(-20px); opacity: 0; }
+}
+
+.nj-leaf {
+  transform: translate(var(--x), var(--y));
+  animation: nj-leaf var(--t) linear var(--d) infinite;
+}
+
+@keyframes nj-leaf {
+  0% { transform: translate(calc(var(--x) - 300px), calc(var(--y) - 60px)) rotate(0); opacity: 0; }
+  12%, 85% { opacity: 1; }
+  50% { transform: translate(calc(var(--x) + 100px), calc(var(--y) + 50px)) rotate(260deg); }
+  100% { transform: translate(calc(var(--x) + 500px), calc(var(--y) + 20px)) rotate(600deg); opacity: 0; }
+}
+
+/* ───────── Сюрикени ───────── */
+
+.nj-stars {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.nj-orbit {
+  position: absolute;
+  width: 74px;
+  height: 74px;
+  animation: nj-orbit 1.5s linear infinite;
+}
+
+.nj-orbit svg {
+  width: 100%;
+  filter: drop-shadow(0 4px 6px rgba(16, 20, 46, 0.6));
+  animation: nj-spin 0.32s linear infinite;
+}
+
+@keyframes nj-orbit {
+  from { transform: rotate(var(--from)) translateX(min(190px, 38vw)) rotate(calc(var(--from) * -1)); }
+  to { transform: rotate(calc(var(--from) + 360deg)) translateX(min(190px, 38vw)) rotate(calc(var(--from) * -1 - 360deg)); }
+}
+
+@keyframes nj-spin {
+  to { transform: rotate(360deg); }
+}
+
+.nj-smoke {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0 30%, rgba(255, 244, 226, 0.5) 58%, transparent 70%);
+  animation: nj-smoke 1.7s ease-out var(--d) infinite;
+}
+
+@keyframes nj-smoke {
+  0% { transform: translate(var(--x), var(--y)) scale(0.2); opacity: 0.95; }
+  100% { transform: translate(var(--x), calc(var(--y) - 40px)) scale(1.7); opacity: 0; }
+}
+
+/* ───────── Тіньові клони ───────── */
+
+.nj-dojo {
+  position: relative;
+  width: min(100%, 980px);
+  height: var(--scene-h);
+  overflow: hidden;
+  border: 4px solid #24407c;
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(90deg, rgba(90, 44, 16, 0.32) 0 3px, transparent 3px 96px) 0 100% / 100% 26% no-repeat,
+    linear-gradient(180deg, #a86433, #74401c) 0 100% / 100% 26% no-repeat,
+    repeating-linear-gradient(90deg, rgba(110, 60, 26, 0.5) 0 6px, transparent 6px 122px),
+    linear-gradient(180deg, #fff0cc, #ffd9a0);
+  box-shadow: 0 14px 40px rgba(40, 14, 10, 0.55);
+}
+
+.nj-dojo-sun {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 62%;
+  aspect-ratio: 1;
+  max-height: 84%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 74, 40, 0.42), rgba(232, 74, 40, 0.28) 48%, transparent 50%);
+  transform: translate(-50%, -50%);
+}
+
+.nj-clone {
+  position: absolute;
+}
+
+.nj-clone-body {
+  position: relative;
+}
+
+.nj-figure,
+.nj-band,
+.nj-log {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.nj-knot {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+  animation: nj-sway 0.9s ease-in-out infinite alternate;
+}
+
+.nj-clone-photo {
+  position: absolute;
+  left: 12%;
+  top: 2%;
+  width: 76%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 3px solid #22335e;
+  border-radius: 50%;
+}
+
+.nj-clone-photo .monogram {
+  color: #fff;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+.nj-clone-photo .monogram::before,
+.nj-clone-photo .monogram::after {
+  display: none;
+}
+
+.nj-log,
+.nj-aura {
+  opacity: 0;
+}
+
+.nj-clone-name {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  max-width: 100%;
+  padding: 0 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 4px;
+  background: #1f2f5a;
+  color: #fff3d2;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 20px;
+  transform: translateX(-50%);
+}
+
+.nj-clone.is-target {
+  z-index: 3;
+}
+
+.nj-clone.is-target .nj-clone-body {
+  animation: nj-dodge calc(var(--step) * 0.45) ease-in-out;
+}
+
+@keyframes nj-dodge {
+  0%, 60% { transform: none; }
+  72% { transform: translateX(-7%) rotate(-5deg); }
+  84% { transform: translateX(7%) rotate(5deg); }
+}
+
+.nj-clone.is-target .nj-clone-name {
+  background: #d8431e;
+  color: #fff;
+}
+
+.nj-hit {
+  position: absolute;
+  left: 32%;
+  top: 34%;
+  z-index: 5;
+  width: 36%;
+  filter: drop-shadow(0 3px 4px rgba(16, 20, 46, 0.6));
+  animation: nj-throw calc(var(--step) * 0.45) cubic-bezier(0.5, 0, 0.9, 0.7);
+}
+
+@keyframes nj-throw {
+  from { transform: translate(-560px, -190px) scale(2.2) rotate(-1100deg); }
+  to { transform: none; }
+}
+
+.nj-clone.is-out .nj-figure,
+.nj-clone.is-out .nj-band,
+.nj-clone.is-out .nj-clone-photo {
+  opacity: 0;
+}
+
+.nj-clone.is-out .nj-log {
+  opacity: 0.9;
+  animation: nj-drop calc(var(--step) * 0.4) ease-in;
+}
+
+@keyframes nj-drop {
+  0% { transform: translateY(-26%) rotate(-16deg); opacity: 0; }
+  45% { transform: translateY(-20%) rotate(-12deg); opacity: 0.9; }
+  75% { transform: none; }
+  87% { transform: translateY(-5%) rotate(3deg); }
+}
+
+.nj-clone.is-out .nj-clone-name {
+  background: rgba(31, 47, 90, 0.42);
+  color: #fff8ea;
+  text-decoration: line-through;
+}
+
+.nj-poof {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 4;
+}
+
+.nj-poof i {
+  position: absolute;
+  width: calc(var(--size) * 0.74);
+  height: calc(var(--size) * 0.74);
+  margin: calc(var(--size) * -0.37);
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 36%, #ffffff 0 34%, #ece6dc 58%, rgba(214, 204, 190, 0.7) 68%, transparent 72%);
+  opacity: 0;
+  animation: nj-poof calc(var(--step) * 0.5) ease-out;
+}
+
+@keyframes nj-poof {
+  0% { transform: scale(0.3); opacity: 1; }
+  45% { transform: translate(var(--x), var(--y)) scale(var(--s)); opacity: 1; }
+  100% { transform: translate(calc(var(--x) * 1.5), calc(var(--y) * 1.5 - 20px)) scale(calc(var(--s) * 1.2)); opacity: 0; }
+}
+
+.nj-clone.is-winner {
+  z-index: 6;
+  transform: translate(var(--to-x), var(--to-y)) scale(var(--grown));
+  transition: transform 0.9s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+
+.nj-clone.is-winner .nj-aura {
+  position: absolute;
+  inset: -26% -30% -4%;
+  border-radius: 50% 50% 44% 44% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 50% 62%, #fff3b8 0 22%, rgba(255, 164, 40, 0.85) 46%, rgba(255, 92, 20, 0.45) 60%, transparent 70%);
+  opacity: 1;
+  animation: nj-aura 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes nj-aura {
+  from { transform: scale(0.96, 1); }
+  to { transform: scale(1.04, 1.1); }
+}
+
+.scene-clones.is-done .nj-clone:not(.is-winner),
+.scene-clones.is-done .nj-clone-name {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+@media (max-width: 600px) {
+  [data-theme='ninja'] .header h1 {
+    font-size: 1.45rem;
+  }
+
+  .nj-clone-name {
+    padding: 0 4px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nj-stars *,
+  .nj-dojo * {
+    animation: none !important;
+  }
+
+  .nj-orbit {
+    transform: rotate(var(--from)) translateX(min(190px, 38vw));
+  }
+}

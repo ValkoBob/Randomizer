@@ -1,0 +1,147 @@
+/* ───────────── Відомі версії тем: логотипи й фото з локальної папки ───────────── */
+
+.famous-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Photos are shot in daylight; the shade brings them down to the theme's own night. */
+.famous-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    color-mix(in srgb, var(--bg) 78%, transparent),
+    color-mix(in srgb, var(--bg) 38%, transparent) 45%,
+    color-mix(in srgb, var(--bg) 72%, transparent)
+  );
+}
+
+.famous-logo {
+  display: block;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.famous-logo.is-ink {
+  filter: brightness(0) invert(0.95) sepia(0.45) saturate(1.6) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+}
+
+.famous-logo.is-flip {
+  filter: invert(1) hue-rotate(180deg) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+}
+
+.famous-logo.is-plate {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(246, 242, 220, 0.94);
+}
+
+.famous-logo.is-glow {
+  mask-mode: luminance;
+  mask-size: 100% 100%;
+}
+
+.famous-logo.is-night {
+  padding: 8px 6px;
+  border-radius: 8px;
+  background: #000;
+  filter: brightness(1.5);
+}
+
+.theme-thumb-logo .famous-logo.is-night {
+  max-width: 90%;
+}
+
+.header h1 .famous-logo {
+  width: auto;
+  height: clamp(64px, 11vw, 104px);
+}
+
+.famous-card-back {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, var(--bg-raised), var(--bg) 75%);
+}
+
+/* The logo steps up so the car or the house below stays in view. */
+.famous-card-back.has-picture {
+  place-items: start center;
+  padding-top: 12%;
+}
+
+.famous-card-title {
+  position: relative;
+  width: 80%;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--title-color);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.famous-card-title .famous-logo {
+  width: 100%;
+}
+
+.famous-credits {
+  position: fixed;
+  right: 10px;
+  bottom: 6px;
+  z-index: 1;
+  margin: 0;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 0 4px #000, 0 0 2px #000;
+}
+
+.famous-credits a {
+  color: inherit;
+}
+
+/* Menu: two folders on top, and the logo over the picture on each tile. */
+
+.theme-folders {
+  display: flex;
+  gap: 6px;
+  padding: 0 0 10px;
+}
+
+.theme-folders button {
+  flex: 1;
+  padding: 8px 10px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: rgba(var(--secondary-rgb), 0.2);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme-folders button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.16);
+}
+
+.theme-folders-note {
+  margin: 0 2px 10px;
+  font-size: 0.8rem;
+}
+
+.theme-thumb-logo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: 100% / 100%; /* a definite row, so the logo's max-height holds */
+  place-items: center;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.theme-thumb-logo .famous-logo {
+  max-width: 78%;
+  max-height: 66%;
+}

@@ -1,0 +1,450 @@
+/* ───────────── Чиста хімія: пустеля, фургон і колби ───────────── */
+
+[data-theme='chem'] {
+  --bg: #13281a;
+  --bg-raised: #1c3a25;
+  --bg-input: #28503480;
+  --accent: #e5c02c;
+  --accent-rgb: 229, 192, 44;
+  --accent-light: #ffe88a;
+  --accent-light-rgb: 255, 232, 138;
+  --highlight: #b9ecff;
+  --highlight-rgb: 185, 236, 255;
+  --secondary-rgb: 79, 154, 88;
+  --text: #f7fbef;
+  --muted: #c3d6b4;
+
+  --font-display: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif;
+  --title-weight: 800;
+  --title-spacing: 0.02em;
+  --title-color: #fffdf0;
+  --title-shadow:
+    0 2px 0 #1c4f2b,
+    0 4px 18px rgba(10, 36, 18, 0.95),
+    0 0 40px rgba(10, 36, 18, 0.8);
+
+  --body-bg: linear-gradient(180deg, #2f6b62, #b9a04a 60%, #7a4518);
+
+  --btn-primary-text: #1a2a08;
+  --btn-primary-bg: linear-gradient(180deg, #ffe468, #d3a512);
+
+  --card-front-border: #e5c02c;
+  --card-name-color: #fffbe0;
+  --card-name-bg: #17351f;
+  --card-back-border: #e5c02c;
+
+  --overlay-bg: rgba(9, 28, 15, 0.9);
+}
+
+[data-theme='chem'] .header h1 {
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  text-transform: uppercase;
+}
+
+[data-theme='chem'] .header .subtitle {
+  color: #fffbe6;
+  text-shadow: 0 1px 6px #0c2616, 0 0 14px #0c2616;
+}
+
+[data-theme='chem'] .btn-primary {
+  box-shadow:
+    0 0 0 3px rgba(23, 53, 31, 0.6),
+    0 8px 20px rgba(40, 20, 4, 0.45);
+}
+
+[data-theme='chem'] .header .btn-secondary {
+  border-color: rgba(229, 192, 44, 0.6);
+  background: rgba(16, 42, 24, 0.86);
+}
+
+[data-theme='chem'] .header .btn-secondary:hover:not(:disabled) {
+  background: rgba(36, 78, 48, 0.95);
+}
+
+/* Initials as the symbol of an element. */
+[data-theme='chem'] .monogram {
+  color: #fdfff6;
+  background: linear-gradient(160deg, var(--tone), var(--tone-dark));
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme='chem'] .monogram::before {
+  inset: 7%;
+  border: 3px solid rgba(253, 255, 246, 0.85);
+  border-radius: 4%;
+}
+
+[data-theme='chem'] .monogram::after {
+  content: '99,1';
+  top: 11%;
+  right: 13%;
+  color: rgba(253, 255, 246, 0.9);
+  font: 800 clamp(0.6rem, 1.5vw, 1.1rem) / 1 var(--font-display);
+}
+
+[data-theme='chem'] .participant-list .monogram::before {
+  inset: 5%;
+  border-width: 1px;
+}
+
+[data-theme='chem'] .participant-list .monogram::after {
+  display: none;
+}
+
+/* Moving details */
+
+.bb-steam {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bb-steam 4.4s ease-out var(--d) infinite;
+}
+
+@keyframes bb-steam {
+  0% { transform: scale(0.3); opacity: 0.85; }
+  100% { transform: translate(-70px, -150px) scale(2.2); opacity: 0; }
+}
+
+.bb-window {
+  animation: bb-window 3s ease-in-out infinite alternate;
+}
+
+@keyframes bb-window {
+  to { fill: #b9ecff; }
+}
+
+.bb-bubble {
+  animation: bb-bubble 1.8s ease-in var(--d) infinite;
+}
+
+@keyframes bb-bubble {
+  0% { transform: none; opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { transform: translateY(-20px); opacity: 0; }
+}
+
+.bb-cloud {
+  animation: bb-cloud 40s ease-in-out infinite alternate;
+}
+
+@keyframes bb-cloud {
+  to { transform: translateX(110px); }
+}
+
+/* ───────── Реакція ───────── */
+
+.bb-reaction {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.bb-reaction svg {
+  width: min(340px, 74vw);
+  overflow: visible;
+  filter: drop-shadow(0 8px 20px rgba(9, 28, 15, 0.7));
+}
+
+.bb-molecules {
+  transform-origin: 150px 170px;
+  animation: bb-orbit 3.2s linear infinite;
+}
+
+@keyframes bb-orbit {
+  to { transform: rotate(360deg); }
+}
+
+.bb-liquid {
+  fill: #59c4ea;
+  animation:
+    bb-wave 0.7s linear infinite,
+    bb-tint 2s linear infinite;
+}
+
+@keyframes bb-wave {
+  to { transform: translateX(-56px) translateX(28px) scaleX(1.02); }
+}
+
+@keyframes bb-tint {
+  0% { fill: #5f9c46; }
+  35% { fill: #e5c02c; }
+  65% { fill: #e0702f; }
+  100% { fill: #59c4ea; }
+}
+
+.bb-boil {
+  opacity: 0.75;
+  animation: bb-boil 0.9s ease-in var(--d) infinite;
+}
+
+@keyframes bb-boil {
+  to { transform: translateY(-120px); opacity: 0; }
+}
+
+.bb-puff {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 70px;
+  height: 70px;
+  margin: -35px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(225, 246, 255, 0.85), rgba(185, 236, 255, 0));
+  animation: bb-puff 1.5s ease-out var(--d) infinite;
+}
+
+@keyframes bb-puff {
+  0% { transform: scale(0.3); opacity: 0.9; }
+  100% { transform: translate(var(--x), -160px) scale(2.2); opacity: 0; }
+}
+
+/* ───────── Колби на пальниках ───────── */
+
+.bb-lab {
+  position: relative;
+  width: min(100%, 980px);
+  height: var(--scene-h);
+  overflow: hidden;
+  border: 3px solid #e5c02c;
+  border-radius: 12px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 2px, transparent 2px) 0 0 / 46px 46px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 2px, transparent 2px) 0 0 / 46px 46px,
+    radial-gradient(circle at 50% 30%, #3d7a55, #10291a 85%);
+  box-shadow: 0 14px 40px rgba(20, 10, 2, 0.55);
+}
+
+.bb-flask {
+  position: absolute;
+}
+
+.bb-flask-body {
+  position: relative;
+  transform-origin: 50% 90%;
+}
+
+.bb-glass {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #f0fff6;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bb-liquid-fill {
+  fill: rgba(229, 192, 44, 0.42);
+  stroke: none;
+}
+
+.bb-shine {
+  opacity: 0.75;
+}
+
+.bb-stand {
+  stroke: #8f9a86;
+}
+
+.bb-crystals {
+  stroke: none;
+  opacity: 0;
+}
+
+.bb-broken {
+  fill: rgba(240, 255, 246, 0.25);
+  opacity: 0;
+}
+
+/* The bulb of the flask: a circle at 58 % of the drawing's height. */
+.bb-flask-photo {
+  position: absolute;
+  left: 50%;
+  top: 57.8%;
+  width: 84%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.bb-flask-photo .monogram::before,
+.bb-flask-photo .monogram::after {
+  display: none;
+}
+
+.bb-flame {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 22%;
+  height: 15%;
+  border-radius: 50% 50% 46% 46% / 72% 72% 28% 28%;
+  background: radial-gradient(ellipse at 50% 85%, #eafcff 0 18%, #59b8f0 45%, rgba(63, 110, 230, 0.4) 78%, transparent);
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  animation: bb-flicker 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes bb-flicker {
+  to { transform: translateX(-50%) scaleY(0.78); }
+}
+
+.bb-flask-name {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  max-width: 100%;
+  padding: 0 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 3px;
+  background: #f4f8ee;
+  color: #17351f;
+  font: 800 0.95rem / 20px var(--font-display);
+  transform: translateX(-50%);
+}
+
+.bb-flask.is-target {
+  z-index: 3;
+}
+
+.bb-flask.is-target .bb-flask-body {
+  animation: bb-rattle 0.12s linear infinite;
+}
+
+@keyframes bb-rattle {
+  0% { transform: rotate(-3deg) scale(1.08); }
+  50% { transform: rotate(3deg) scale(1.1); }
+  100% { transform: rotate(-3deg) scale(1.08); }
+}
+
+.bb-flask.is-target .bb-flame {
+  width: 60%;
+  height: 34%;
+  background: radial-gradient(ellipse at 50% 85%, #fff6c8 0 18%, #ffb02a 45%, rgba(235, 80, 20, 0.6) 78%, transparent);
+}
+
+.bb-flask.is-target .bb-liquid-fill {
+  fill: rgba(240, 70, 30, 0.7);
+}
+
+.bb-flask.is-target .bb-flask-name {
+  background: #e0502a;
+  color: #fff;
+}
+
+.bb-flask.is-out .bb-whole,
+.bb-flask.is-out .bb-flame {
+  opacity: 0;
+}
+
+.bb-flask.is-out .bb-broken {
+  opacity: 0.75;
+}
+
+.bb-flask.is-out .bb-flask-photo {
+  opacity: 0.32;
+  filter: grayscale(1) brightness(0.55);
+  clip-path: inset(56% 0 0 0);
+  animation: bb-pop calc(var(--step) * 0.2) ease-out;
+}
+
+@keyframes bb-pop {
+  0% { opacity: 1; filter: brightness(3); clip-path: inset(0); }
+  100% { opacity: 0.32; filter: grayscale(1) brightness(0.55); clip-path: inset(56% 0 0 0); }
+}
+
+.bb-flask.is-out .bb-flask-name {
+  background: rgba(244, 248, 238, 0.2);
+  color: #b9c9ae;
+  text-decoration: line-through;
+}
+
+.bb-burst {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+}
+
+.bb-burst::before {
+  content: '';
+  position: absolute;
+  width: calc(var(--size) * 1.7);
+  height: calc(var(--size) * 1.7);
+  margin: calc(var(--size) * -0.85);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe0 0 14%, rgba(185, 236, 255, 0.9) 34%, rgba(89, 196, 234, 0.45) 55%, transparent 70%);
+  opacity: 0;
+  animation: bb-flash calc(var(--step) * 0.46) ease-out;
+}
+
+@keyframes bb-flash {
+  0% { transform: scale(0.2); opacity: 1; }
+  100% { transform: scale(1.25) translateY(-14%); opacity: 0; }
+}
+
+.bb-burst i {
+  position: absolute;
+  width: calc(var(--size) * 0.13);
+  height: calc(var(--size) * 0.17);
+  margin: calc(var(--size) * -0.07);
+  background: linear-gradient(135deg, #ffffff, #8fd8f0);
+  clip-path: polygon(50% 0, 100% 70%, 20% 100%);
+  opacity: 0;
+  transform: rotate(var(--turn)) translateY(calc(var(--far) * -1));
+  animation: bb-shard calc(var(--step) * 0.42) ease-out;
+}
+
+@keyframes bb-shard {
+  0% { transform: rotate(var(--turn)); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: rotate(var(--turn)) translateY(calc(var(--far) * -1)); opacity: 0; }
+}
+
+.bb-flask.is-winner {
+  z-index: 6;
+  transform: translate(var(--to-x), var(--to-y)) scale(var(--grown));
+  transition: transform 0.9s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+
+.bb-flask.is-winner .bb-crystals {
+  opacity: 0.95;
+  transition: opacity 0.5s 0.5s;
+}
+
+.bb-flask.is-winner .bb-liquid-fill {
+  fill: rgba(89, 196, 234, 0.3);
+}
+
+.bb-flask.is-winner .bb-glass {
+  filter: drop-shadow(0 0 9px #8fdcff);
+}
+
+.scene-flasks.is-done .bb-flask:not(.is-winner),
+.scene-flasks.is-done .bb-flask-name {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+@media (max-width: 600px) {
+  [data-theme='chem'] .header h1 {
+    font-size: 2.4rem;
+  }
+
+  .bb-flask-name {
+    padding: 0 4px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-reaction *,
+  .bb-lab * {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,656 @@
+/* ───────────── Гаррі Поттер: нічний замок, пергамент, сургуч, золото ───────────── */
+
+[data-theme='wizard'] {
+  --bg: #0b0e2a;
+  --bg-raised: #171a3d;
+  --bg-input: #222656;
+  --accent: #d9a53a;
+  --accent-rgb: 217, 165, 58;
+  --accent-light: #f3d98f;
+  --accent-light-rgb: 243, 217, 143;
+  --highlight: #ffe7a6;
+  --highlight-rgb: 255, 214, 120;
+  --secondary-rgb: 143, 29, 44;
+  --text: #f6efdf;
+  --muted: #cdc6e0;
+
+  --font-display: 'Philosopher', Georgia, serif;
+  --title-weight: 700;
+  --title-spacing: 0.5px;
+  --title-color: #f6dc97;
+  --title-shadow:
+    0 2px 0 #6b430c,
+    0 0 26px rgba(255, 199, 92, 0.5);
+
+  --body-bg: linear-gradient(180deg, #070a24, #1b1f52 60%, #0a0d2a);
+
+  --btn-primary-text: #fff3d3;
+  --btn-primary-bg: linear-gradient(180deg, #a72a3a, #640f1e);
+
+  --card-front-border: #c99a3f;
+  --card-name-color: #4a2a12;
+  --card-name-bg: linear-gradient(180deg, #f0dfb6, #dcc38d);
+  --card-back-border: #d9a53a;
+
+  --overlay-bg: rgba(5, 7, 26, 0.82);
+}
+
+[data-theme='wizard'] .btn-primary {
+  border: 1px solid #d9a53a;
+}
+
+[data-theme='wizard'] .header h1 {
+  text-wrap: balance;
+}
+
+[data-theme='wizard'] .card-name {
+  font-family: var(--font-display);
+}
+
+/* Initials stamped into a blob of sealing wax on parchment. */
+[data-theme='wizard'] .monogram {
+  position: relative;
+  isolation: isolate;
+  color: #fff1d6;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25),
+    0 -1px 1px rgba(0, 0, 0, 0.55);
+  background:
+    radial-gradient(circle at 50% 46%, transparent 38%, rgba(120, 74, 24, 0.32) 100%),
+    radial-gradient(circle at 18% 22%, rgba(150, 100, 40, 0.18), transparent 22%),
+    radial-gradient(circle at 82% 78%, rgba(150, 100, 40, 0.2), transparent 26%),
+    #ead8ac;
+}
+
+[data-theme='wizard'] .monogram::before,
+[data-theme='wizard'] .monogram::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+}
+
+[data-theme='wizard'] .monogram::before {
+  inset: 13%;
+  border-radius: 47% 53% 44% 56% / 55% 46% 54% 45%;
+  background: radial-gradient(circle at 34% 28%, var(--tone), var(--tone-dark) 82%);
+  box-shadow:
+    0 3px 7px rgba(50, 24, 6, 0.55),
+    inset 0 2px 3px rgba(255, 255, 255, 0.4),
+    inset 0 -4px 6px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='wizard'] .monogram::after {
+  inset: 22%;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.22);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+[data-theme='wizard'] .participant-list .monogram {
+  font-size: 0.9rem;
+}
+
+[data-theme='wizard'] .participant-list .monogram::before {
+  inset: 4%;
+}
+
+[data-theme='wizard'] .participant-list .monogram::after {
+  inset: 13%;
+  border-width: 1px;
+}
+
+/* Scenery */
+
+.wz-star {
+  animation: wz-twinkle 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes wz-twinkle {
+  to {
+    opacity: 0.15;
+  }
+}
+
+.wz-window.is-flickering {
+  animation: wz-window 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes wz-window {
+  to {
+    fill: #ffe6a8;
+  }
+}
+
+.wz-clouds {
+  animation: wz-clouds 40s ease-in-out infinite alternate;
+}
+
+@keyframes wz-clouds {
+  to {
+    transform: translateX(70px);
+  }
+}
+
+.wz-owl {
+  animation: wz-owl 34s linear infinite;
+}
+
+@keyframes wz-owl {
+  0% {
+    transform: translate(-80px, 390px) scale(0.7);
+  }
+  35% {
+    transform: translate(420px, 230px) scale(0.85);
+  }
+  70%,
+  100% {
+    transform: translate(1700px, 120px) scale(1);
+  }
+}
+
+.wz-reflections {
+  animation: wz-ripple 3s ease-in-out infinite alternate;
+}
+
+@keyframes wz-ripple {
+  to {
+    transform: translateX(8px);
+    opacity: 0.7;
+  }
+}
+
+.wz-candle {
+  position: absolute;
+  width: 11px;
+  height: 58px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(90deg, #b99d6c, #fff4d6 35%, #e4cd9c 70%, #a08250);
+  opacity: calc(0.35 + var(--s) * 0.6);
+  transform: scale(var(--s));
+  animation: wz-float 6s ease-in-out var(--d) infinite alternate;
+}
+
+/* Molten wax glowing at the top */
+.wz-candle::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 22px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #ffd27a, transparent);
+}
+
+.wz-candle i {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 1px);
+  width: 9px;
+  height: 20px;
+  margin-left: -4.5px;
+  border-radius: 50% 50% 50% 50% / 72% 72% 30% 30%;
+  background: radial-gradient(ellipse at 50% 78%, #fff 0 18%, #ffe28a 45%, #ff9a2e 85%);
+  box-shadow:
+    0 0 14px 5px rgba(255, 190, 90, 0.6),
+    0 0 46px 18px rgba(255, 170, 70, 0.28);
+  transform-origin: 50% 100%;
+  animation: wz-flame 0.9s ease-in-out var(--d) infinite alternate;
+}
+
+@keyframes wz-float {
+  from {
+    translate: 0 -7px;
+  }
+  to {
+    translate: 0 9px;
+  }
+}
+
+@keyframes wz-flame {
+  from {
+    transform: scale(0.95, 0.92) rotate(-3deg);
+  }
+  to {
+    transform: scale(1, 1.1) rotate(3deg);
+  }
+}
+
+/* ───────── Чарівна паличка під час тасування ───────── */
+
+.spell {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(520px, 100%);
+  height: calc(var(--card-h, 240px) + 120px);
+  transform: translate(-50%, -50%);
+}
+
+.spell-swirl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #ffe08a;
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px #ffb347);
+}
+
+.spell-swirl ellipse {
+  stroke-dasharray: 22 78;
+  animation: spell-orbit 1.6s linear infinite;
+}
+
+.spell-swirl ellipse + ellipse {
+  stroke-width: 1.8;
+  stroke-dasharray: 12 38;
+  animation: spell-orbit 2.3s linear infinite reverse;
+}
+
+@keyframes spell-orbit {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.spell-wand {
+  position: absolute;
+  left: 58%;
+  top: 46%;
+  width: clamp(150px, 42%, 230px);
+  transform-origin: 92% 50%;
+  animation: spell-swish 0.95s ease-in-out infinite alternate;
+}
+
+.spell-wand svg {
+  display: block;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.6));
+}
+
+.spell-tip {
+  position: absolute;
+  left: 2%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  box-shadow:
+    0 0 14px 7px #fff3c4,
+    0 0 40px 18px rgba(255, 196, 84, 0.65);
+}
+
+.spell-tip i {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2);
+  background: #ffe9a8;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: spell-spark 1.4s ease-out var(--d) infinite;
+}
+
+@keyframes spell-swish {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(34deg) translateY(-8px);
+  }
+}
+
+@keyframes spell-spark {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateX(0) scale(1.6);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(var(--r)) scale(0.4);
+  }
+}
+
+/* ───────── Келих вогню: пергаменти згоряють один за одним ───────── */
+
+.goblet-stage {
+  position: relative;
+  width: min(100%, 980px);
+  height: var(--scene-h);
+}
+
+/* A pool of darkness keeps the goblet readable over the castle. */
+.goblet-stage::before {
+  content: '';
+  position: absolute;
+  inset: -14% -8%;
+  background: radial-gradient(ellipse closest-side, rgba(7, 9, 34, 0.88) 15%, rgba(7, 9, 34, 0.6) 60%, transparent);
+}
+
+.goblet {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+
+.goblet-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.goblet-halo {
+  transform-origin: 100px 100px;
+  animation: goblet-halo 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes goblet-halo {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1.35);
+  }
+}
+
+.flame path {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flame-lick 0.7s ease-in-out infinite alternate;
+}
+
+.flame .flame-mid {
+  animation-duration: 0.53s;
+  animation-delay: -0.3s;
+}
+
+.flame .flame-inner {
+  animation-duration: 0.41s;
+  animation-delay: -0.15s;
+}
+
+.flame-outer {
+  fill: #2467e8;
+  opacity: 0.72;
+}
+
+.flame-mid {
+  fill: #58b9ff;
+  opacity: 0.88;
+}
+
+.flame-inner {
+  fill: #eefaff;
+}
+
+@keyframes flame-lick {
+  from {
+    transform: scale(1.03, 0.93) skewX(-3deg);
+  }
+  to {
+    transform: scale(0.96, 1.07) skewX(4deg);
+  }
+}
+
+.flame-flare {
+  transform-origin: 100px 148px;
+  opacity: 0;
+  animation: flame-flare min(var(--step), 1200ms) ease-out both;
+}
+
+.flame-flare .flame-outer {
+  fill: #d3222e;
+  opacity: 0.95;
+}
+
+.flame-flare .flame-mid {
+  fill: #ff7a2e;
+}
+
+.flame-flare .flame-inner {
+  fill: #ffe9a0;
+}
+
+@keyframes flame-flare {
+  0%,
+  28% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.22, 1.32);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+.goblet-embers circle {
+  fill: #c5ecff;
+  animation: goblet-ember 2.6s ease-out infinite;
+}
+
+@keyframes goblet-ember {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(9px, -130px);
+  }
+}
+
+.note {
+  position: absolute;
+  z-index: 1;
+  rotate: var(--tilt);
+  filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.55));
+  animation: note-float 3.8s ease-in-out var(--lag) infinite alternate;
+}
+
+@keyframes note-float {
+  from {
+    translate: 0 -3px;
+  }
+  to {
+    translate: 0 3px;
+  }
+}
+
+/* Torn-edged strip of parchment */
+.note-paper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6%;
+  height: 100%;
+  padding: 0 7% 0 5%;
+  color: #43250f;
+  background:
+    linear-gradient(90deg, rgba(122, 76, 26, 0.45), transparent 9% 91%, rgba(122, 76, 26, 0.45)),
+    radial-gradient(circle at 72% 20%, rgba(150, 100, 40, 0.22), transparent 34%),
+    linear-gradient(180deg, #f4e5bd, #dcc48e);
+  clip-path: polygon(0 5%, 8% 0, 22% 4%, 40% 1%, 61% 5%, 80% 0, 94% 4%, 100% 1%, 98% 26%, 100% 52%, 98% 78%, 100% 97%, 86% 100%, 68% 96%, 49% 100%, 28% 96%, 11% 100%, 0 96%, 2% 72%, 0 48%, 2% 24%);
+}
+
+.note-paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 100%, #fff 0, #7fd0ff 26%, #2467e8 52%, #140a18 88%);
+}
+
+.note-seal {
+  flex: none;
+  height: 74%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: none;
+}
+
+.goblet-stage .note-seal .monogram {
+  font-size: 36cqmin;
+  background: none;
+}
+
+.goblet-stage .note-seal .monogram::before {
+  inset: 2%;
+}
+
+.goblet-stage .note-seal .monogram::after {
+  inset: 13%;
+  border-width: 1px;
+}
+
+.note-name {
+  min-width: 0;
+  font-family: var(--font-display);
+  line-height: 1.08;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.note.is-compact .note-paper {
+  justify-content: center;
+  padding: 0;
+}
+
+.note.is-compact .note-seal {
+  height: 84%;
+}
+
+.note.is-target {
+  z-index: 3;
+  filter: drop-shadow(0 0 12px #58b9ff) drop-shadow(0 0 4px #d6f1ff);
+  animation: note-tremble 0.12s linear infinite alternate;
+}
+
+@keyframes note-tremble {
+  from {
+    translate: -2px 1px;
+  }
+  to {
+    translate: 2px -2px;
+  }
+}
+
+.note.is-burnt {
+  z-index: 2;
+  filter: none;
+  animation: note-burn min(var(--step), 1100ms) cubic-bezier(0.5, 0, 0.8, 0.6) both;
+}
+
+.note.is-burnt .note-paper::after {
+  animation: note-ignite min(var(--step), 1100ms) ease-in both;
+}
+
+@keyframes note-burn {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  38% {
+    opacity: 1;
+    transform: translate(var(--dx), var(--dy)) rotate(200deg) scale(0.45);
+  }
+  55%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(300deg) scale(0.1);
+  }
+}
+
+@keyframes note-ignite {
+  12% {
+    opacity: 0;
+  }
+  36%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* The last one dives in and rises above the flame. */
+.note.is-winner {
+  z-index: 4;
+  rotate: none;
+  filter: drop-shadow(0 0 16px rgba(255, 214, 120, 0.95)) drop-shadow(0 0 40px rgba(88, 185, 255, 0.7));
+  animation: note-return 1.7s ease-in-out both;
+}
+
+@keyframes note-return {
+  0% {
+    opacity: 1;
+    transform: scale(var(--from));
+  }
+  26% {
+    opacity: 1;
+    transform: translate(var(--dx), var(--dy)) rotate(180deg) scale(0.2);
+  }
+  34%,
+  44% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(360deg) scale(0.1);
+  }
+  54% {
+    opacity: 1;
+  }
+  82% {
+    transform: translate(var(--dx), calc(var(--up) - 10px)) rotate(360deg) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(var(--dx), var(--up)) rotate(360deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spell * {
+    animation: none !important;
+  }
+
+  .wz-owl {
+    transform: translate(420px, 230px) scale(0.85);
+  }
+}
+
+/* Phones: the title and buttons take the whole width, so only four candles stay, in the free top right corner. */
+@media (max-aspect-ratio: 1) {
+  .wz-candle:nth-of-type(n + 5) {
+    display: none;
+  }
+
+  .wz-candle:nth-of-type(1) {
+    left: 73% !important;
+    top: 5% !important;
+  }
+
+  .wz-candle:nth-of-type(2) {
+    left: 81% !important;
+    top: 3.5% !important;
+  }
+
+  .wz-candle:nth-of-type(3) {
+    left: 88% !important;
+    top: 6% !important;
+  }
+
+  .wz-candle:nth-of-type(4) {
+    left: 95% !important;
+    top: 4% !important;
+  }
+
+}
