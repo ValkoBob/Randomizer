@@ -2,12 +2,12 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
 import type { Plugin } from 'vite';
 
-/** Git-ignored folder with well-known logos and photos: <theme id>/{logo,photo,card}.<ext>. */
+/** Folder with well-known logos and photos: <theme id>/{logo,photo,card}.<ext>. */
 const FOLDER = 'famous-themes';
 const MODULE_ID = 'virtual:famous-themes';
 const SLOT_FILE = /^(logo|photo|card)\.(svg|png|jpe?g|webp|avif)$/i;
 
-type Credit = { author: string; license: string; source: string };
+type Credit = { author: string; license: string; licenseUrl: string; source: string };
 type FamousFiles = { logo?: string; photo?: string; card?: string; credits: Credit[] };
 
 function readCredits(dir: string): Record<string, Credit> {
@@ -31,30 +31,38 @@ export function collectFamous(dir: string): Record<string, FamousFiles> {
       entry[slot] = `/${FOLDER}/${theme}/${file}`;
       const credit = credits[`${theme}/${file}`];
       if (credit && slot !== 'logo') {
-        entry.credits.push({ author: credit.author, license: credit.license, source: credit.source });
+        const { author, license, licenseUrl, source } = credit;
+        entry.credits.push({ author, license, licenseUrl, source });
       }
     }
   }
   return found;
 }
 
-/** Other people hold the rights to these pictures, so a published build always gets an empty list. */
-export function famousModule(command: 'serve' | 'build', dir: string): string {
-  return `export default ${command === 'serve' ? JSON.stringify(collectFamous(dir)) : '{}'};`;
+/** Importing each picture lets Vite copy it into the build and fix its address for any base path. */
+export function famousModule(dir: string): string {
+  const imports: string[] = [];
+  const themes = Object.entries(collectFamous(dir)).map(([theme, { credits, ...pictures }]) => {
+    const slots = Object.entries(pictures).map(([slot, path]) => {
+      const name = `${theme.replace(/\W/g, '_')}_${slot}`;
+      imports.push(`import ${name} from ${JSON.stringify(`${path}?url`)};`);
+      return `${slot}: ${name}, `;
+    });
+    return `${JSON.stringify(theme)}: { ${slots.join('')}credits: ${JSON.stringify(credits)} },`;
+  });
+  return [...imports, 'export default {', ...themes, '};'].join('\n');
 }
 
 export function famousThemes(): Plugin {
   const resolvedId = `\0${MODULE_ID}`;
-  let command: 'serve' | 'build' = 'build';
   let dir = '';
   return {
     name: 'famous-themes',
     configResolved(config) {
-      command = config.command;
       dir = resolve(config.root, FOLDER);
     },
     resolveId: (id) => (id === MODULE_ID ? resolvedId : undefined),
-    load: (id) => (id === resolvedId ? famousModule(command, dir) : undefined),
+    load: (id) => (id === resolvedId ? famousModule(dir) : undefined),
     configureServer(server) {
       const refresh = (path: string) => {
         if (!resolve(path).startsWith(dir + sep)) return;

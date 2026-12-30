@@ -1,4 +1,4 @@
-/* ───────────── Папка «Інше»: логотипи й фото з локальної папки ───────────── */
+/* ───────────── Папка «Інше»: логотипи й фото фільмів ───────────── */
 
 .famous-photo {
   position: absolute;
@@ -72,6 +72,12 @@
 .famous-card-back.has-picture {
   place-items: start center;
   padding-top: 12%;
+}
+
+/* The tyrannosaur fills the top of its photo, so the name goes over the jeep. */
+[data-theme='dino'] .famous-card-back.has-picture {
+  place-items: end center;
+  padding: 0 0 9%;
 }
 
 .famous-card-title {

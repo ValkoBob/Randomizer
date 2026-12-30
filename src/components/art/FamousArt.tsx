@@ -35,19 +35,22 @@ export function FamousCardBack({ famous }: { famous: Famous }) {
   );
 }
 
-/** The free licences ask for the author's name next to the photo. */
+/** The free licences ask for the author, a link to the licence and a note that the photo was changed. */
 export function FamousCredits({ famous }: { famous: Famous }) {
   if (famous.credits.length === 0) return null;
   return (
     <p className="famous-credits">
-      Фото:{' '}
+      Фото (зменшені, обрізані й притемнені):{' '}
       {famous.credits.map((credit, i) => (
         <span key={credit.source}>
           {i > 0 && '; '}
           <a href={credit.source} target="_blank" rel="noreferrer">
             {credit.author}
           </a>
-          , {credit.license}
+          ,{' '}
+          <a href={credit.licenseUrl} target="_blank" rel="noreferrer">
+            {credit.license}
+          </a>
         </span>
       ))}
     </p>

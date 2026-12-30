@@ -3,9 +3,9 @@ declare module 'virtual:famous-themes' {
     logo?: string;
     photo?: string;
     card?: string;
-    credits: { author: string; license: string; source: string }[];
+    credits: { author: string; license: string; licenseUrl: string; source: string }[];
   };
-  /** Theme id → pictures. Always empty in a published build. */
+  /** Theme id → pictures from the famous-themes folder. */
   const files: Record<string, FamousFiles>;
   export default files;
 }

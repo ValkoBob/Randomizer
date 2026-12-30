@@ -87,7 +87,7 @@ export function ThemePicker({ onChange, disabled = false }: ThemePickerProps) {
                   </button>
                 </div>
                 {showFamous && (
-                  <p className="theme-folders-note muted">Лише на цьому комп&apos;ютері: на сайт ця папка не потрапляє.</p>
+                  <p className="theme-folders-note muted">Логотипи й фото належать їхнім власникам.</p>
                 )}
               </>
             )}
