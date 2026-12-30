@@ -83,7 +83,7 @@ export function ThemePicker({ onChange, disabled = false }: ThemePickerProps) {
                     📁 Намальовані · {THEMES.length}
                   </button>
                   <button type="button" aria-pressed={showFamous} onClick={() => setShowFamous(true)}>
-                    📁 Відомі · {FAMOUS_THEMES.length}
+                    📁 Інше · {FAMOUS_THEMES.length}
                   </button>
                 </div>
                 {showFamous && (
